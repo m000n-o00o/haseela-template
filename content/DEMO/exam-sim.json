@@ -3,6 +3,7 @@
  "sets": [
   {
    "v": "v1",
+   "title": "الميد",
    "pdf": true,
    "questions": [
     {
@@ -239,6 +240,157 @@
      "explain_en_html": "A smaller denominator gives a larger result: 44 / 4 = 11, but 44 / 5 = 8.8.",
      "explain_ar": "كلما صغر المقام كبر الناتج: 11 للعينة مقابل 8.8 للمجتمع.",
      "explain_ar_html": "كلما صغر المقام كبر الناتج: 11 للعينة مقابل 8.8 للمجتمع."
+    }
+   ]
+  },
+  {
+   "v": "v2",
+   "title": "الفاينل",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "demo-sim-11",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "Which number cannot be a probability?",
+     "q_html": "Which number <span class=\"hs-key\">cannot</span> be a probability?",
+     "q_plain_html": "Which number cannot be a probability?",
+     "choices": [
+      "0",
+      "0.45",
+      "1.2",
+      "1"
+     ],
+     "choices_html": [
+      "0",
+      "0.45",
+      "1.2",
+      "1"
+     ],
+     "answer": 2,
+     "explain_en": "A probability is always from 0 to 1, so 1.2 is impossible.",
+     "explain_en_html": "A probability is always <span class=\"hs-key\">from 0 to 1</span>, so 1.2 is impossible.",
+     "explain_ar": "الاحتمال بين 0 و1 دائمًا، فلا يمكن أن يساوي 1.2.",
+     "explain_ar_html": "الاحتمال بين 0 و1 دائمًا، فلا يمكن أن يساوي 1.2."
+    },
+    {
+     "id": "demo-sim-12",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "A fair die is rolled once. What is the probability of a number greater than 4?",
+     "q_html": "A fair die is rolled once. What is the probability of a number <span class=\"hs-key\">greater than 4</span>?",
+     "q_plain_html": "A fair die is rolled once. What is the probability of a number greater than 4?",
+     "choices": [
+      "1/6",
+      "1/2",
+      "2/3",
+      "1/3"
+     ],
+     "choices_html": [
+      "1/6",
+      "1/2",
+      "2/3",
+      "1/3"
+     ],
+     "answer": 3,
+     "explain_en": "Two outcomes (5 and 6) out of six: 2/6 = 1/3.",
+     "explain_en_html": "Two outcomes (5 and 6) out of six: 2/6 = <span class=\"hs-key\">1/3</span>.",
+     "explain_ar": "الناتجان المطلوبان 5 و6 من ستة نواتج، أي 2/6 = 1/3.",
+     "explain_ar_html": "الناتجان المطلوبان 5 و6 من ستة نواتج، أي 2/6 = 1/3."
+    },
+    {
+     "id": "demo-sim-13",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "The probability of passing is 0.85. What is the probability of not passing?",
+     "q_html": "The probability of passing is 0.85. What is the probability of <span class=\"hs-key\">not passing</span>?",
+     "q_plain_html": "The probability of passing is 0.85. What is the probability of not passing?",
+     "choices": [
+      "0.15",
+      "0.85",
+      "0.25",
+      "1.85"
+     ],
+     "choices_html": [
+      "0.15",
+      "0.85",
+      "0.25",
+      "1.85"
+     ],
+     "answer": 0,
+     "explain_en": "P(not A) = 1 − P(A) = 1 − 0.85 = 0.15.",
+     "explain_en_html": "P(not A) = 1 − P(A) = 1 − 0.85 = <span class=\"hs-key\">0.15</span>.",
+     "explain_ar": "الحدث المتمم: 1 ناقص 0.85 يساوي 0.15.",
+     "explain_ar_html": "الحدث المتمم: 1 ناقص 0.85 يساوي 0.15."
+    },
+    {
+     "id": "demo-sim-14",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "What is the median of 3, 5, 8, 12?",
+     "q_html": "What is the <span class=\"hs-key\">median</span> of 3, 5, 8, 12?",
+     "q_plain_html": "What is the median of 3, 5, 8, 12?",
+     "choices": [
+      "5",
+      "6.5",
+      "7",
+      "8"
+     ],
+     "choices_html": [
+      "5",
+      "6.5",
+      "7",
+      "8"
+     ],
+     "answer": 1,
+     "explain_en": "With an even count, average the two middle values: (5 + 8) / 2 = 6.5.",
+     "explain_en_html": "With an even count, average the two middle values: (5 + 8) / 2 = <span class=\"hs-key\">6.5</span>.",
+     "explain_ar": "عدد القيم زوجي، فالوسيط متوسط القيمتين 5 و8، أي 6.5.",
+     "explain_ar_html": "عدد القيم زوجي، فالوسيط متوسط القيمتين 5 و8، أي 6.5."
+    },
+    {
+     "id": "demo-sim-15",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "An event with probability 1 is certain to happen.",
+     "q_html": "An event with probability <span class=\"hs-key\">1</span> is certain to happen.",
+     "q_plain_html": "An event with probability 1 is certain to happen.",
+     "answer": true,
+     "explain_en": "0 means impossible and 1 means certain.",
+     "explain_en_html": "0 means impossible and <span class=\"hs-key\">1</span> means certain.",
+     "explain_ar": "الواحد يعني أن الحدث مؤكد.",
+     "explain_ar_html": "الواحد يعني أن الحدث مؤكد."
+    },
+    {
+     "id": "demo-sim-16",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "A dataset can have more than one mode.",
+     "q_html": "A dataset can have <span class=\"hs-key\">more than one mode</span>.",
+     "q_plain_html": "A dataset can have more than one mode.",
+     "answer": true,
+     "explain_en": "If two values share the highest count, both are modes.",
+     "explain_en_html": "If two values share the highest count, both are modes.",
+     "explain_ar": "إذا تساوت قيمتان في أعلى تكرار فكلتاهما منوال.",
+     "explain_ar_html": "إذا تساوت قيمتان في أعلى تكرار فكلتاهما منوال."
     }
    ]
   }

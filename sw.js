@@ -3,10 +3,10 @@
 // the cached copy is used only when there is no connection.
 // Images, fonts, PDFs and other static files are cache-first.
 // This file also replaces the service worker of the earlier site version: a new VERSION deletes old caches.
-const VERSION = 'haseela-v200';
+const VERSION = 'haseela-v201';
 const CORE = [
   './', 'index.html', 'course.html', 'chapter.html', 'bank.html', 'planner.html', 'glossary.html', 'reels.html', '404.html',
-  'assets/tokens.css?v=200', 'assets/components.css?v=200', 'assets/site.css?v=200', 'assets/covers.css?v=200', 'assets/app.js?v=200', 'assets/katex/katex.min.css',
+  'assets/tokens.css?v=201', 'assets/components.css?v=201', 'assets/site.css?v=201', 'assets/covers.css?v=201', 'assets/app.js?v=201', 'assets/katex/katex.min.css',
   'assets/img/favicon.svg', 'data/courses.json', 'data/team.json', 'data/videos.json', 'data/reels.json', 'data/study/index.json', 'manifest.webmanifest'
 ];
 

@@ -1,4 +1,4 @@
-# Build: COURSE=PROG node tools/final_sim.js
+# Build: COURSE=PROG node tools/exam_sim.js
 v1:
 - id: prog-sim-01
   type: mcq

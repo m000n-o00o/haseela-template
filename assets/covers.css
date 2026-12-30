@@ -55,7 +55,7 @@ main { max-width: 1160px; padding: 24px 24px 56px; gap: 28px; }
 .cover a:focus-visible, a.cover:focus-visible, .cover button:focus-visible, .cover select:focus-visible, .cover summary:focus-visible { outline: 3px solid var(--cink); outline-offset: 2px; }
 .tagc { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.62); color: var(--cink); font: 600 13px/22px var(--font-ui); }
 
-/* home: the nearest final is the big cover, the rest are stacked behind each other */
+/* home: the next chapter (or an exam within a week) is the big cover, the rest are stacked behind each other */
 .home { display: grid; gap: 14px; }
 .hero { display: flex; flex-direction: column; align-items: flex-start; border-radius: 28px; padding: 22px; min-height: 340px; }
 .hero p { margin: 0; }
@@ -73,6 +73,7 @@ main { max-width: 1160px; padding: 24px 24px 56px; gap: 28px; }
 .shelf__i:last-child { border-radius: 24px; margin: 0; padding-bottom: 16px; }
 .shelf__n { flex: none; width: 46px; font: 800 30px/1 var(--font-ui); }
 .shelf__n--txt { font-size: 14px; }
+.shelf__n small { display: block; margin-top: 3px; font: 600 11.5px/1.2 var(--font-ui); }
 .shelf__b { min-width: 0; display: flex; flex-direction: column; line-height: 23px; font-size: 13px; }
 .shelf__b b { font-size: 16px; font-weight: 700; }
 .shelf__p { margin-inline-start: auto; font-size: 13px; font-weight: 600; white-space: nowrap; }
@@ -155,6 +156,14 @@ main { max-width: 1160px; padding: 24px 24px 56px; gap: 28px; }
   body[data-course] .tool-gl { display: none; }
   body[data-course] .site-tools .hs-btn { background: rgba(255,255,255,.62); color: #22122e; }
 }
+.dates { margin-top: 28px; }
+.dates ul { list-style: none; margin: 0; padding: 0; }
+.dates li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.dates li:last-child { border-bottom: 0; }
+.dates b { min-width: 76px; }
+.dates__n { margin-inline-start: auto; font-weight: 600; font-size: 14px; }
+.dates .is-past { opacity: .62; }
+.dates .is-next .dates__n { background: var(--brand-soft); color: var(--brand); border-radius: 999px; padding: 2px 12px; }
 .course { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; }
 .course__res { display: flex; flex-direction: column; }
 .res { padding: 16px 0 20px; border-bottom: 1px solid var(--line); }
@@ -366,7 +375,7 @@ body.reels-page .brand { color: #fff; } body.reels-page .site-tools .hs-btn { ba
   .sl-bar .sl-jump select { min-width: 52px; padding-left: 6px; padding-right: 22px; }
 }
 
-/* ---------- final exam simulator (bank.html?set=final) ---------- */
+/* ---------- exam simulator (bank.html?set=sim) ---------- */
 .sim-facts { margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; font-size: 16px; line-height: 28px; }
 .sim-clock { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .hs-q__meta .sim-clock { margin-inline-start: auto; }

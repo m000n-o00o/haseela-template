@@ -184,4 +184,4 @@ End with a short report: what is done, what you added, mistakes you found in the
 
 ## Optional features
 
-Add these only when the person asks. The commands and file formats are in `docs/FEATURES.md`, and `DEMO` has an example of each except videos: short explanations, highlighted slides, final exam simulator, question sets, printable exams, comprehensive summary, comparison and equation sheets, and reels.
+Add these only when the person asks. The commands and file formats are in `docs/FEATURES.md`, and `DEMO` has an example of each except videos: short explanations, highlighted slides, exam simulator, question sets, printable exams, comprehensive summary, comparison and equation sheets, and reels.

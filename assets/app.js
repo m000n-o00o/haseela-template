@@ -98,26 +98,29 @@
   function daysUntil(iso) { return Math.round((new Date(iso + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5); }
   var WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   function examDay(iso) { var d = new Date(iso + 'T12:00:00'); return WEEKDAYS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
-  // The moment a course's final ends: its "exam_end" in data/courses.json (in the university's time zone, "utc_offset" there, whatever the device's own).
-  // Without an end time the course counts as finished when the exam day is over.
-  var UTC_OFFSET = '+03:00';
-  function examEnd(c) { return Date.parse(c.exam + 'T' + (c.exam_end || '23:59') + ':00' + UTC_OFFSET); }
-  // Days left until a course's final: 0 on the exam day, -1 from the minute the final ends.
-  function daysLeft(c) { return Date.now() >= examEnd(c) ? -1 : Math.max(0, daysUntil(c.exam)); }
-  // Final exam countdown for a course: big value, the line under it, and whether the exam has passed.
-  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-  function countdown(c) {
-    if (!c.exam) return { big: '—', label: 'لم يُعلن الموعد بعد', muted: true };
-    var n = daysLeft(c), when = examDay(c.exam);
-    if (n < 0) return { big: 'انتهى', label: when, muted: true, past: true };
-    if (n === 0) return { big: 'اليوم', label: 'الفاينل اليوم · ' + when };
-    return { big: String(n), label: (n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا') + ' حتى الفاينل · ' + when };
+  // A course's dates for the whole semester: "exams" in data/courses.json, each { type: quiz | midterm | final, title, date, end, chapters: [1, 2] }.
+  // "exam" and "exam_end" are a short way to write the final alone. No dates at all is fine: the site then follows the chapters.
+  // An exam is over at its "end" time (in the university's time zone, "utc_offset" there, whatever the device's own), or when its day is over.
+  var UTC_OFFSET = '+03:00', EXAM_NAME = { quiz: 'كويز', midterm: 'الميد', final: 'الفاينل' };
+  function setExams(c) {
+    var day = function (v) { return /^[+-]\d+$/.test(v || '') ? addDays(today(), +v) : v; }; // "+14" / "-3" = always that many days from today (the sample courses)
+    var L = (c.exams || []).map(function (x) { return { type: x.type || 'quiz', title: x.title || EXAM_NAME[x.type || 'quiz'] || 'اختبار', date: day(x.date), end: x.end, chapters: x.chapters }; });
+    if (c.exam && !L.some(function (x) { return x.type === 'final'; })) L.push({ type: 'final', title: EXAM_NAME.final, date: day(c.exam), end: c.exam_end });
+    c.exams = L.filter(function (x) { return /^\d{4}-\d\d-\d\d$/.test(x.date || ''); }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    var f = c.exams.filter(function (x) { return x.type === 'final'; }).pop();
+    c.exam = f && f.date; c.exam_end = f && f.end;
   }
+  // Days left until an exam: 0 on its day, -1 from the minute it ends.
+  function daysLeft(x) { return Date.now() >= Date.parse(x.date + 'T' + (x.end || '23:59') + ':00' + UTC_OFFSET) ? -1 : Math.max(0, daysUntil(x.date)); }
+  function nextExam(c) { return c.exams.filter(function (x) { return daysLeft(x) >= 0; })[0] || null; }
+  // A course is over once its final has passed.
+  function isOver(c) { return c.exams.some(function (x) { return x.type === 'final'; }) && !nextExam(c); }
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function inDays(n) { return n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : 'بعد ' + countAr(n, 'يوم', 'يومين', 'أيام', 'يومًا'); }
+  // Nearest date first, then the courses without a coming date, then the finished ones.
   function byExam(cs) {
-    return cs.slice().sort(function (a, b) {
-      var ka = (a.exam && daysLeft(a) >= 0 ? '0' : '1') + (a.exam || '9'), kb = (b.exam && daysLeft(b) >= 0 ? '0' : '1') + (b.exam || '9');
-      return ka < kb ? -1 : ka > kb ? 1 : 0;
-    });
+    var key = function (c) { var x = nextExam(c); return x ? '0' + x.date : isOver(c) ? '2' : '1'; };
+    return cs.slice().sort(function (a, b) { var ka = key(a), kb = key(b); return ka < kb ? -1 : ka > kb ? 1 : 0; });
   }
   function countAr(n, one, two, few, many) { return n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10 ? n + ' ' + few : n + ' ' + many); }
   function getJSON(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
@@ -175,11 +178,11 @@
       if (/^[+-]\d\d:\d\d$/.test(d.utc_offset || '')) UTC_OFFSET = d.utc_offset;
       d.courses.forEach(function (c) {
         if (c.name_ar) CNAME[c.code] = c.name_ar;
-        if (/^\+\d+$/.test(c.exam || '')) c.exam = addDays(today(), +c.exam); // "+14" = always 14 days from today (the demo course)
+        setExams(c);
       });
       paintCovers(d.courses);
       return Promise.all(d.courses.map(function (c) {
-        return getJSON('content/' + c.code + '/chapters.json').then(function (x) { c.chapters = x.chapters || []; c.chapters.forEach(function (ch) { if (ch.review) REVIEW[c.code + '/' + ch.n] = ch.label_ar || 'مراجعة الفاينل'; }); }).catch(function () { c.chapters = c.chapters || []; });
+        return getJSON('content/' + c.code + '/chapters.json').then(function (x) { c.chapters = x.chapters || []; c.chapters.forEach(function (ch) { if (ch.review) REVIEW[c.code + '/' + ch.n] = ch.label_ar || 'مراجعة شاملة'; }); }).catch(function () { c.chapters = c.chapters || []; });
       })).then(function () { COURSES = d.courses; return COURSES; });
     });
   }
@@ -370,12 +373,6 @@
   function openReport(ctx) { window.open(reportUrl(ctx), '_blank', 'noopener'); }
 
   // ---------- page: today ----------
-  function nextLine(cs) {
-    var up = byExam(cs).filter(function (c) { return c.exam && daysLeft(c) >= 0; })[0];
-    if (!up) return cs.some(function (c) { return c.exam; }) ? 'انتهت الفاينلات. بالتوفيق في النتائج.' : 'تظهر مواعيد الفاينلات هنا فور إعلانها.';
-    var n = daysLeft(up);
-    return 'أقرب فاينل: ' + cname(up.code) + '، ' + (n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : examDay(up.exam)) + '.';
-  }
   // The chapter to open next in a course: the one being studied, else the first not mastered yet (null when all are mastered).
   function nextChapter(c) {
     var L = c.chapters.slice().sort(function (a, b) { return a.n - b.n; }), st = function (ch) { return store.status(chKey(c.code, ch.n)); };
@@ -388,24 +385,31 @@
   function shortDay(iso) { var d = new Date(iso + 'T12:00:00'); return WEEKDAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
   function pageToday(root) {
     courses().then(function (cs) {
-      var L = byExam(cs), hero = L.filter(function (c) { return c.exam && daysLeft(c) >= 0; })[0], rest = L.filter(function (c) { return c !== hero; });
+      // The big card: an exam that is a week away or less counts down. Any other day it is the next chapter to study.
+      var L = byExam(cs), near = L.filter(function (c) { var x = nextExam(c); return x && daysLeft(x) <= 7; })[0];
+      var open = L.filter(function (c) { return !isOver(c) && nextChapter(c); });
+      var hero = near || open.filter(function (c) { return store.status(chKey(c.code, nextChapter(c).n)) === 'studying'; })[0] || open[0], rest = L.filter(function (c) { return c !== hero; });
       var weak = [];
       cs.forEach(function (c) { c.chapters.forEach(function (ch) { var s = store.status(chKey(c.code, ch.n)); if (s === 'studying') weak.push({ c: c, ch: ch }); }); });
       var rank = {}; L.forEach(function (c, i) { rank[c.code] = i; });
       weak.sort(function (a, b) { return (rank[a.c.code] - rank[b.c.code]) || (a.ch.n - b.ch.n); });
       function heroHtml(c) {
-        var n = daysLeft(c), nx = nextChapter(c), st = nx && store.status(chKey(c.code, nx.n));
+        var x = nextExam(c), n = x ? daysLeft(x) : 0, nx = nextChapter(c), st = nx && store.status(chKey(c.code, nx.n));
         return '<section class="cover hero" data-course="' + c.code + '" aria-labelledby="hero-t">' + art(c.code) +
-          (n > 0 ? '<p class="hero__k">باقي على أقرب فاينل</p><p class="hero__n">' + n + '</p><p class="hero__k">' + (n === 1 ? 'يوم' : n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا') + '</p>'
-            : '<p class="hero__k">الفاينل</p><p class="hero__n hero__n--txt">اليوم</p>') +
-          '<h2 id="hero-t"><a href="course.html?c=' + c.code + '">' + cname(c.code) + '</a></h2><p class="hero__w">' + shortDay(c.exam) + '، ' + doneOf(c).txt + '</p>' +
+          (c !== near ? '<p class="hero__k">' + (st === 'studying' ? 'الشابتر الحالي' : 'الشابتر التالي') + '</p>' + (nx.review ? '<p class="hero__n hero__n--txt">مراجعة</p>' : '<p class="hero__n">' + nx.n + '</p><p class="hero__k ltr">' + esc(nx.title_en) + '</p>')
+            : n > 0 ? '<p class="hero__k">باقي على ' + esc(x.title) + '</p><p class="hero__n">' + n + '</p><p class="hero__k">' + (n === 1 ? 'يوم' : n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا') + '</p>'
+            : '<p class="hero__k">' + esc(x.title) + '</p><p class="hero__n hero__n--txt">اليوم</p>') +
+          '<h2 id="hero-t"><a href="course.html?c=' + c.code + '">' + cname(c.code) + '</a></h2><p class="hero__w">' + (x ? (c === near ? '' : esc(x.title) + ' ') + shortDay(x.date) + '، ' : '') + doneOf(c).txt + '</p>' +
           '<a class="hs-btn hs-btn--primary" href="' + (nx ? 'chapter.html?c=' + c.code + '&ch=' + nx.n : 'course.html?c=' + c.code) + '">' + (nx ? (st === 'studying' ? 'أكمل ' : 'ابدأ ') + chLabel(c.code, nx.n) : 'راجع المادة') + icon(ICO.go) + '</a></section>';
       }
-      root.innerHTML = '<h1 class="sr-only">اليوم</h1>' + (hero ? '' : '<p class="lead">' + nextLine(cs) + '</p>') +
+      root.innerHTML = '<h1 class="sr-only">اليوم</h1>' + (hero ? '' : '<p class="lead">أنهيت كل الشباتر. راجع من بنك الأسئلة متى شئت.</p>') +
         '<div class="home">' + (hero ? heroHtml(hero) : '') + '<nav class="shelf" aria-label="بقية المواد">' + rest.map(function (c) {
-          var cd = countdown(c), d = doneOf(c);
-          return '<a class="cover shelf__i' + (cd.past ? ' is-past' : '') + '" data-course="' + c.code + '" href="course.html?c=' + c.code + '"><span class="shelf__n' + (/^\d/.test(cd.big) ? '' : ' shelf__n--txt') + '">' + cd.big + '</span>' +
-            '<span class="shelf__b"><b>' + cname(c.code) + '</b><span>' + (c.exam ? shortDay(c.exam) : 'لم يُعلن الموعد بعد') + '</span></span><span class="shelf__p">' + d.done + ' من ' + d.total + '</span></a>';
+          // The number is days to the next date; without a date it is the next chapter.
+          var d = doneOf(c), x = nextExam(c), n = x && daysLeft(x), nx = nextChapter(c), over = isOver(c);
+          var big = over ? 'انتهت' : x ? (n ? [n, n === 1 ? 'يوم' : n === 2 ? 'يومان' : n <= 10 ? 'أيام' : 'يومًا'] : 'اليوم') : nx && !nx.review ? [nx.n, 'الشابتر'] : 'مراجعة';
+          var sub = over ? 'انتهى الفاينل' : x ? esc(x.title) + '، ' + shortDay(x.date) : nx ? 'التالي في المذاكرة' : d.total ? 'أتقنت كل الشباتر' : d.txt;
+          return '<a class="cover shelf__i' + (over ? ' is-past' : '') + '" data-course="' + c.code + '" href="course.html?c=' + c.code + '"><span class="shelf__n' + (big.push ? '">' + big[0] + '<small>' + big[1] + '</small>' : ' shelf__n--txt">' + big) + '</span>' +
+            '<span class="shelf__b"><b>' + cname(c.code) + '</b><span>' + sub + '</span></span><span class="shelf__p">' + d.done + ' من ' + d.total + '</span></a>';
         }).join('') + '</nav></div>' +
         '<div class="home2"><section id="due" aria-label="راجع أخطاءك" hidden></section>' +
         (weak.length ? '<section aria-labelledby="weak"><h2 id="weak">شباتر تذاكرها الآن</h2><div class="ch-list">' + weak.slice(0, 5).map(function (w) { return chapterRow(w.c, w.ch, cname(w.c.code)); }).join('') + '</div></section>' : '') + '</div>';
@@ -433,17 +437,25 @@
         document.title = 'حصيلة - المواد';
         root.innerHTML = '<h1>المواد</h1><div class="covers">' +
           byExam(cs).map(function (x) {
+            var e = nextExam(x);
             return '<a class="cover covers__i" data-course="' + x.code + '" href="course.html?c=' + x.code + '">' + art(x.code) + '<b>' + cname(x.code) + '</b><span class="ltr">' + esc(x.name || '') + '</span>' +
               '<span class="covers__f"><span class="tagc">' + (x.chapters.length ? countAr(realChapters(x).length, 'شابتر واحد', 'شابتران', 'شباتر', 'شابترًا') : 'قريبًا') + '</span>' +
-              (x.exam ? '<span class="tagc">' + (daysLeft(x) < 0 ? 'انتهى الفاينل' : 'الفاينل ' + shortDay(x.exam)) + '</span>' : '') + '</span></a>';
+              (e || isOver(x) ? '<span class="tagc">' + (e ? esc(e.title) + ' ' + shortDay(e.date) : 'انتهت المادة') + '</span>' : '') + '</span></a>';
           }).join('') + '</div>';
         return;
       }
       document.title = 'حصيلة - ' + cname(c.code);
       paintCourse(c.code);
-      var d = doneOf(c), left = c.exam ? daysLeft(c) : null;
+      var d = doneOf(c), next = nextExam(c);
       var rv = c.chapters.filter(function (ch) { return ch.review; })[0];
-      var when = left === null ? 'لم يُعلن موعد الفاينل' : left < 0 ? 'انتهى الفاينل' : left === 0 ? 'الفاينل اليوم' : left === 1 ? 'الفاينل بكرة' : 'الفاينل بعد ' + countAr(left, 'يوم', 'يومين', 'أيام', 'يومًا');
+      var when = next ? esc(next.title) + ' ' + inDays(daysLeft(next)) + (daysLeft(next) ? '، ' + shortDay(next.date) : '') : isOver(c) ? 'انتهت المادة' : '';
+      // Every date of the semester, with the chapters each one covers.
+      function dates() {
+        return !c.exams.length ? '' : '<section class="dates" aria-labelledby="dates"><h2 id="dates">المواعيد</h2><ul>' + c.exams.map(function (x) {
+          var n = daysLeft(x), chs = x.chapters || [];
+          return '<li class="' + (n < 0 ? 'is-past' : x === next ? 'is-next' : '') + '"><b>' + esc(x.title) + '</b><span>' + shortDay(x.date) + (chs.length ? ' · ' + (chs.length === 1 ? 'الشابتر ' : 'الشباتر ') + chs.join('، ') : '') + '</span><span class="dates__n">' + (n < 0 ? 'انتهى' : inDays(n)) + '</span></li>';
+        }).join('') + '</ul></section>';
+      }
       // One row per thing to open: what it is, one short line, and an arrow (page) or a download mark (PDF).
       function res(t, sub, href, pdf) {
         return '<a class="ch-row res" href="' + href + '"' + (pdf ? ' target="_blank" rel="noopener"' : '') + '><span class="ch-row__b"><b>' + t + '</b><span class="ch-row__s">' + sub + '</span></span>' + icon(pdf ? ICO.down : ICO.go) + '</a>';
@@ -451,15 +463,15 @@
       function file(f) { return 'content/' + c.code + '/' + encodeURI(f); }
       root.innerHTML = '<header class="cover phead">' + art(c.code) + '<nav class="path" aria-label="المسار"><a href="course.html">المواد</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">' + cname(c.code) + '</span></nav>' +
         '<h1>' + cname(c.code) + '</h1><p class="phead__en ltr">' + esc([c.id, c.name].filter(Boolean).join(' · ')) + '</p>' +
-        '<div class="row"><span class="tagc">' + when + (left > 0 ? '، ' + shortDay(c.exam) : '') + '</span><span class="tagc">' + d.txt + '</span></div>' +
+        '<div class="row">' + (when ? '<span class="tagc">' + when + '</span>' : '') + '<span class="tagc">' + d.txt + '</span></div>' +
         '<div class="hs-progress"><span style="width:' + (d.total ? Math.round(d.done / d.total * 100) : 0) + '%"></span></div></header>' +
         '<div class="tabs tabs--two" role="tablist" aria-label="أقسام المادة"><button type="button" role="tab" data-p="chapters" aria-selected="true">الشباتر</button><button type="button" role="tab" data-p="res" aria-selected="false">المراجعة والملفات</button></div>' +
         '<div class="course" data-show="chapters"><section class="course__ch" aria-labelledby="chapters"><h2 id="chapters">الشباتر</h2><div class="ch-list">' +
-        c.chapters.map(function (ch) { return chapterRow(c, ch); }).join('') + '</div>' + (c.complete ? '' : '<p class="muted">بقية الشباتر تُضاف عند تجهيزها.</p>') + '</section>' +
+        c.chapters.map(function (ch) { return chapterRow(c, ch); }).join('') + '</div>' + (c.complete ? '' : '<p class="muted">بقية الشباتر تُضاف عند تجهيزها.</p>') + dates() + '</section>' +
         '<aside class="course__res" aria-label="المراجعة والملفات">' +
         '<h2 class="course__h">المراجعة والملفات</h2><div class="ch-list">' +
-        (rv ? res(esc(chapterName(rv.n, c.code)), 'سلايدات الفاينل المختارة مع ترجمتها وأسئلتها', 'chapter.html?c=' + c.code + '&ch=' + rv.n) : '') +
-        (c.final_sim ? res('محاكي الفاينل', 'اختبار كامل، والإجابات بعد التسليم', 'bank.html?c=' + c.code + '&set=final') : '') +
+        (rv ? res(esc(chapterName(rv.n, c.code)), 'سلايدات مختارة مع ترجمتها وأسئلتها', 'chapter.html?c=' + c.code + '&ch=' + rv.n) : '') +
+        (c.exam_sim ? res('محاكي الاختبار', 'اختبار كامل، والإجابات بعد التسليم', 'bank.html?c=' + c.code + '&set=sim') : '') +
         (c.question_sets || []).map(function (x) { return res(esc(x.title), esc(x.sub || 'أسئلة مع الإجابات والشرح'), 'bank.html?c=' + c.code + '&set=q-' + encodeURIComponent(x.id)); }).join('') +
         res('أسئلة المادة', 'الكويزات والميد والأسئلة الإضافية', 'bank.html?c=' + c.code) +
         (c.exam_files ? res('ملفات الميد والكويزات', 'ملفات PDF للطباعة، بحلول وبدون حلول', 'bank.html?c=' + c.code + '&set=files') : '') +
@@ -640,9 +652,9 @@
         '<a href="course.html?c=' + c.code + '">' + cname(c.code) + '</a><span class="sep" aria-hidden="true">›</span>' +
         '<details class="path-menu"><summary>' + chapterName(n, c.code) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="path-list" role="menu">' + chList + '</div></details></nav>' +
         '<h1 class="ltr">' + esc(ch.title_en) + '</h1><p class="phead__en">' + esc(ch.title_ar) + '</p>' +
-        (ch.review ? '<p class="small muted" style="margin:0">' + ch.slides + ' سلايدًا مختارة للفاينل من كل الشباتر، وعلى كل سلايد رقم شابتره وسلايده الأصلي.</p>' : '') +
+        (ch.review ? '<p class="small muted" style="margin:0">' + ch.slides + ' سلايدًا مختارة من كل الشباتر، وعلى كل سلايد رقم شابتره وسلايده الأصلي.</p>' : '') +
         (ch.brief ? '<div class="stack ch-mode" style="gap:6px"><div class="seg" role="group" aria-label="طريقة المذاكرة" id="ch-mode" style="align-self:flex-start;width:fit-content"><button type="button" data-m="brief" aria-pressed="' + isBrief + '">الملخص</button><button type="button" data-m="full" aria-pressed="' + !isBrief + '">الشابتر كامل</button></div>' +
-          '<p class="small muted" style="margin:0">' + (isBrief ? 'الملخص المطلوب للفاينل، ويغطي ' + (briefChs.length > 1 ? 'الشابترين ' + briefChs.join(' و') + ' معًا' : 'الشابتر كله') + '.' : 'كل سلايدات الشابتر وأسئلته كما هي.') + '</p></div>' : '') +
+          '<p class="small muted" style="margin:0">' + (isBrief ? 'الملخص المطلوب للاختبار، ويغطي ' + (briefChs.length > 1 ? 'الشابترين ' + briefChs.join(' و') + ' معًا' : 'الشابتر كله') + '.' : 'كل سلايدات الشابتر وأسئلته كما هي.') + '</p></div>' : '') +
         '<label class="row status-chips"><span class="small muted">الحالة:</span><select id="ch-status" class="hs-chip st-sel">' +
         ['new', 'studying', 'mastered'].map(function (s) { return '<option value="' + s + '">' + STATUS[s] + '</option>'; }).join('') + '</select></label></header>' +
         '<div class="tabs" role="tablist" aria-label="أقسام الشابتر">' + tabs.map(function (t) { return '<button type="button" role="tab" id="tab-' + t[0] + '" aria-controls="panel" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>' +
@@ -1245,25 +1257,25 @@
     }).catch(fail(root));
   }
 
-  // The course's final exam simulator (bank.html?c=DEMO&set=final): an exam run. Answers and explanations show only after handing it in.
+  // The course's exam simulator (bank.html?c=DEMO&set=sim): an exam run. Answers and explanations show only after handing it in.
   // Without &v= the page lists the versions; &v=v1 / v2 runs one.
-  // Questions: content/<code>/final-sim.json (tools/final_sim.js). The run is saved on the device, so closing the page doesn't lose it.
+  // Questions: content/<code>/exam-sim.json (tools/exam_sim.js). The run is saved on the device, so closing the page doesn't lose it.
   function pageSim(root) {
     courses().then(function (cs) {
       var c = cs.filter(function (x) { return x.code === qs('c'); })[0];
-      if (!c || !c.final_sim) { location.replace('course.html'); return; }
-      return getJSON('content/' + c.code + '/final-sim.json').then(function (d) {
+      if (!c || !c.exam_sim) { location.replace('course.html'); return; }
+      return getJSON('content/' + c.code + '/exam-sim.json').then(function (d) {
         var saved = store.data.sim = store.data.sim || {}, NAMES = {}, one = d.sets.length === 1, anyPdf = d.sets.some(function (x) { return x.pdf; });
         d.sets.forEach(function (x, k) { // "النسخة 1: اختياري كله"
           var tf = x.questions.filter(function (q) { return q.type === 'tf'; }).length;
-          NAMES[x.v] = (one ? 'الاختبار' : 'النسخة ' + (k + 1)) + ': ' + (!tf ? 'اختياري كله' : tf === x.questions.length ? 'صح وخطأ كله' : 'اختياري وصح وخطأ');
+          NAMES[x.v] = (x.title ? esc(x.title) : one ? 'الاختبار' : 'النسخة ' + (k + 1)) + ': ' + (!tf ? 'اختياري كله' : tf === x.questions.length ? 'صح وخطأ كله' : 'اختياري وصح وخطأ');
         });
-        var set = d.sets.filter(function (x) { return x.v === qs('v'); })[0], home = 'bank.html?c=' + c.code + '&set=final';
-        document.title = 'حصيلة - محاكي الفاينل';
+        var set = d.sets.filter(function (x) { return x.v === qs('v'); })[0], home = 'bank.html?c=' + c.code + '&set=sim';
+        document.title = 'حصيلة - محاكي الاختبار';
         paintCourse(c.code);
         function crumb(t, h) { return '<span class="sep" aria-hidden="true">›</span>' + (h ? '<a href="' + h + '">' + t + '</a>' : '<span aria-current="page">' + t + '</span>'); }
-        root.innerHTML = '<header class="cover phead">' + art(c.code) + '<nav class="path" aria-label="المسار"><a href="course.html">المواد</a>' + crumb(cname(c.code), 'course.html?c=' + c.code) + (set ? crumb('محاكي الفاينل', home) + crumb(NAMES[set.v].split(':')[0]) : crumb('محاكي الفاينل')) + '</nav>' +
-          '<h1>محاكي الفاينل</h1><p style="margin:0">' + (set ? (one ? NAMES[set.v].split(': ')[1] : NAMES[set.v]) : 'أسئلة على نمط اختبارات المادة') + '</p></header><div id="x-host"></div>';
+        root.innerHTML = '<header class="cover phead">' + art(c.code) + '<nav class="path" aria-label="المسار"><a href="course.html">المواد</a>' + crumb(cname(c.code), 'course.html?c=' + c.code) + (set ? crumb('محاكي الاختبار', home) + crumb(NAMES[set.v].split(':')[0]) : crumb('محاكي الاختبار')) + '</nav>' +
+          '<h1>محاكي الاختبار</h1><p style="margin:0">' + (set ? (one ? NAMES[set.v].split(': ')[1] : NAMES[set.v]) : 'أسئلة على نمط اختبارات المادة') + '</p></header><div id="x-host"></div>';
         var host = $('#x-host');
         // A saved run counts only while the version still has the same questions.
         function savedRun(x) {
@@ -1271,11 +1283,11 @@
           return r && r.order.length === x.questions.length && x.questions.every(function (q) { return r.order.indexOf(q.id) !== -1; }) ? r : null;
         }
         function rightIn(q, r) { return r.picks[q.id] === (q.type === 'tf' ? (q.answer ? 0 : 1) : q.answer); }
-        // The printable files, when the course has them (set.pdf, from tools/final_sim.js).
+        // The printable files, when the course has them (set.pdf, from tools/exam_sim.js).
         function pdfs() {
           var rows = d.sets.filter(function (x) { return x.pdf; }).map(function (x) {
             return [['No', 'بدون حلول', 'للحل على الورق أو الآيباد'], ['With', 'مع الحلول', 'الإجابة والشرح تحت كل سؤال']].map(function (f) {
-              return '<a class="ch-row" href="content/' + c.code + '/' + c.code + '-Final-Simulator-' + x.v.toUpperCase() + '-' + f[0] + '-Answers.pdf" target="_blank" rel="noopener"><span class="ch-row__b"><b>' + (one ? 'المحاكي' : NAMES[x.v].split(':')[0]) + '، ' + f[1] + '</b><span class="ch-row__s">' + f[2] + '</span></span>' + icon(ICO.down) + '</a>';
+              return '<a class="ch-row" href="content/' + c.code + '/' + c.code + '-Exam-Simulator-' + x.v.toUpperCase() + '-' + f[0] + '-Answers.pdf" target="_blank" rel="noopener"><span class="ch-row__b"><b>' + (one ? 'المحاكي' : NAMES[x.v].split(':')[0]) + '، ' + f[1] + '</b><span class="ch-row__s">' + f[2] + '</span></span>' + icon(ICO.down) + '</a>';
             }).join('');
           }).join('');
           return rows && '<section><h2>ملفات PDF</h2><div class="ch-list">' + rows + '</div></section>';
@@ -1285,8 +1297,8 @@
             var r = savedRun(x), m = x.questions.filter(function (q) { return q.type === 'mcq'; }).length, n = x.questions.length;
             var what = m === n ? countAr(n, 'سؤال اختياري واحد', 'سؤالان اختياريان', 'أسئلة اختيارية', 'سؤالًا اختياريًا') : m + ' اختياري و' + (n - m) + ' صح وخطأ';
             var state = !r ? '' : r.done ? ' · آخر نتيجة: ' + x.questions.filter(function (q) { return rightIn(q, r); }).length + ' من ' + n : ' · أجبت عن ' + Object.keys(r.picks).length + ' من ' + n;
-            return '<a class="ch-row" href="' + home + '&v=' + x.v + '"><span class="tile">' + (k + 1) + '</span><span class="ch-row__b"><b>' + NAMES[x.v].split(': ')[1] + '</b><span class="ch-row__s">' + what + state + '</span></span>' + icon(ICO.go) + '</a>';
-          }).join('') + '</div></section>' + pdfs() + '<section><h2>قبل أن تبدأ</h2><ul class="sim-facts"><li>' + (one ? 'الأسئلة جديدة' : 'الأسئلة جديدة ومختلفة بين النسخ') + '، وليست أسئلة الفاينل نفسها.</li><li>الإجابات والشرح تظهر بعد التسليم، وتقدّمك محفوظ لو خرجت.</li></ul></section></div>';
+            return '<a class="ch-row" href="' + home + '&v=' + x.v + '"><span class="tile">' + (k + 1) + '</span><span class="ch-row__b"><b>' + (one ? NAMES[x.v].split(': ')[1] : NAMES[x.v]) + '</b><span class="ch-row__s">' + what + state + '</span></span>' + icon(ICO.go) + '</a>';
+          }).join('') + '</div></section>' + pdfs() + '<section><h2>قبل أن تبدأ</h2><ul class="sim-facts"><li>' + (one ? 'الأسئلة جديدة' : 'الأسئلة جديدة ومختلفة بين النسخ') + '، وليست أسئلة الاختبار نفسها.</li><li>الإجابات والشرح تظهر بعد التسليم، وتقدّمك محفوظ لو خرجت.</li></ul></section></div>';
           return;
         }
         var byId = {}, all = set.questions, run = savedRun(set), onlyWrong = true, asking = false;
@@ -1389,7 +1401,7 @@
   }
   function pageBank(root) {
     if (/^q-/.test(qs('set') || '')) { pageSet(root, qs('set').slice(2)); return; }
-    if (qs('set') === 'final') { pageSim(root); return; }
+    if (qs('set') === 'sim') { pageSim(root); return; }
     if (qs('set') === 'files') { pageFiles(root); return; }
     if (qs('set') === 'sheets') { pageSheets(root, 'extra'); return; }
     if (qs('set') === 'summaries') { pageSheets(root, 'summary'); return; }
@@ -1462,14 +1474,17 @@
       if (!Array.isArray(P.rest)) P.rest = { fri: [5], frisat: [5, 6] }[P.rest] || [];
       var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
       var ORDER = {
-        final: ['حسب الفاينل', 'تبدأ بالمادة الأقرب فاينلها، وكل مادة تخلص قبل فاينلها.'],
+        final: ['حسب أقرب موعد', 'تبدأ بما يدخل في أقرب كويز أو اختبار، وما ليس له موعد يأتي بعده.'],
         seq: ['مادة مادة', 'تخلّص المادة كاملة ثم تبدأ بالتي بعدها. اسحب المادة لتغيير ترتيبها.'],
-        par: ['بالتوازي', 'كل يوم فيه أكثر من مادة، والأقرب فاينلها تأخذ نصيبًا أكبر.']
+        par: ['بالتوازي', 'كل يوم فيه أكثر من مادة، والأقرب موعدها تأخذ نصيبًا أكبر.']
       };
       var t0 = today(), NOEXAM = '9999-12-31';
-      var live = cs.filter(function (c) { return (c.exam || NOEXAM) > t0 && c.chapters.length; }); // finals already held have nothing left to plan
-      var byExam = live.slice().sort(function (a, b) { var x = a.exam || NOEXAM, y = b.exam || NOEXAM; return x < y ? -1 : x > y ? 1 : 0; }).map(function (c) { return c.code; });
-      // Saved custom order: drop courses whose final passed, add new ones at the end.
+      var live = cs.filter(function (c) { return c.chapters.length && !(c.exam && c.exam <= t0); }); // finished courses have nothing left to plan
+      // What each chapter is due for: the first coming exam that covers it ("chapters" of the exam; without them it covers all).
+      function dueOf(c, n) { var x = c.exams.filter(function (x) { return x.date > t0 && (!x.chapters || x.chapters.indexOf(n) !== -1); })[0]; return x ? x.date : NOEXAM; }
+      function firstOf(c) { var x = c.exams.filter(function (x) { return x.date > t0; })[0]; return x ? x.date : NOEXAM; }
+      var byExam = live.slice().sort(function (a, b) { var x = firstOf(a), y = firstOf(b); return x < y ? -1 : x > y ? 1 : 0; }).map(function (c) { return c.code; });
+      // Saved custom order: drop finished courses, add new ones at the end.
       P.seq = (Array.isArray(P.seq) ? P.seq : []).filter(function (k) { return byExam.indexOf(k) !== -1; });
       byExam.forEach(function (k) { if (P.seq.indexOf(k) === -1) P.seq.push(k); });
       // Courses left out of the plan (new courses join by default).
@@ -1481,7 +1496,7 @@
         var base = w === 1 ? 'ساعة' : w === 2 ? 'ساعتان' : countAr(w, '', '', 'ساعات', 'ساعة');
         return half ? base + ' ونصف' : (w === 1 ? 'ساعة واحدة' : base); }
       function chAr(n) { return countAr(n, 'شابتر واحد', 'شابتران', 'شباتر', 'شابتر'); }
-      root.innerHTML = '<section><h1>مخطط المذاكرة</h1><p class="muted" style="margin:0">خطة يومية حتى الفاينل، تبدأ بالشباتر التي تحتاج إلى مذاكرة، وتوزّع البقية على الأيام.</p></section>' +
+      root.innerHTML = '<section><h1>مخطط المذاكرة</h1><p class="muted" style="margin:0">خطة يومية من أول الترم إلى آخره. تبدأ بالشباتر التي تحتاج إلى مذاكرة، وتنهي ما يدخل في كل كويز أو اختبار قبل موعده.</p></section>' +
         '<div class="split"><aside class="hs-card side no-print" aria-labelledby="setup"><h2 id="setup" style="font-size:18px">إعداد الخطة</h2>' +
         '<div class="field"><span id="pl-cl">المواد</span><details class="multi" id="pl-cd"><summary aria-labelledby="pl-cl" id="pl-cs"></summary><div id="pl-c" class="multi-list">' + byExam.map(function (k) { return '<label><input type="checkbox" value="' + esc(k) + '">' + esc(cname(k)) + '</label>'; }).join('') + '</div></details><p id="pl-cn" class="small" style="margin:6px 0 0;color:var(--must-know)" hidden>لازم تبقى مادة واحدة على الأقل.</p></div>' +
         '<div class="field"><span id="pl-sl">طريقة التقسيم</span><div class="seg pl-seg" role="group" aria-labelledby="pl-sl"><button type="button" data-split="ch">بعدد الشباتر</button><button type="button" data-split="hours">بالساعات</button></div></div>' +
@@ -1527,18 +1542,18 @@
       Array.prototype.slice.call(document.querySelectorAll('#pl-r input')).forEach(function (cb) { cb.checked = P.rest.indexOf(+cb.value) !== -1; });
       var KIND = { 'شرح': 'background:var(--brand-soft);color:var(--brand)', 'أسئلة': 'background:var(--must-know-soft);color:var(--must-know)', 'مراجعة': 'background:var(--example-soft);color:var(--example)' };
       var EXAM = {};
-      cs.forEach(function (c) { if (c.exam) (EXAM[c.exam] = EXAM[c.exam] || []).push(c.code); });
+      live.forEach(function (c) { c.exams.forEach(function (x) { (EXAM[x.date] = EXAM[x.date] || []).push({ c: c.code, t: x.title }); }); }); // date -> what is on that day
       var rest = function () { return P.rest.length >= 7 ? [] : P.rest; };
       var isRest = function (iso) { return rest().indexOf(new Date(iso + 'T12:00:00').getDay()) !== -1; };
       var studyDays = function (from, to) { var k = 0; for (var x = from; x < to; x = addDays(x, 1)) if (!isRest(x)) k++; return k; };
       function make() {
         var st = { 'new': 0, studying: 1, mastered: 2 }, items = [], ch = P.split === 'ch';
         live.filter(function (c) { return isIn(c.code); }).forEach(function (c) {
-          c.chapters.forEach(function (chp) { items.push({ c: c.code, n: chp.n, t: chp.title_en, s: store.status(chKey(c.code, chp.n)), e: c.exam || NOEXAM }); });
+          c.chapters.forEach(function (chp) { items.push({ c: c.code, n: chp.n, t: chp.title_en, s: store.status(chKey(c.code, chp.n)), e: dueOf(c, chp.n) }); });
         });
         // Inside each course: chapters not started first, then those being studied, then a review of the mastered ones.
         var byStatus = function (a, b) { return st[a.s] - st[b.s]; };
-        if (P.order === 'seq') items.sort(function (a, b) { return P.seq.indexOf(a.c) - P.seq.indexOf(b.c) || byStatus(a, b); });
+        if (P.order === 'seq') items.sort(function (a, b) { return P.seq.indexOf(a.c) - P.seq.indexOf(b.c) || (a.e < b.e ? -1 : a.e > b.e ? 1 : byStatus(a, b)); });
         else items.sort(function (a, b) { return a.e < b.e ? -1 : a.e > b.e ? 1 : a.c < b.c ? -1 : a.c > b.c ? 1 : byStatus(a, b); });
         // A unit is what one "slot" of the day holds: a whole chapter (split by chapters) or one task (split by hours).
         var units = items.map(function (it) {
@@ -1547,25 +1562,26 @@
         });
         if (!ch) units = [].concat.apply([], units.map(function (u) { return u.tasks.map(function (t) { return { e: u.e, c: u.c, tasks: [t] }; }); }));
         if (P.order === 'par') {
-          // Spread each course evenly over the days before its final, then interleave the courses by that pace.
-          var count = {}, seen = {}, room = {};
-          units.forEach(function (u) { count[u.c] = (count[u.c] || 0) + 1; });
+          // Spread what each exam covers evenly over the days before it (after the course's previous exam), then interleave the courses by that pace.
+          var count = {}, seen = {}, room = {}, from = {}, end = {};
+          units.forEach(function (u) { var g = u.c + u.e; count[g] = (count[g] || 0) + 1; });
           units.forEach(function (u) {
-            if (!(u.c in room)) room[u.c] = u.e === NOEXAM ? 365 : Math.max(1, studyDays(t0, u.e));
-            seen[u.c] = (seen[u.c] || 0) + 1; u.key = seen[u.c] / count[u.c] * room[u.c];
+            var g = u.c + u.e;
+            if (!(g in room)) { from[g] = end[u.c] || 0; end[u.c] = Math.max(from[g] + 1, u.e === NOEXAM ? from[g] + 7 * count[g] : studyDays(t0, u.e)); room[g] = end[u.c] - from[g]; }
+            seen[g] = (seen[g] || 0) + 1; u.key = from[g] + seen[g] / count[g] * room[g];
           });
           units.sort(function (a, b) { return a.key - b.key || (a.e < b.e ? -1 : a.e > b.e ? 1 : 0); });
         }
         var per = ch ? P.cpd : Math.max(1, Math.round(P.hours / 1.5));
-        var exams = Object.keys(EXAM).filter(function (x) { return x > t0 && EXAM[x].some(isIn); }).sort();
-        // Never more than the chosen load a day. What cannot fit before its final is listed instead of overloading the days.
+        var exams = Object.keys(EXAM).filter(function (x) { return x > t0 && EXAM[x].some(function (y) { return isIn(y.c); }); }).sort();
+        // Never more than the chosen load a day. What cannot fit before its exam is listed instead of overloading the days.
         function sched(queue, per) {
           var days = [], d = t0, pulled = false, left = [];
           while (queue.length) {
             queue = queue.filter(function (u) { if (u.e <= d) { left.push(u); return false; } return true; });
             if (!queue.length) break;
             if (!isRest(d)) {
-              // First what a close final needs, then the next units in the chosen order.
+              // First what a close exam needs, then the next units in the chosen order.
               var pick = [];
               exams.forEach(function (x) {
                 var mine = queue.filter(function (u) { return u.e <= x; }), must = mine.length - (studyDays(d, x) - 1) * per;
@@ -1594,19 +1610,22 @@
         var dayOf = function (iso) { var x = days.filter(function (y) { return y.date === iso; })[0]; if (!x) { x = { date: iso, tasks: [] }; days.push(x); } return x; };
         exams.forEach(function (ex) {
           dayOf(ex);
-          // A quick review of the whole course on the last study day before its final.
+          // A quick review on the last study day before each exam.
           var r = addDays(ex, -1);
           while (r >= t0 && isRest(r)) r = addDays(r, -1);
           if (r < t0) return;
           var day = dayOf(r);
-          EXAM[ex].forEach(function (code) { if (isIn(code) && live.some(function (c) { return c.code === code; })) day.tasks.push({ c: code, n: 0, t: 'Final review', k: 'مراجعة' }); });
+          EXAM[ex].forEach(function (y) { if (isIn(y.c)) day.tasks.push({ c: y.c, n: 0, t: 'Review', x: y.t, k: 'مراجعة' }); });
         });
         days.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
         P.plan = days; // ticks are kept by task, so they survive a rebuilt plan
         P.meta = { split: P.split, v: ch ? P.cpd : P.hours, order: P.order, skip: P.skip.slice(), short: short, pulled: res.pulled && P.order === 'seq' };
         store.save(); paint();
       }
-      function exOn(iso) { var sk = meta().skip || []; return (EXAM[iso] || []).filter(function (k) { return sk.indexOf(k) === -1; }); }
+      function exOn(iso) { var sk = meta().skip || []; return (EXAM[iso] || []).filter(function (y) { return sk.indexOf(y.c) === -1; }); }
+      function exTxt(iso) { return exOn(iso).map(function (y) { return esc(y.t + ' ' + cname(y.c)); }).join(' و'); }
+      function taskId(t) { return t.c + '/' + (t.x ? '0-' + t.x : t.n) + '/' + t.k; }
+      function revTxt(t) { return 'مراجعة قبل ' + (t.x || 'الاختبار'); }
       // Once a plan exists, every settings change rebuilds it right away.
       function regen() { if (P.plan && P.plan.length) make(); }
       function meta() { return P.meta || { split: 'hours', v: P.hours, order: 'final' }; }
@@ -1625,12 +1644,12 @@
         sum.hidden = false;
         var nIn = byExam.filter(function (k) { return (m.skip || []).indexOf(k) === -1; }).length;
         sum.innerHTML = esc((nIn < byExam.length ? countAr(nIn, 'مادة واحدة', 'مادتان', 'مواد', 'مادة') + ' · ' : '') + loadTxt(m) + ' · ' + ORDER[m.order][0]) + ' · <button type="button" class="linkish" id="pl-edit">تعديل</button>' +
-          (m.pulled ? '<br>قدّمنا بعض الشباتر على ترتيبك حتى تخلص كل مادة قبل فاينلها.' : '');
+          (m.pulled ? '<br>قدّمنا بعض الشباتر على ترتيبك حتى تخلص كل مادة قبل موعدها.' : '');
         $('#pl-edit').onclick = function () { root.querySelector('.split').classList.toggle('is-editing'); $('#setup').scrollIntoView({ block: 'center' }); };
         if (m.short) {
           var tot = 0, parts = Object.keys(m.short.by).map(function (k) { tot += m.short.by[k]; return cname(k) + ' (' + m.short.by[k] + ')'; });
           var needTxt = m.split === 'ch' ? chAr(m.short.need) + ' في اليوم' : hoursAr(m.short.need) + ' يوميًا';
-          $('#pl-short').innerHTML = '<p style="margin:0"><b>الوقت ما يكفي بهذا الإعداد:</b> ' + chAr(tot) + ' بدون مكان قبل الفاينل (' + esc(parts.join('، ')) + ').</p>' +
+          $('#pl-short').innerHTML = '<p style="margin:0"><b>الوقت ما يكفي بهذا الإعداد:</b> ' + chAr(tot) + ' بدون مكان قبل موعدها (' + esc(parts.join('، ')) + ').</p>' +
             (m.short.need ? '<p style="margin:0">تحتاج ' + needTxt + ' على الأقل حتى تخلص كل شي.</p><button type="button" class="hs-btn hs-btn--secondary" id="pl-need" style="align-self:flex-start;padding:6px 14px;font-size:14px">اعتمد ' + needTxt + '</button>'
               : '<p style="margin:0">حتى أعلى إعداد ما يكفي، فجرّب مواد أقل أو أيام راحة أقل.</p>');
           $('#pl-short').hidden = false;
@@ -1638,15 +1657,15 @@
         }
         var fmt = function (iso) { try { return new Date(iso + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) { return iso; } };
         host.innerHTML = P.plan.map(function (day, di) {
-          var ex = exOn(day.date).map(cname).join(' و'), load = dayLoad(day);
+          var ex = exTxt(day.date), load = dayLoad(day);
           return '<div class="hs-card" style="padding:16px 20px' + (ex ? ';border-color:var(--brand)' : '') + '"><div class="row" style="justify-content:space-between;margin-bottom:8px;gap:8px"><p style="margin:0;font-weight:600">' + fmt(day.date) + '</p>' +
-            (ex ? '<span style="font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--brand);color:var(--on-brand)">فاينل ' + ex + '</span>' : '') +
+            (ex ? '<span style="font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--brand);color:var(--on-brand)">' + ex + '</span>' : '') +
             (load ? '<p class="small muted" style="margin:0' + (ex ? '' : ';margin-inline-start:auto') + '">' + load + '</p>' : '') + '</div>' +
             day.tasks.map(function (t, ti) {
-              var id = t.c + '/' + t.n + '/' + t.k;
-              return '<label data-course="' + t.c + '" class="pl-task' + (P.done[id] ? ' is-done' : '') + '"><input type="checkbox" data-id="' + id + '"' + (P.done[id] ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--brand)">' +
+              var id = esc(taskId(t));
+              return '<label data-course="' + t.c + '" class="pl-task' + (P.done[taskId(t)] ? ' is-done' : '') + '"><input type="checkbox" data-id="' + id + '"' + (P.done[taskId(t)] ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--brand)">' +
                 '<span class="pl-task__c">' + cname(t.c) + '</span>' + (t.n ? '<a dir="ltr" class="hs-en pl-task__t" href="chapter.html?c=' + t.c + '&ch=' + t.n + (t.k === 'أسئلة' ? '#questions' : '') + '">' + esc(t.t) + '</a>'
-                  : '<a class="pl-task__t" style="font-weight:600" href="course.html?c=' + t.c + '">مراجعة شاملة قبل الفاينل</a>') +
+                  : '<a class="pl-task__t" style="font-weight:600" href="course.html?c=' + t.c + '">' + esc(revTxt(t)) + '</a>') +
                 '<span class="pl-task__k" style="' + KIND[t.k] + '">' + t.k + '</span></label>';
             }).join('') + '</div>';
         }).join('');
@@ -1658,16 +1677,16 @@
         var restTxt = P.rest.length ? P.rest.slice().sort().map(function (i) { return DAYS[i]; }).join('، ') : 'لا يوجد';
         var nTasks = plan.reduce(function (a, d) { return a + d.tasks.length; }, 0), nDays = plan.filter(function (d) { return d.tasks.length; }).length;
         var EN = { 'شرح': 'Explanation', 'أسئلة': 'Questions', 'مراجعة': 'Review' }, CLS = { 'شرح': 'k-a', 'أسئلة': 'k-b', 'مراجعة': 'k-c' };
-        var html = '<div class="ps-cover">' + LOGO + '<div class="t"><p class="kind">مخطط المذاكرة · خطة يومية حتى الفاينل</p><h1>Study Plan</h1></div>' +
+        var html = '<div class="ps-cover">' + LOGO + '<div class="t"><p class="kind">مخطط المذاكرة · خطة يومية</p><h1>Study Plan</h1></div>' +
           '<div class="meta"><b>' + nDays + '</b>أيام المذاكرة<br>' + countAr(nTasks, 'مهمة واحدة', 'مهمتان', 'مهام', 'مهمة') + '</div></div>' +
           '<div class="ps-how"><p>من ' + fmt(first) + ' إلى ' + fmt(last) + ' · ' + loadTxt(m) + ' · ترتيب المواد: ' + ORDER[m.order][0] + ' · أيام الراحة: ' + restTxt + '</p>' +
           '<p class="ps-legend"><span><i style="background:#5b3768"></i>شرح: اقرأ شرح الشابتر وملخصه</span><span><i style="background:#c46a1b"></i>أسئلة: حلّ أسئلة الشابتر</span><span><i style="background:#4a6626"></i>مراجعة: راجع الملخص والتعاريف</span></p></div>' +
           '<h2>الأيام</h2>';
         plan.forEach(function (day, di) {
-          var ex = exOn(day.date).map(cname).join(' و');
-          html += '<div class="ps-day"><div class="ps-head"><span class="num">' + (di + 1) + '</span><span class="src">' + fmt(day.date) + '</span>' + (ex ? '<span class="src" style="background:#5b3768;color:#fbf9f4">فاينل ' + ex + '</span>' : '') + '<span class="hrs">' + dayLoad(day) + '</span></div><ul class="ps-tasks">' +
+          var ex = exTxt(day.date);
+          html += '<div class="ps-day"><div class="ps-head"><span class="num">' + (di + 1) + '</span><span class="src">' + fmt(day.date) + '</span>' + (ex ? '<span class="src" style="background:#5b3768;color:#fbf9f4">' + ex + '</span>' : '') + '<span class="hrs">' + dayLoad(day) + '</span></div><ul class="ps-tasks">' +
             day.tasks.map(function (t, ti) {
-              return '<li><span class="box' + (P.done[t.c + '/' + t.n + '/' + t.k] ? ' on' : '') + '"></span><span class="code">' + cname(t.c) + '</span><span class="en">' + (t.n ? (REVIEW[t.c + '/' + t.n] ? '<b>' + esc(t.t) + '</b>' : '<b>Ch ' + t.n + '</b> · ' + esc(t.t)) : '<b>Final review</b> · مراجعة شاملة قبل الفاينل') + '</span><span class="kind ' + CLS[t.k] + '">' + t.k + ' <i>' + EN[t.k] + '</i></span></li>';
+              return '<li><span class="box' + (P.done[taskId(t)] ? ' on' : '') + '"></span><span class="code">' + cname(t.c) + '</span><span class="en">' + (t.n ? (REVIEW[t.c + '/' + t.n] ? '<b>' + esc(t.t) + '</b>' : '<b>Ch ' + t.n + '</b> · ' + esc(t.t)) : '<b>Review</b> · ' + esc(revTxt(t))) + '</span><span class="kind ' + CLS[t.k] + '">' + t.k + ' <i>' + EN[t.k] + '</i></span></li>';
             }).join('') + '</ul></div>';
         });
         html += '<div class="ps-notice"><p>المحتوى اجتهاد من الطلاب، والمرجع الأول هو السلايدات وشرح الدكتور/ة.</p><p>حصيلة · مخطط المذاكرة</p></div>' +
@@ -1686,19 +1705,19 @@
         };
         var link = location.origin + location.pathname;
         P.plan.forEach(function (day) {
-          exOn(day.date).forEach(function (code) { ev(day.date, 'final-' + code + '-' + day.date, '🎓 فاينل ' + cname(code), link); });
+          exOn(day.date).forEach(function (y, k) { ev(day.date, 'exam-' + y.c + '-' + day.date + (k || ''), y.t + ' ' + cname(y.c), link); });
           if (!day.tasks.length) return;
           // Short title for the month view, e.g. "MATH ch1, ch2 · مراجعة PHYS"; the details list one line per chapter.
           var g = {}, keys = [], lines = [], at = {};
           day.tasks.forEach(function (t) {
             if (!g[t.c]) { g[t.c] = { ch: [], rev: false }; keys.push(t.c); }
-            if (t.n) { var cl = REVIEW[t.c + '/' + t.n] ? 'final review' : 'ch' + t.n; if (g[t.c].ch.indexOf(cl) === -1) g[t.c].ch.push(cl); } else g[t.c].rev = true;
-            var key = t.c + '/' + t.n;
+            if (t.n) { var cl = REVIEW[t.c + '/' + t.n] ? 'review' : 'ch' + t.n; if (g[t.c].ch.indexOf(cl) === -1) g[t.c].ch.push(cl); } else g[t.c].rev = true;
+            var key = t.c + '/' + (t.x || t.n);
             if (key in at) lines[at[key]].k.push(t.k);
-            else { at[key] = lines.length; lines.push({ c: t.c, n: t.n, t: t.t, k: [t.k] }); }
+            else { at[key] = lines.length; lines.push({ c: t.c, n: t.n, t: t.t, x: t.x, k: [t.k] }); }
           });
           var title = keys.map(function (k) { var x = g[k]; return x.ch.length ? k + ' ' + x.ch.join(', ') + (x.rev ? ' + مراجعة' : '') : 'مراجعة ' + k; }).join(' · ');
-          var desc = lines.map(function (l) { return '• ' + cname(l.c) + ': ' + (l.n ? (REVIEW[l.c + '/' + l.n] ? l.t : 'Ch ' + l.n + ' ' + l.t) : 'مراجعة شاملة قبل الفاينل') + (l.n ? ' (' + l.k.join(' + ') + ')' : ''); }).join('\n') + '\n\n' + link;
+          var desc = lines.map(function (l) { return '• ' + cname(l.c) + ': ' + (l.n ? (REVIEW[l.c + '/' + l.n] ? l.t : 'Ch ' + l.n + ' ' + l.t) : revTxt(l)) + (l.n ? ' (' + l.k.join(' + ') + ')' : ''); }).join('\n') + '\n\n' + link;
           ev(day.date, 'plan-' + day.date, title, desc);
         });
         L.push('END:VCALENDAR');
@@ -1969,9 +1988,9 @@
   shell(active);
   var root = document.getElementById('app');
   ({ notfound: pageNotFound, today: pageToday, course: pageCourse, chapter: pageChapter, bank: pageBank, planner: pagePlanner, glossary: pageGlossary, reels: pageReels }[page] || pageToday)(root);
-  // A home or course page left open repaints by itself when a final ends or a new day starts (also when the phone wakes up).
+  // A home or course page left open repaints by itself when an exam ends or a new day starts (also when the phone wakes up).
   if (page === 'today' || page === 'course') setTimeout(function () { courses().then(function (cs) {
-    var state = function () { return today() + cs.map(function (c) { return c.exam ? daysLeft(c) : ''; }).join(); }, seen = state();
+    var state = function () { return today() + cs.map(function (c) { var x = nextExam(c); return x ? x.title + daysLeft(x) : ''; }).join(); }, seen = state();
     var check = function () { if (!document.hidden && state() !== seen) { seen = state(); (page === 'today' ? pageToday : pageCourse)(root); } };
     setInterval(check, 30000);
     document.addEventListener('visibilitychange', check);

@@ -1,4 +1,4 @@
-# Build: COURSE=ENG node tools/final_sim.js
+# Build: COURSE=ENG node tools/exam_sim.js
 v1:
 - id: eng-sim-01
   type: mcq

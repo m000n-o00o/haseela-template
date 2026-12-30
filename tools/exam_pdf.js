@@ -1,7 +1,7 @@
 // Printable exams, each in two files: X-No-Answers.pdf (for solving on paper) and X-With-Answers.pdf (answer + explanation + key).
 // Usage (repo root), after the questions themselves are built:
-//   KIND=sim      COURSE=DEMO node tools/exam_pdf.js   the final exam simulator, one pair per version -> content/DEMO/DEMO-Final-Simulator-V1-...
-//                                                      (then run tools/final_sim.js once more: it switches the download links on)
+//   KIND=sim      COURSE=DEMO node tools/exam_pdf.js   the exam simulator, one pair per version -> content/DEMO/DEMO-Exam-Simulator-V1-...
+//                                                      (then run tools/exam_sim.js once more: it switches the download links on)
 //   KIND=midterm  COURSE=DEMO node tools/exam_pdf.js   every question whose source is midterm        -> content/DEMO/DEMO-Midterm-...
 //   KIND=quizzes  COURSE=DEMO node tools/exam_pdf.js   every question whose source is quiz1, quiz2.. -> content/DEMO/DEMO-Quizzes-...
 //   KIND=set SET=practice1 COURSE=DEMO node tools/exam_pdf.js   a question set                       -> content/DEMO/DEMO-practice1-...
@@ -25,7 +25,7 @@ function chapterQuestions(test) {
     json(`ch${String(c.n).padStart(2, '0')}/questions.json`).questions.filter((q) => test(q.source || '') && (q.type === 'mcq' || q.type === 'tf')).map((q) => ({ ...q, chapter: c.n })));
 }
 const jobs = {
-  sim: () => json('final-sim.json').sets.map((s, i, all) => ({ file: `Final-Simulator-${s.v.toUpperCase()}`, title: 'محاكي الفاينل' + (all.length > 1 ? `، النسخة ${i + 1}` : ''), questions: s.questions })),
+  sim: () => json('exam-sim.json').sets.map((s, i, all) => ({ file: `Exam-Simulator-${s.v.toUpperCase()}`, title: 'محاكي الاختبار' + (s.title ? `، ${s.title}` : all.length > 1 ? `، النسخة ${i + 1}` : ''), questions: s.questions })),
   midterm: () => [{ file: 'Midterm', title: 'أسئلة الميد', questions: chapterQuestions((s) => s === 'midterm') }],
   quizzes: () => [{ file: 'Quizzes', title: 'أسئلة الكويزات', questions: chapterQuestions((s) => /^quiz\d*$/.test(s)).sort((a, b) => a.source.localeCompare(b.source) || a.chapter - b.chapter), exam: true }],
   set: () => [{ file: process.env.SET, title: ((info.question_sets || []).find((x) => x.id === process.env.SET) || {}).title || 'أسئلة تدريبية', questions: json(`${process.env.SET}-questions.json`).questions }],

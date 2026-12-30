@@ -1,7 +1,8 @@
-# Final exam simulator, demo course. New questions, never copied from the question bank.
-# Build: COURSE=DEMO node tools/final_sim.js  ->  content/DEMO/final-sim.json
+# Exam simulator, demo course. New questions, never copied from the question bank.
+# Build: COURSE=DEMO node tools/exam_sim.js  ->  content/DEMO/exam-sim.json
 # v1, v2, ...: versions of the exam. MCQ (4 choices, answer = index from 0) and true/false (answer: true/false) only.
 # ch + slides: where the answer is stated. fig: a drawing in work/DEMO/figs/<name>.svg. ==word== marks the clue (shown after handing in).
+titles: {v1: "الميد", v2: "الفاينل"}
 v1:
   - {id: demo-sim-01, type: mcq, ch: 1, slides: [2], q: "What is the ==mean== of 2, 4, 6, 8?", choices: ["4", "5", "6", "20"], answer: 1, explain_en: "(2 + 4 + 6 + 8) / 4 = 20 / 4 = ==5==.", explain_ar: "المجموع 20 وعدد القيم 4، فالمتوسط 5."}
   - {id: demo-sim-02, type: mcq, ch: 1, slides: [2], q: "What is the ==median== of 9, 1, 5?", choices: ["1", "9", "5", "15"], answer: 2, explain_en: "Sort first: 1, 5, 9. The middle value is ==5==.", explain_ar: "نرتب القيم أولًا: 1 ثم 5 ثم 9، فالوسيط هو 5."}
@@ -13,3 +14,10 @@ v1:
   - {id: demo-sim-08, type: tf, ch: 1, slides: [4], q: "Making the largest value even larger ==changes the median== of 4, 7, 7, 9, 13.", answer: false, explain_en: "The order does not change, so the middle value is still 7.", explain_ar: "ترتيب القيم لا يتغير، فتبقى القيمة الوسطى 7."}
   - {id: demo-sim-09, type: tf, ch: 1, slides: [5], q: "The range depends on ==only two values== of the data.", answer: true, explain_en: "Range = max − min, so only the largest and the smallest value matter.", explain_ar: "المدى هو الفرق بين أكبر قيمة وأصغر قيمة فقط."}
   - {id: demo-sim-10, type: tf, ch: 1, slides: [5, 6], q: "For the same data, dividing by n − 1 gives a ==larger== variance than dividing by n.", answer: true, explain_en: "A smaller denominator gives a larger result: 44 / 4 = 11, but 44 / 5 = 8.8.", explain_ar: "كلما صغر المقام كبر الناتج: 11 للعينة مقابل 8.8 للمجتمع."}
+v2:
+  - {id: demo-sim-11, type: mcq, ch: 2, slides: [2], q: "Which number ==cannot== be a probability?", choices: ["0", "0.45", "1.2", "1"], answer: 2, explain_en: "A probability is always ==from 0 to 1==, so 1.2 is impossible.", explain_ar: "الاحتمال بين 0 و1 دائمًا، فلا يمكن أن يساوي 1.2."}
+  - {id: demo-sim-12, type: mcq, ch: 2, slides: [3], q: "A fair die is rolled once. What is the probability of a number ==greater than 4==?", choices: ["1/6", "1/2", "2/3", "1/3"], answer: 3, explain_en: "Two outcomes (5 and 6) out of six: 2/6 = ==1/3==.", explain_ar: "الناتجان المطلوبان 5 و6 من ستة نواتج، أي 2/6 = 1/3."}
+  - {id: demo-sim-13, type: mcq, ch: 2, slides: [4], q: "The probability of passing is 0.85. What is the probability of ==not passing==?", choices: ["0.15", "0.85", "0.25", "1.85"], answer: 0, explain_en: "P(not A) = 1 − P(A) = 1 − 0.85 = ==0.15==.", explain_ar: "الحدث المتمم: 1 ناقص 0.85 يساوي 0.15."}
+  - {id: demo-sim-14, type: mcq, ch: 1, slides: [2], q: "What is the ==median== of 3, 5, 8, 12?", choices: ["5", "6.5", "7", "8"], answer: 1, explain_en: "With an even count, average the two middle values: (5 + 8) / 2 = ==6.5==.", explain_ar: "عدد القيم زوجي، فالوسيط متوسط القيمتين 5 و8، أي 6.5."}
+  - {id: demo-sim-15, type: tf, ch: 2, slides: [2], q: "An event with probability ==1== is certain to happen.", answer: true, explain_en: "0 means impossible and ==1== means certain.", explain_ar: "الواحد يعني أن الحدث مؤكد."}
+  - {id: demo-sim-16, type: tf, ch: 1, slides: [2], q: "A dataset can have ==more than one mode==.", answer: true, explain_en: "If two values share the highest count, both are modes.", explain_ar: "إذا تساوت قيمتان في أعلى تكرار فكلتاهما منوال."}

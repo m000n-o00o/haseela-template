@@ -2,7 +2,7 @@
 
 # حصيلة
 
-حصيلة قالب مجاني لإنشاء موقع مذاكرة للمقررات الجامعية. يعرض الموقع كل فصل من المقرر في صفحة واحدة، تضم الشرائح مع ترجمتها إلى العربية، وملخصًا، وشرحًا، وأسئلة للتدريب.
+حصيلة قالب مجاني لإنشاء موقع مذاكرة للمقررات الجامعية، يرافق الطالب من أول يوم في الفصل الدراسي إلى آخره: في المذاكرة اليومية، والاستعداد للاختبارات القصيرة والنصفية والنهائية، والمراجعة. يعرض الموقع كل فصل من فصول المقرر في صفحة واحدة، تضم الشرائح مع ترجمتها إلى العربية، وملخصًا، وشرحًا، وأسئلة للتدريب.
 
 ![صور من الموقع: الصفحة الرئيسية، وصفحة المواد، وصفحة مادة، والمقاطع القصيرة](docs/preview.webp)
 
@@ -14,9 +14,9 @@
 - **الملخص والشرح:** ملخص في صفحتين، وشرح مختصر، وشرح مفصّل.
 - **العروض التفاعلية:** رسوم متحركة توضّح الأفكار الصعبة خطوة بخطوة.
 - **بنك الأسئلة:** أسئلة مع شرح إجاباتها، ويتكرر منها ما أخطأ فيه الطالب حتى يتقنه.
-- **محاكي الاختبار النهائي:** اختبار كامل تظهر نتيجته وشرح إجاباته بعد التسليم.
+- **محاكي الاختبار:** اختبار تجريبي كامل، نصفي أو نهائي، تظهر نتيجته وشرح إجاباته بعد التسليم.
 - **أدوات المراجعة:** مقاطع قصيرة، وقاموس للمصطلحات، وملفات جاهزة للطباعة.
-- **تنظيم المذاكرة:** مخطط للمذاكرة، وعدّ تنازلي لأقرب اختبار نهائي.
+- **تنظيم المذاكرة:** مخطط يوزّع الفصول على الأيام، ومواعيد جميع الاختبارات في مكان واحد.
 
 يعمل الموقع على الجوال والحاسب، ويدعم الوضع الداكن، ويتيح تصفّح الصفحات التي سبق فتحها دون اتصال بالإنترنت. ويتضمن القالب ست مواد تجريبية توضّح هذه المزايا.
 
@@ -42,11 +42,17 @@
   "name": "Data Mining",
   "name_ar": "تنقيب البيانات",
   "color": "#cfaaff",
-  "exam": "2027-05-20"
+  "exams": [
+    { "type": "quiz", "title": "كويز 1", "date": "2027-02-10", "chapters": [1, 2] },
+    { "type": "midterm", "title": "الميد", "date": "2027-03-15", "chapters": [1, 2, 3, 4] },
+    { "type": "final", "title": "الفاينل", "date": "2027-05-20" }
+  ]
 }
 ```
 
 </div>
+
+المواعيد في `exams` اختيارية، ويمكن بدء الموقع دونها ثم إضافة كل موعد عند إعلانه. ويحدد الحقل `chapters` الفصول المشمولة في الاختبار، ليرتّب المخطط المذاكرة على أساسها.
 
 ### 4. تجهيز الفصول
 
@@ -81,13 +87,13 @@
 
 Haseela is a free template for building a study site for your university courses. Give it a course's slides, and each chapter becomes one page with the slides translated into Arabic, a summary, an explanation and practice questions. The interface is in Arabic.
 
-It also has a final exam simulator, a question bank that repeats what you got wrong, interactive visuals, short reels, a glossary, printable files, a study planner and dark mode. Six sample courses are included, so you can try everything first.
+It is built for the whole semester, from the first lecture to the final: daily study, quizzes, midterms and review. It also has an exam simulator, a question bank that repeats what you got wrong, interactive visuals, short reels, a glossary, printable files, a study planner and dark mode. Six sample courses are included, so you can try everything first.
 
 **How to use it**
 
 1. Click **Use this template**, then **Create a new repository**.
 2. Open **Settings > Pages**, choose the `main` branch and click **Save**.
-3. Add your courses in `data/courses.json`.
+3. Add your courses in `data/courses.json`. Quiz, midterm and final dates are optional, and you can add them as they are announced.
 4. Give the files and your slides to an AI assistant that can run commands, and ask it to follow [AGENTS.md](AGENTS.md). Review its work before you publish it.
 
 > [!IMPORTANT]

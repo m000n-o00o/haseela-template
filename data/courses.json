@@ -8,12 +8,16 @@
    "name_ar": "الرياضيات",
    "color": "#ffcf3f",
    "art": "math",
-   "exam": "+6",
-   "exam_end": "14:30",
+   "exams": [
+    { "type": "quiz", "title": "كويز 1", "date": "-9", "end": "14:30", "chapters": [1] },
+    { "type": "quiz", "title": "كويز 2", "date": "+10", "end": "14:30", "chapters": [2] },
+    { "type": "midterm", "title": "الميد", "date": "+33", "end": "14:30", "chapters": [1, 2] },
+    { "type": "final", "title": "الفاينل", "date": "+96", "end": "14:30" }
+   ],
    "complete": true,
    "comprehensive": "MATH-Comprehensive-Summary.pdf",
    "formulas": "MATH-Formulas.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "exam_files": [
     {
      "title": "الميد",
@@ -41,11 +45,14 @@
    "name_ar": "العلوم",
    "color": "#7fdcb2",
    "art": "flask",
-   "exam": "+9",
-   "exam_end": "14:30",
+   "exams": [
+    { "type": "quiz", "title": "كويز 1", "date": "+12", "end": "14:30", "chapters": [1] },
+    { "type": "midterm", "title": "الميد", "date": "+36", "end": "14:30", "chapters": [1, 2] },
+    { "type": "final", "title": "الفاينل", "date": "+99", "end": "14:30" }
+   ],
    "complete": true,
    "comprehensive": "SCI-Comprehensive-Summary.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "exam_files": [
     {
      "title": "الميد",
@@ -73,11 +80,15 @@
    "name_ar": "اللغة الإنجليزية",
    "color": "#ff9d84",
    "art": "book",
-   "exam": "+12",
-   "exam_end": "14:30",
+   "exams": [
+    { "type": "quiz", "title": "كويز 1", "date": "+17", "end": "14:30", "chapters": [1] },
+    { "type": "quiz", "title": "كويز 2", "date": "+31", "end": "14:30", "chapters": [2] },
+    { "type": "midterm", "title": "الميد", "date": "+40", "end": "14:30", "chapters": [1, 2] },
+    { "type": "final", "title": "الفاينل", "date": "+102", "end": "14:30" }
+   ],
    "complete": true,
    "comprehensive": "ENG-Comprehensive-Summary.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "exam_files": [
     {
      "title": "الميد",
@@ -105,11 +116,13 @@
    "name_ar": "البرمجة",
    "color": "#8fd0ff",
    "art": "code",
-   "exam": "+15",
-   "exam_end": "14:30",
+   "exams": [
+    { "type": "midterm", "title": "الميد", "date": "+43", "end": "14:30", "chapters": [1, 2] },
+    { "type": "final", "title": "الفاينل", "date": "+105", "end": "14:30" }
+   ],
    "complete": true,
    "comprehensive": "PROG-Comprehensive-Summary.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "exam_files": [
     {
      "title": "الميد",
@@ -137,11 +150,14 @@
    "name_ar": "الإحصاء",
    "color": "#cfaaff",
    "art": "chart",
-   "exam": "+20",
-   "exam_end": "14:30",
+   "exams": [
+    { "type": "quiz", "title": "كويز 1", "date": "+20", "end": "14:30", "chapters": [1] },
+    { "type": "midterm", "title": "الميد", "date": "+45", "end": "14:30", "chapters": [1, 2] },
+    { "type": "final", "title": "الفاينل", "date": "+108", "end": "14:30" }
+   ],
    "comprehensive": "DEMO-Comprehensive-Summary.pdf",
    "formulas": "DEMO-Formulas.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "question_sets": [
     {
      "id": "practice1",
@@ -189,11 +205,9 @@
    "name_ar": "مهارات المذاكرة",
    "color": "#ffa6cf",
    "art": "flow",
-   "exam": "+23",
-   "exam_end": "14:30",
    "complete": true,
    "comprehensive": "SKILL-Comprehensive-Summary.pdf",
-   "final_sim": true,
+   "exam_sim": true,
    "exam_files": [
     {
      "title": "الميد",

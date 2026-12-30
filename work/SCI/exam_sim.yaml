@@ -1,4 +1,4 @@
-# Build: COURSE=SCI node tools/final_sim.js
+# Build: COURSE=SCI node tools/exam_sim.js
 v1:
 - id: sci-sim-01
   type: mcq

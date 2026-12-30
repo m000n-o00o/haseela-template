@@ -4,13 +4,20 @@ All notable changes to the Haseela template. Versions follow [Semantic Versionin
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-30
+
+- The site now follows the whole semester, not only finals. Each course has `exams` in `data/courses.json`: quizzes, midterm and final, each with its date and the chapters it covers. All dates are optional.
+- Today page: shows the next chapter to study, and counts down only when an exam is a week away or less.
+- Course page: a list of the course's dates.
+- Study planner: finishes the chapters of each quiz or exam before its date, and works with no dates at all.
+- The exam simulator is no longer only for the final: versions can be named (`titles`). Renamed `final_sim` to `exam_sim` (setting, yaml, tool and files).
 - `AGENTS.md`: complete instructions that any AI assistant can follow, not only Claude. `CLAUDE.md` and the `haseela-chapter` skill now point to it.
 - Docs: README rewritten to be shorter and clearer, with a preview image. Site settings moved to `docs/FEATURES.md`.
 - Docs: `docs/CONTRIBUTING.md` removed. How a team divides its work is up to the team, and the chapter steps are in `AGENTS.md`.
 - Docs: corrected the privacy note. A GitHub Pages site is public even when its repository is private.
 
 ### Updating from 2.0.0
-Replace `assets/`, `tools/`, `docs/`, `skills/`, all root `*.html` files, `sw.js`, `AGENTS.md` and `CLAUDE.md`. Your `data/`, `content/` and `work/` stay as they are.
+Replace `assets/`, `tools/`, `docs/`, `skills/`, all root `*.html` files, `sw.js`, `AGENTS.md` and `CLAUDE.md`. Your `data/`, `content/` and `work/` stay as they are, and `exam` / `exam_end` still work for a final alone. If you use the simulator: rename `work/<COURSE>/final_sim.yaml` to `exam_sim.yaml` and `"final_sim"` to `"exam_sim"` in `data/courses.json`, then run `tools/exam_sim.js`, `KIND=sim tools/exam_pdf.js` and `tools/exam_sim.js` again.
 
 ## [2.0.0] - 2026-12-30
 
