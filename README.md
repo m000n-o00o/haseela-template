@@ -1,127 +1,129 @@
+<div dir="rtl">
+
 # حصيلة
 
-حصيلة قالبٌ لموقع مذاكرة تفاعلي تبنيه الدفعة لنفسها، ويُستخدم طوال الفصل الدراسي: للمذاكرة أولًا بأول، وللاستعداد للاختبارات القصيرة والنصفية والنهائية. ويضم كل فصل في الموقع:
-- ترجمة كل شريحة بجانب صورتها الأصلية.
-- ملخصًا في صفحتين.
-- شرحًا مفصلًا.
-- عرضًا تفاعليًا.
-- قاموسًا للمصطلحات.
-- أسئلة اختيار من متعدد تُراجَع بالتكرار المتباعد.
+**قالب جاهز لموقع مذاكرة تبنيه دفعتك لموادها.** يجمع الموقع لكل شابتر السلايدات مع ترجمتها، والملخص، والشرح، والأسئلة، في صفحة واحدة تعمل على الجوال والكمبيوتر.
 
-والموقع ثابت، مبني بلغات HTML وCSS وJavaScript فقط، ويُنشر على GitHub Pages دون أي خطوة بناء. ويتضمن أيضًا بنكًا للأسئلة، ومخططًا للمذاكرة، ووضعًا داكنًا، ويعمل دون اتصال بالإنترنت في الصفحات التي فُتحت من قبل.
+[English](#english) · [ابدأ الآن](#ابدأ-الآن) · [دليل الفريق](docs/CONTRIBUTING.md) · [آخر إصدار](https://github.com/m000n-o00o/haseela-template/releases/latest)
 
-### الجديد في الإصدار 2
+![أربع صفحات من الموقع: الرئيسية، والمواد، وصفحة مادة، والريلز](docs/preview.webp)
 
-- **تصميم جديد:** لون ورسمة لكل مادة، وعدّ تنازلي لأقرب اختبار نهائي في الصفحة الأولى.
-- **الشرح المختصر:** صفحة قصيرة لكل فصل فيها الفكرة والجداول وأسئلة سريعة، ويبقى الشرح المفصّل بزر واحد.
-- **الكتابة على الشرائح:** قلم وتظليل وممحاة، وتنزيل الشرائح مع الملاحظات في ملف PDF.
-- **التحديد:** نسخة مظللة من الشرائح، ونجمة على المهم منها.
-- **محاكي الاختبار النهائي:** اختبار كامل لا تظهر إجاباته إلا بعد التسليم، مع ملفات للطباعة.
-- **مجموعات أسئلة مستقلة، وملفات للميد والكويزات** بحلول ودون حلول.
-- **ملخص شامل للمادة، وملف للمعادلات، وملف للمقارنات.**
-- **ريلز:** مقاطع قصيرة متحركة لمراجعة الأفكار، بصوت أو دون صوت.
-- **فيديوهات الشرح** داخل صفحة الفصل.
+## ماذا يقدّم الموقع؟
 
-وكل ميزة منها اختيارية، ولا يظهر منها في الموقع إلا ما أُضيفت ملفاته. وطريقة إضافتها في `docs/FEATURES.md`.
+**في كل شابتر**
 
-ويحتوي القالب على ست مواد تجريبية جاهزة كُتب محتواها خصيصًا له: الرياضيات، والعلوم، واللغة الإنجليزية، والبرمجة، والإحصاء، ومهارات المذاكرة. ولكل مادة فصلان، فتظهر الميزات كلها من أول فتح للموقع:
+- صورة كل سلايد وبجانبها ترجمتها، مع قلم وتظليل للكتابة عليها.
+- ملخص في صفحتين، وشرح مختصر وآخر مفصّل.
+- عرض تفاعلي يوضّح فكرة الشابتر خطوة بخطوة.
+- أسئلة اختيار من متعدد وصح وخطأ، وقاموس لمصطلحات الشابتر.
 
-| الميزة | أين تظهر |
+**في كل مادة**
+
+- محاكي للفاينل، لا تظهر إجاباته إلا بعد التسليم.
+- ملفات للطباعة: الميد والكويزات والملخص الشامل والمقارنات والمعادلات.
+
+**في الموقع كله**
+
+- بنك أسئلة يعيد عليك ما أخطأت فيه، ومخطط للمذاكرة، وعدّ تنازلي لأقرب فاينل.
+- ريلز قصيرة للمراجعة السريعة.
+- وضع داكن، وتصفّح دون إنترنت للصفحات التي فتحتها من قبل.
+
+في القالب ست مواد تجريبية ترى فيها هذه الميزات قبل أن تضيف موادك. ولا يظهر في موقعك إلا ما أضفت ملفاته، فابدأ بما تحتاجه فقط.
+
+## ابدأ الآن
+
+تحتاج إلى حساب في GitHub، وإلى مساعد ذكي مثل ChatGPT أو Claude أو Gemini لتجهيز الشباتر.
+
+1. **أنشئ نسختك.** اضغط **Use this template** أعلى هذه الصفحة، ثم **Create a new repository**.
+2. **انشر الموقع.** في مستودعك افتح **Settings** ثم **Pages**، واختر الفرع `main` والمجلد <code dir="ltr">/ (root)</code>، ثم اضغط **Save**. يظهر رابط موقعك في الصفحة نفسها بعد دقائق، وفيه المواد التجريبية.
+3. **أضف موادك.** عدّل الملف `data/courses.json`، واكتب لكل مادة رمزها واسمها وتاريخ الفاينل:
+
+   <div dir="ltr">
+
+   ```json
+   {
+     "code": "DM",
+     "name": "Data Mining",
+     "name_ar": "تنقيب البيانات",
+     "color": "#cfaaff",
+     "art": "chart",
+     "exam": "2027-05-20"
+   }
+   ```
+
+   </div>
+
+4. **أضف أسماء الفريق** في الملف `data/team.json`، وستظهر أسفل كل صفحة.
+5. **جهّز أول شابتر** بالخطوات الموجودة في [دليل الفريق](docs/CONTRIBUTING.md).
+6. **احذف المواد التجريبية** عندما لا تحتاجها. الخطوات في [دليل الميزات](docs/FEATURES.md#حذف-المواد-التجريبية).
+
+> [!IMPORTANT]
+> السلايدات وأسئلة الاختبارات ملك أصحابها، فلا تنشرها دون إذنهم. وجعل المستودع خاصًا (Private) لا يكفي: موقع GitHub Pages يبقى مفتوحًا لكل من يملك رابطه، والنشر من مستودع خاص يحتاج إلى اشتراك مدفوع مثل GitHub Pro.
+
+## الأدلة
+
+| الدليل | متى تحتاجه |
 |---|---|
-| الشرائح مع التحديد | الفصل الأول من كل مادة |
-| الشرائح دون تحديد | الفصل الثاني من كل مادة |
-| القلم والتظليل على الشرائح | كل الفصول |
-| العرض التفاعلي | الفصل الثاني من الرياضيات واللغة الإنجليزية والبرمجة ومهارات المذاكرة، والأول من العلوم والإحصاء |
-| محاكي الفاينل، وملفات الميد والكويزات، والملخص الشامل، والمقارنات | صفحة كل مادة |
-| الريلز | مقطع لكل مادة |
-| ملف المعادلات | الرياضيات والإحصاء |
-| مجموعة أسئلة مستقلة | الإحصاء |
+| [دليل الفريق](docs/CONTRIBUTING.md) | لتجهيز شابتر وإضافته إلى الموقع |
+| [قواعد المحتوى](docs/RULES.md) | لمعرفة شكل الترجمة والملخص والأسئلة |
+| [دليل الميزات](docs/FEATURES.md) | لإضافة المحاكي أو التحديد أو الريلز، ولضبط إعدادات الموقع |
+| [تعليمات المساعد الذكي](AGENTS.md) | ملف يقرؤه المساعد نفسه ليعرف كيف يعمل. أرفقه له فقط |
+| [سجل التغييرات](CHANGELOG.md) | لمعرفة الجديد، وللانتقال من إصدار إلى آخر |
 
-والمادة ذات الرمز `DEMO` (الإحصاء) هي النموذج المستخدم في أمثلة الأوامر.
+## أين أجد كل شيء؟
 
-## البدء
-
-1. **نسخ المستودع:** من زر **Use this template** في GitHub، أو بتنزيله ملفًا مضغوطًا. وإذا كان الموقع سيتضمن شرائح المقررات أو أسئلة اختباراتها، فيُجعل مستودعه **خاصًا (Private)**، لأن هذا المحتوى ملك أصحابه.
-2. **المواد:** يُعدَّل الملف `data/courses.json`، ولكل مادة فيه: `code` رمز قصير، و`name` اسمها بالإنجليزية، و`name_ar` اسمها بالعربية، و`color` لونها، و`exam` تاريخ اختبارها النهائي. وبقية الحقول في `docs/FEATURES.md`. وتُحذف المواد التجريبية وملفاتها عند إضافة المواد الحقيقية، وتفاصيل ذلك في الملف نفسه.
-3. **الفريق:** يُعدَّل الملف `data/team.json`، وفيه `owner` صاحب فكرة الموقع، و`members` أعضاء الفريق، وتظهر أسماؤهم أسفل كل صفحة.
-4. **الفصول:** تُضاف المهارة `skills/haseela-chapter.zip` إلى الحساب في Claude، وتُفتح محادثة لكل مجموعة من الفصول تُرفق فيها شرائحها. والتفاصيل في `docs/CONTRIBUTING.md`.
-5. **النشر:** تُفتح إعدادات المستودع في GitHub، ثم صفحة Pages، ويُختار الفرع `main` والمجلد الرئيسي (root).
-
-## الأدوات
-
-لتشغيل أدوات البناء على الجهاز:
-
-```
-cd tools
-npm install
-npx playwright install chromium
-pip install pyyaml Pillow playwright pymupdf opencv-python-headless
-```
-
-ويلزم أيضًا poppler-utils، وLibreOffice إذا كانت الشرائح بصيغة pptx. ولاستخدام متصفح Chrome المثبّت على الجهاز، يُوضع مساره في المتغير `CHROME`.
-
-ويمكن تجربة الأدوات على المادة التجريبية:
-
-```
-python3 tools/prep_slides.py DEMO 1 examples/demo-slides.pdf
-COURSE=DEMO node tools/build.js 1
-python3 tools/check.py DEMO
-python3 tools/site_content.py DEMO
-```
-
-## هيكل الملفات
-
-| المسار | المحتوى |
+| المجلد | ما فيه |
 |---|---|
-| `index.html` | صفحة «اليوم» |
-| `course.html` | قائمة المواد، وصفحة كل مادة (`?c=DEMO`) |
-| `chapter.html` | صفحة الفصل (`?c=DEMO&ch=1`) وتبويباتها |
-| `bank.html` | بنك الأسئلة |
-| `planner.html` | مخطط المذاكرة |
-| `glossary.html` | القاموس |
-| `reels.html` و`reels/` | الريلز: المشغّل والمقاطع وأصواتها |
-| `assets/` | التصميم (`tokens.css` و`components.css` و`site.css` و`covers.css`)، والمنطق البرمجي (`app.js`)، ومكتبة KaTeX |
-| `data/` | المواد (`courses.json`) والفريق (`team.json`) والشرح المختصر (`study/`) والريلز (`reels.json`) والفيديوهات (`videos.json`) |
-| `content/<المادة>/` | ما يعرضه الموقع: فهرس الفصول `chapters.json`، ومجلد `chNN/` لكل فصل |
-| `work/<المادة>/` | الملفات المكتوبة التي تُبنى منها الفصول |
-| `tools/` | أدوات التجهيز والبناء والفحص |
-| `docs/` | القواعد (`RULES.md`)، وطريقة العمل (`CONTRIBUTING.md`)، والميزات الاختيارية وإعداداتها (`FEATURES.md`)، وقوالب ملفات PDF (`approved-templates.md`) |
-| `skills/` | مهارة haseela-chapter الخاصة بـ Claude |
-| `examples/` | شرائح المواد التجريبية |
+| `data` | المواد والفريق والشرح المختصر وروابط الفيديوهات. هنا تعدّل بيانات موقعك |
+| `work` | النصوص التي تكتبها لكل مادة: الترجمة والملخص والأسئلة والشرح |
+| `content` | الملفات التي يعرضها الموقع. تنتجها الأدوات من `work`، فلا تعدّلها بيدك |
+| `reels` | الريلز |
+| `examples` | سلايدات المواد التجريبية |
+| `tools` | أدوات البناء والفحص |
+| `skills` | مهارة جاهزة لمن يستخدم Claude |
+| `assets` وملفات `html` | تصميم الموقع وصفحاته |
 
-## الإعدادات
+## تحديث موقعك
 
-- **زر الإبلاغ عن خطأ:** يُخفى إذا كان المتغير `REPORT_FORM` فارغًا في أعلى الملف `assets/app.js`. ولتفعيله يُنشأ نموذج Google، ويُوضع رابطه ورقم كل حقل (entry) من خيار «الرابط المعبأ مسبقًا». ويعبّئ الزر تلقائيًا المادة والفصل والقسم ورقم الشريحة ورابط الصفحة.
-- **التقدم:** يُحفظ في متصفح كل مستخدم (localStorage) ولا يُرسل إلى أي جهة، ويستطيع المستخدم نقله بين أجهزته من زر «حفظ التقدم».
-- **التوقيت:** الحقل `utc_offset` في `data/courses.json` هو فرق التوقيت عن غرينتش، مثل `"+03:00"`، ويُستخدم لمعرفة لحظة انتهاء كل اختبار.
-- **العمل دون اتصال:** يحفظ الملف `sw.js` الصفحات التي فُتحت. وعند استبدال صورة أو ملف PDF بالاسم نفسه، تُرفع قيمة `VERSION` في `sw.js`.
+عند صدور [إصدار جديد](https://github.com/m000n-o00o/haseela-template/releases)، انسخ منه إلى مستودعك:
 
-## التحديثات
+- المجلدات `assets` و`tools` و`docs` و`skills`.
+- ملفات `html` والملفات `sw.js` و`AGENTS.md` و`CLAUDE.md` من المجلد الرئيسي.
 
-تُنشر كل نسخة جديدة في صفحة [Releases](https://github.com/m000n-o00o/haseela-template/releases)، وتُوثَّق تغييراتها في `CHANGELOG.md`. ولتحديث الموقع، تُنسخ من النسخة الجديدة المجلدات `assets/` و`tools/` و`docs/` و`skills/`، وملفات `html` في المجلد الرئيسي، والملف `sw.js`، وتبقى المجلدات `data/` و`content/` و`work/` كما هي.
-
-وعند الانتقال من الإصدار 1 إلى الإصدار 2 تُضاف أيضًا:
-
-1. المجلد `reels/`، ومنه الملفات المشتركة `player.js` و`reel.css` و`break.html` والمجلد `audio/`.
-2. ثلاثة ملفات في `data/`، وهي مطلوبة ولو كانت فارغة: `reels.json` ومحتواه `{"reels": []}`، و`videos.json` ومحتواه `{}`، و`study/index.json` ومحتواه `{}`.
-3. لون كل مادة وتاريخ اختبارها في `data/courses.json`، وهما اختياريان.
-
-وقبل النسخ، تُحفظ قيمة `REPORT_FORM` من `assets/app.js` القديم إن كانت مستخدمة، لتُعاد في الملف الجديد.
+واترك مجلداتك `data` و`content` و`work` كما هي. وإذا كان موقعك على الإصدار 1، فاتبع خطوات الانتقال في [سجل التغييرات](CHANGELOG.md#upgrading-from-1x).
 
 ## الرخصة
 
-حصيلة مجانية، وستبقى مجانية. ورخصتها [PolyForm Noncommercial 1.0.0](LICENSE)، وهي تتيح استخدامها وتعديلها ومشاركتها لأي غرض غير تجاري، كالدراسة والتعليم، وتمنع **بيعها واستخدامها تجاريًا**. ويجب أن يرافق أي نسخة تُشارَك الملفُ `LICENSE` والسطرُ `Required Notice` الوارد فيه.
+حصيلة مجانية لكل استخدام غير تجاري، برخصة [PolyForm Noncommercial 1.0.0](LICENSE). استخدمها وعدّلها وشاركها، لكن لا يجوز بيعها ولا استخدامها تجاريًا. وإذا شاركت نسخة منها، فأبقِ معها ملف `LICENSE` وسطر `Required Notice` الذي فيه.
 
-ويُقدَّم القالب كما هو، دون أي ضمان. أما محتوى المواد الذي يُضاف إليه، من شرائح وأسئلة اختبارات، فمسؤوليته على من يضيفه، وحقوقه محفوظة لأصحابه.
+يُقدَّم القالب كما هو دون ضمان، ومن يضيف محتوى إلى موقعه هو المسؤول عنه.
+
+</div>
 
 ---
 
 ## English
 
-Haseela is a template for an interactive, bilingual (English/Arabic) study site that a student batch builds for itself, for use all semester: keeping up with lectures and preparing for quizzes, midterms and finals. Each chapter page shows slide-by-slide translation, a 2-page summary, a detailed explanation, an interactive visual, a glossary and MCQs with spaced repetition. It's a static site for GitHub Pages, with Node/Python tools to prepare, build and check chapters, and a Claude skill (`skills/haseela-chapter.zip`) that runs the workflow. Six sample courses with original content are included (mathematics, science, English, programming, statistics and study skills).
+**Haseela is a ready-made template for a study site that a student batch builds for its own courses.** Each chapter gets one page with its slides, Arabic translation, summary, explanation and questions, on phone and desktop. The interface is in Arabic.
 
-Version 2 adds a new look (one colour and drawing per course), short explanations, a pen and highlighter on the slides, teacher highlights, a final exam simulator, separate question sets, printable exams, course-wide summary, equations and comparisons sheets, short animated reels and embedded videos. All of them are optional: see `docs/FEATURES.md`.
+**What you get**
 
-Licensed under [PolyForm Noncommercial 1.0.0](LICENSE): free for any noncommercial use. Selling it, or using it commercially, isn't allowed. Keep your course slides and exam material in a private repo unless their authors allow publishing them.
+- **Every chapter:** slides beside their translation, a pen and highlighter, a two-page summary, short and full explanations, an interactive visual, a glossary, and multiple-choice and true/false questions.
+- **Every course:** a final exam simulator and printable files (midterm, quizzes, full summary, comparisons, equations).
+- **The whole site:** a question bank with spaced repetition, a study planner, a countdown to the nearest final, short reels, dark mode, and offline access to pages you have already opened.
+
+Six sample courses show these features. Your site only shows what you add files for.
+
+**Get started**
+
+1. Click **Use this template**, then **Create a new repository**.
+2. In your repository, open **Settings > Pages**, choose the `main` branch and the `/ (root)` folder, then **Save**.
+3. Add your courses in `data/courses.json` and your team in `data/team.json`.
+4. Prepare chapters with any AI assistant: give it your files and ask it to follow [AGENTS.md](AGENTS.md). The [team guide](docs/CONTRIBUTING.md) (in Arabic) has the full steps.
+
+> [!IMPORTANT]
+> Slides and exam questions belong to their authors, so don't publish them without permission. A private repository isn't enough: a GitHub Pages site is open to anyone with the link, and publishing from a private repository needs a paid plan such as GitHub Pro.
+
+**License:** [PolyForm Noncommercial 1.0.0](LICENSE). Free to use, change and share for any noncommercial purpose. Selling it or using it commercially isn't allowed.
 
 Copyright (c) 2026 Sarah Al-Ghamdi

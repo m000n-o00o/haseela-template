@@ -4,6 +4,10 @@ All notable changes to the Haseela template. Versions follow [Semantic Versionin
 
 ## [Unreleased]
 
+- `AGENTS.md`: complete instructions that any AI assistant can follow, not only Claude. `CLAUDE.md` and the `haseela-chapter` skill now point to it.
+- Docs: README and team guide rewritten to be shorter and clearer, with a preview image. Site settings moved to `docs/FEATURES.md`.
+- Docs: corrected the privacy note. A GitHub Pages site is public even when its repository is private.
+
 ## [2.0.0] - 2026-12-30
 
 A new design and a full set of optional study features. Existing chapters keep working; see "Upgrading" below.
