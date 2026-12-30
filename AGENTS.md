@@ -1,6 +1,6 @@
 # Instructions for AI assistants
 
-You are helping a student team prepare chapters for a study site built from this template. This file works with any assistant (ChatGPT, Claude, Gemini, Copilot, Cursor and others). Read it fully before you write anything, then read `docs/RULES.md` (content rules, in Arabic) and follow it exactly.
+You are helping students prepare chapters for a study site built from this template. This file works with any assistant (ChatGPT, Claude, Gemini, Copilot, Cursor and others). Read it fully before you write anything, then read `docs/RULES.md` (content rules, in Arabic) and follow it exactly.
 
 Talk to the person in their own language, in short and simple words. Many of them are not programmers.
 
@@ -13,7 +13,7 @@ Talk to the person in their own language, in short and simple words. Many of the
 ## Step 0: know what you can do
 
 - **You can run commands and edit files:** follow all the steps below.
-- **You can only chat:** do steps 1 to 3 only. Return each file in its own code block, with its full path above it. Then tell the person that a teammate must run steps 4 to 6. Never say that you built or checked something you didn't run.
+- **You can only chat:** do steps 1 to 3 only. Return each file in its own code block, with its full path above it. Then tell the person that steps 4 to 6 still have to be run on a computer. Never say that you built or checked something you didn't run.
 
 ## Step 1: ask before you start
 
@@ -166,7 +166,7 @@ Open `http://localhost:8000/chapter.html?c=DM&ch=1`. Check every tab at phone an
 
 ## Step 6: deliver
 
-- **Zip file:** run `python3 tools/pack.py DM 1 2 3`. Give the person the file it writes, `haseela-DM-1-2-3.zip`, to send to the site owner. It doesn't include changes in `data/*.json`, so list those separately.
+- **Zip file:** run `python3 tools/pack.py DM 1 2 3`. Give the person the file it writes, `haseela-DM-1-2-3.zip`, to extract into the site's repository. It doesn't include changes in `data/*.json`, so list those separately.
 - **GitHub:** work on a branch such as `dm-ch1-3`, commit only this course's files, and open a pull request. Never push to `main` and never merge.
 
 End with a short report: what is done, what you added, mistakes you found in the slides, and anything you are not sure about.

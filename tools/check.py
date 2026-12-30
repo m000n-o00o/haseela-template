@@ -1,4 +1,4 @@
-"""Check a course's work files before a pull request.
+"""Check a course's work files before publishing.
 
 Usage (repo root): python3 tools/check.py <COURSE> [chapter ...]
 Exits with code 1 and lists every problem found. Run it after tools/build.js so the summary page count is checked too.
