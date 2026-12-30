@@ -1,0 +1,77 @@
+{
+ "course": "PROG",
+ "chapter": 1,
+ "title_en": "Chapter 1 — Variables and Data Types",
+ "title_ar": "المتغيرات وأنواع البيانات",
+ "sections": [
+  {
+   "title": "Variables",
+   "title_ar": "المتغيرات",
+   "title_html": "Variables",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A variable is a ==name that refers to a value==: age = 20.",
+     "ar_md": "المتغير اسم يشير إلى قيمة، مثل age = 20.",
+     "en_html": "<p>A variable is a <span class=\"hs-key\">name that refers to a value</span>: age = 20.</p>\n",
+     "ar_html": "<p>المتغير اسم يشير إلى قيمة، مثل age = 20.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "In Python, one ==equals sign== assigns a value; ==two equals signs== compare values.",
+     "ar_md": "في Python علامة = واحدة للإسناد، وعلامتان للمقارنة. تخيّل المتغير ملصقًا على صندوق، ويمكن نقل الملصق إلى صندوق آخر.",
+     "en_html": "<p>In Python, one <span class=\"hs-key\">equals sign</span> assigns a value; <span class=\"hs-key\">two equals signs</span> compare values.</p>\n",
+     "ar_html": "<p>في Python علامة = واحدة للإسناد، وعلامتان للمقارنة. تخيّل المتغير ملصقًا على صندوق، ويمكن نقل الملصق إلى صندوق آخر.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Basic Types",
+   "title_ar": "الأنواع الأساسية",
+   "title_html": "Basic Types",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "==int==: whole numbers. ==float==: decimal numbers.",
+     "ar_md": "النوع int للأعداد الصحيحة، وfloat للأعداد العشرية.",
+     "en_html": "<p><span class=\"hs-key\">int</span>: whole numbers. <span class=\"hs-key\">float</span>: decimal numbers.</p>\n",
+     "ar_html": "<p>النوع int للأعداد الصحيحة، وfloat للأعداد العشرية.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "==str==: text in quotes. ==bool==: True or False.",
+     "ar_md": "النوع str للنصوص بين علامتي تنصيص، وbool للقيمتين True وFalse. علامات التنصيص هي ما يفرق بين العدد 5 والنص \"5\".",
+     "en_html": "<p><span class=\"hs-key\">str</span>: text in quotes. <span class=\"hs-key\">bool</span>: True or False.</p>\n",
+     "ar_html": "<p>النوع str للنصوص بين علامتي تنصيص، وbool للقيمتين True وFalse. علامات التنصيص هي ما يفرق بين العدد 5 والنص &quot;5&quot;.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Converting Types",
+   "title_ar": "تحويل الأنواع",
+   "title_html": "Converting Types",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==input()== always returns a str.",
+     "ar_md": "الدالة input() تعيد نصًا دائمًا.",
+     "en_html": "<p><span class=\"hs-key\">input()</span> always returns a str.</p>\n",
+     "ar_html": "<p>الدالة input() تعيد نصًا دائمًا.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "int(\"5\") + 2 gives ==7==, but \"5\" + \"2\" gives ==52== as text.",
+     "ar_md": "بعد التحويل يكون الناتج 7، أما جمع النصين فيعطي النص 52. علامة الجمع بين نصين تعني الوصل، لا الجمع الحسابي.",
+     "en_html": "<p>int(&quot;5&quot;) + 2 gives <span class=\"hs-key\">7</span>, but &quot;5&quot; + &quot;2&quot; gives <span class=\"hs-key\">52</span> as text.</p>\n",
+     "ar_html": "<p>بعد التحويل يكون الناتج 7، أما جمع النصين فيعطي النص 52. علامة الجمع بين نصين تعني الوصل، لا الجمع الحسابي.</p>\n"
+    }
+   ]
+  }
+ ]
+}

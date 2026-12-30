@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كم شابترًا في اليوم؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>/* theme: ?theme=light|dark, else follow the device */(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>/*STYLE*/
+svg{width:100%;height:auto;display:block}input[type=range]{width:100%}.opts{display:flex;flex-wrap:wrap;gap:8px}.big{font-size:1.2em;font-weight:600;direction:ltr;text-align:left}</style>
+</head>
+<body>
+<main>
+<h1>كم شابترًا في اليوم؟</h1>
+<p class="lead">حدد الشباتر والأيام، وتظهر خطتك مع يوم أخير للمراجعة.</p>
+<div class="card"><label for="c">الشباتر: <b id="cv"></b></label><input type="range" dir="ltr" id="c" min="1" max="20" value="12"><label for="d">الأيام قبل الاختبار: <b id="dv"></b></label><input type="range" dir="ltr" id="d" min="2" max="14" value="7"></div>
+<div class="card"><div class="opts" id="g"></div><p id="m" aria-live="polite"></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){const c=+$('c').value,d=+$('d').value,n=d-1;$('cv').textContent=c;$('dv').textContent=d;let h='';for(let i=0;i<n;i++){const k=Math.floor(c*(i+1)/n)-Math.floor(c*i/n);h+=`<span class="tag">اليوم ${i+1}: ${k||'مراجعة'}</span>`}
+ $('g').innerHTML=h+`<span class="tag ok">اليوم ${d}: مراجعة</span>`;$('m').textContent=`${c} على ${n} يساوي ${(c/n).toFixed(1)} تقريبًا في اليوم، واليوم الأخير للمراجعة.`;}
+$('c').oninput=$('d').oninput=draw;draw();
+</script>
+</body>
+</html>

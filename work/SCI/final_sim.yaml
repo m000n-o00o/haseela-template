@@ -1,0 +1,76 @@
+# Build: COURSE=SCI node tools/final_sim.js
+v1:
+- id: sci-sim-01
+  type: mcq
+  ch: 1
+  slides:
+  - 3
+  q: Ice turns into water. What is this ==change of state==?
+  choices:
+  - Freezing
+  - Condensation
+  - Evaporation
+  - Melting
+  answer: 3
+  explain_en: Solid to liquid is ==melting==.
+  explain_ar: التحول من صلب إلى سائل هو الانصهار.
+- id: sci-sim-02
+  type: mcq
+  ch: 1
+  slides:
+  - 2
+  q: Which state ==fills its whole container==?
+  choices:
+  - Gas
+  - Solid
+  - Liquid
+  - None of them
+  answer: 0
+  explain_en: A ==gas== has no fixed volume.
+  explain_ar: الغاز ليس له حجم ثابت.
+- id: sci-sim-03
+  type: mcq
+  ch: 2
+  slides:
+  - 3
+  q: Which part ==controls what enters and leaves== the cell?
+  choices:
+  - Nucleus
+  - Cell membrane
+  - Mitochondria
+  - Chloroplast
+  answer: 1
+  explain_en: The ==cell membrane== controls movement in and out.
+  explain_ar: غشاء الخلية ينظم الدخول والخروج.
+- id: sci-sim-04
+  type: mcq
+  ch: 2
+  slides:
+  - 4
+  q: A cell has a cell wall and chloroplasts. What is it?
+  choices:
+  - An animal cell
+  - A red blood cell
+  - A plant cell
+  - A nerve cell
+  answer: 2
+  explain_en: Both parts together point to a ==plant cell==.
+  explain_ar: اجتماع الجزأين يدل على خلية نباتية.
+- id: sci-sim-05
+  type: tf
+  ch: 1
+  slides:
+  - 4
+  q: Cooling a gas can turn it into a ==liquid==.
+  answer: true
+  explain_en: This is ==condensation==.
+  explain_ar: وهذا هو التكثف.
+- id: sci-sim-06
+  type: tf
+  ch: 2
+  slides:
+  - 2
+  q: Every living thing has ==many cells==.
+  answer: false
+  explain_en: Some organisms, such as bacteria, have ==one== cell.
+  explain_ar: بعض الكائنات، مثل البكتيريا، من خلية واحدة.

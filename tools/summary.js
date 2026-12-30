@@ -1,6 +1,6 @@
 // Render a chapter summary source (.md) into print-ready HTML (Haseela file template, bilingual layout).
 // Format: "# EN title", "## AR title", "### Section EN | Section AR", then blocks:
-//   [def|ex|warn|must] [*] English point line(s)   (kind tag optional; [*] = doctor's focus star)
+//   [def|ex|warn|must] [*] English point line(s)   (kind tag optional; [*] = focus star)
 //   ع: Arabic explanation
 //   | markdown | table |   (comparison tables; Arabic under cells with <ar>..</ar>)
 const fs = require('fs');

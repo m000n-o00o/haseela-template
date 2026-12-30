@@ -1,0 +1,77 @@
+# Build: COURSE=MATH node tools/final_sim.js
+v1:
+- id: math-sim-01
+  type: mcq
+  ch: 1
+  slides:
+  - 3
+  q: Solve ==5x + 10 = 30==.
+  choices:
+  - '2'
+  - '4'
+  - '8'
+  - '20'
+  answer: 1
+  explain_en: 5x = 20, so x = ==4==.
+  explain_ar: نطرح 10 ثم نقسم على 5.
+- id: math-sim-02
+  type: mcq
+  ch: 1
+  slides:
+  - 4
+  q: Which value of x makes ==2x − 1 = 9== true?
+  choices:
+  - '4'
+  - '10'
+  - '5'
+  - '8'
+  answer: 2
+  explain_en: 2(5) − 1 = ==9==.
+  explain_ar: بالتعويض بالعدد 5 يتحقق الطرفان.
+- id: math-sim-03
+  type: mcq
+  ch: 2
+  slides:
+  - 3
+  q: What are the solutions of ==x² − 9 = 0==?
+  choices:
+  - 3 and −3
+  - 9 and −9
+  - 0 and 9
+  - 3 only
+  answer: 0
+  explain_en: (x − 3)(x + 3) = 0, so x = ==3 or −3==.
+  explain_ar: نحلل الفرق بين مربعين.
+- id: math-sim-04
+  type: mcq
+  ch: 2
+  slides:
+  - 4
+  fig: parabola
+  q: The curve of a quadratic is shown. How many ==real solutions== does it have?
+  choices:
+  - None
+  - One
+  - Three
+  - Two
+  answer: 3
+  explain_en: The curve crosses the x-axis at ==two== points.
+  explain_ar: المنحنى يقطع محور x في نقطتين.
+- id: math-sim-05
+  type: tf
+  ch: 1
+  slides:
+  - 2
+  q: 3x + 1 = 0 is a ==linear== equation.
+  answer: true
+  explain_en: The highest power of x is 1.
+  explain_ar: أعلى قوة للمتغير هي 1.
+- id: math-sim-06
+  type: tf
+  ch: 2
+  slides:
+  - 4
+  q: A ==negative discriminant== means two real solutions.
+  answer: false
+  explain_en: It means there are ==no== real solutions.
+  explain_ar: المميز السالب يعني عدم وجود حل حقيقي.

@@ -1,0 +1,44 @@
+{
+ "course": "SCI",
+ "chapter": 1,
+ "keywords": [
+  "Melting",
+  "Condensation",
+  "Particle"
+ ],
+ "terms": [
+  {
+   "term": "Melting",
+   "ar": "الانصهار",
+   "def_en": "The change from solid to liquid.",
+   "def_ar": "التحول من الصلب إلى السائل.",
+   "keywords": [
+    "solid to liquid"
+   ],
+   "def_en_html": "The change from solid to liquid.",
+   "def_ar_html": "التحول من الصلب إلى السائل."
+  },
+  {
+   "term": "Condensation",
+   "ar": "التكثف",
+   "def_en": "The change from gas to liquid.",
+   "def_ar": "التحول من الغاز إلى السائل.",
+   "keywords": [
+    "gas to liquid"
+   ],
+   "def_en_html": "The change from gas to liquid.",
+   "def_ar_html": "التحول من الغاز إلى السائل."
+  },
+  {
+   "term": "Particle",
+   "ar": "الجسيم",
+   "def_en": "A very small piece of matter, such as a molecule.",
+   "def_ar": "جزء صغير جدًا من المادة، مثل الجزيء.",
+   "keywords": [
+    "small piece of matter"
+   ],
+   "def_en_html": "A very small piece of matter, such as a molecule.",
+   "def_ar_html": "جزء صغير جدًا من المادة، مثل الجزيء."
+  }
+ ]
+}

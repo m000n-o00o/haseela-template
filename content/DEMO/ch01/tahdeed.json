@@ -1,0 +1,28 @@
+{
+ "slides": {
+  "1": {
+   "image": "tahdeed/s01.webp",
+   "star": false
+  },
+  "2": {
+   "image": "tahdeed/s02.webp",
+   "star": false
+  },
+  "3": {
+   "image": "tahdeed/s03.webp",
+   "star": false
+  },
+  "4": {
+   "image": "tahdeed/s04.webp",
+   "star": true
+  },
+  "5": {
+   "image": "tahdeed/s05.webp",
+   "star": true
+  },
+  "6": {
+   "image": "tahdeed/s06.webp",
+   "star": false
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "n": 1,
+   "title_en": "Linear Equations",
+   "title_ar": "المعادلات الخطية",
+   "slides": 4,
+   "viz": [],
+   "files": {
+    "summary": "MATH-Ch01-Summary.pdf",
+    "slides": "MATH-Ch01-Slides-Translation.pdf",
+    "definitions": "MATH-Ch01-Definitions.pdf",
+    "questions": "MATH-Ch01-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "tahdeed",
+    "translation"
+   ]
+  },
+  {
+   "n": 2,
+   "title_en": "Quadratic Equations",
+   "title_ar": "المعادلات التربيعية",
+   "slides": 4,
+   "viz": [
+    {
+     "file": "viz/discriminant.html",
+     "title": "المميز وعدد الحلول"
+    }
+   ],
+   "files": {
+    "summary": "MATH-Ch02-Summary.pdf",
+    "slides": "MATH-Ch02-Slides-Translation.pdf",
+    "definitions": "MATH-Ch02-Definitions.pdf",
+    "questions": "MATH-Ch02-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "translation"
+   ]
+  }
+ ]
+}

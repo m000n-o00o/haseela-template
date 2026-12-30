@@ -1,0 +1,112 @@
+1:
+- id: eng-1-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 2
+  q: Choose the correct sentence with ==every day==.
+  choices:
+  - She walk to school every day.
+  - She walks to school every day.
+  - She is walk to school every day.
+  - She walking to school every day.
+  answer: 1
+  keyword: every day
+  explain_en: A habit takes the present simple, with -s after she.
+  explain_ar: عادة يومية، فنستخدم المضارع البسيط ونضيف -s مع she.
+- id: eng-1-02
+  type: mcq
+  source: midterm
+  slides:
+  - 3
+  q: Look! The baby ==___== now.
+  choices:
+  - sleep
+  - sleeps
+  - slept
+  - is sleeping
+  answer: 3
+  keyword: ___
+  explain_en: '"Look!" and "now" show an action in progress.'
+  explain_ar: كلمتا Look وnow تدلان على حدث يجري الآن.
+- id: eng-1-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: Which verb is ==not usually== used in the continuous?
+  choices:
+  - run
+  - eat
+  - know
+  - write
+  answer: 2
+  keyword: not usually
+  explain_en: Know is a stative verb.
+  explain_ar: الفعل know من أفعال الحالة.
+- id: eng-1-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: The present continuous uses ==am, is or are==.
+  answer: true
+  keyword: am, is or are
+  explain_en: The form is am/is/are + verb-ing.
+  explain_ar: 'الصيغة: am أو is أو are ثم الفعل مع -ing.'
+2:
+- id: eng-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: If it rains tomorrow, we ==___== at home.
+  choices:
+  - stayed
+  - will stay
+  - would stayed
+  - staying
+  answer: 1
+  keyword: ___
+  explain_en: 'A real future possibility: if + present, will + verb.'
+  explain_ar: احتمال حقيقي في المستقبل، فنستخدم will ثم الفعل.
+- id: eng-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: If I ==___== a bird, I would fly.
+  choices:
+  - am
+  - will be
+  - were
+  - be
+  answer: 2
+  keyword: ___
+  explain_en: An unreal situation takes the past form.
+  explain_ar: موقف خيالي، فيأتي الفعل بعد if بصيغة الماضي.
+- id: eng-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 2
+  q: Which sentence states a ==fact that is always true==?
+  choices:
+  - If you heat ice, it melts.
+  - If I win, I will travel.
+  - If I were rich, I would travel.
+  - If he calls, I will answer.
+  answer: 0
+  keyword: fact that is always true
+  explain_en: 'Zero conditional: present in both parts.'
+  explain_ar: 'الشرط الصفري: مضارع في الجزأين.'
+- id: eng-2-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: In the first conditional, ==will== comes right after if.
+  answer: false
+  keyword: will
+  explain_en: After if we use the present simple.
+  explain_ar: بعد if نستخدم المضارع البسيط.

@@ -1,0 +1,85 @@
+{
+ "course": "SCI",
+ "chapter": 1,
+ "title_en": "Chapter 1 — States of Matter",
+ "title_ar": "حالات المادة",
+ "sections": [
+  {
+   "title": "Three Common States",
+   "title_ar": "الحالات الثلاث الشائعة",
+   "title_html": "Three Common States",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "==Solid==: fixed shape and fixed volume.",
+     "ar_md": "الصلب له شكل ثابت وحجم ثابت.",
+     "en_html": "<p><span class=\"hs-key\">Solid</span>: fixed shape and fixed volume.</p>\n",
+     "ar_html": "<p>الصلب له شكل ثابت وحجم ثابت.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "==Liquid==: fixed volume, takes the shape of its container.",
+     "ar_md": "السائل حجمه ثابت، ويأخذ شكل الإناء.",
+     "en_html": "<p><span class=\"hs-key\">Liquid</span>: fixed volume, takes the shape of its container.</p>\n",
+     "ar_html": "<p>السائل حجمه ثابت، ويأخذ شكل الإناء.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "==Gas==: no fixed shape or volume.",
+     "ar_md": "الغاز ليس له شكل ثابت ولا حجم ثابت. الفرق الأساسي هو المسافة بين الجسيمات وحرية حركتها.",
+     "en_html": "<p><span class=\"hs-key\">Gas</span>: no fixed shape or volume.</p>\n",
+     "ar_html": "<p>الغاز ليس له شكل ثابت ولا حجم ثابت. الفرق الأساسي هو المسافة بين الجسيمات وحرية حركتها.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Changes of State",
+   "title_ar": "تحولات المادة",
+   "title_html": "Changes of State",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Melting==: solid to liquid. ==Freezing==: liquid to solid.",
+     "ar_md": "الانصهار من صلب إلى سائل، والتجمد عكسه.",
+     "en_html": "<p><span class=\"hs-key\">Melting</span>: solid to liquid. <span class=\"hs-key\">Freezing</span>: liquid to solid.</p>\n",
+     "ar_html": "<p>الانصهار من صلب إلى سائل، والتجمد عكسه.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Evaporation==: liquid to gas. ==Condensation==: gas to liquid.",
+     "ar_md": "التبخر من سائل إلى غاز، والتكثف عكسه. قطرات الماء على كوب بارد مثال يومي على التكثف.",
+     "en_html": "<p><span class=\"hs-key\">Evaporation</span>: liquid to gas. <span class=\"hs-key\">Condensation</span>: gas to liquid.</p>\n",
+     "ar_html": "<p>التبخر من سائل إلى غاز، والتكثف عكسه. قطرات الماء على كوب بارد مثال يومي على التكثف.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Particles and Energy",
+   "title_ar": "الجسيمات والطاقة",
+   "title_html": "Particles and Energy",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Heating makes particles ==move faster== and spread apart.",
+     "ar_md": "التسخين يزيد سرعة الجسيمات وتباعدها.",
+     "en_html": "<p>Heating makes particles <span class=\"hs-key\">move faster</span> and spread apart.</p>\n",
+     "ar_html": "<p>التسخين يزيد سرعة الجسيمات وتباعدها.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "At sea level, pure water boils at ==100 °C==.",
+     "ar_md": "يغلي الماء النقي عند 100 درجة مئوية على مستوى سطح البحر. أثناء الغليان تبقى درجة الحرارة ثابتة، لأن الطاقة تُستهلك في تغيير الحالة.",
+     "en_html": "<p>At sea level, pure water boils at <span class=\"hs-key\">100 °C</span>.</p>\n",
+     "ar_html": "<p>يغلي الماء النقي عند 100 درجة مئوية على مستوى سطح البحر. أثناء الغليان تبقى درجة الحرارة ثابتة، لأن الطاقة تُستهلك في تغيير الحالة.</p>\n"
+    }
+   ]
+  }
+ ]
+}

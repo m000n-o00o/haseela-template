@@ -1,0 +1,77 @@
+{
+ "course": "SKILL",
+ "chapter": 2,
+ "title_en": "Chapter 2 — Planning Study Time",
+ "title_ar": "تخطيط وقت المذاكرة",
+ "sections": [
+  {
+   "title": "Start from the Exam",
+   "title_ar": "ابدأ من الاختبار",
+   "title_html": "Start from the Exam",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Count the ==days left== and the ==chapters left==.",
+     "ar_md": "احسب الأيام المتبقية والشباتر المتبقية.",
+     "en_html": "<p>Count the <span class=\"hs-key\">days left</span> and the <span class=\"hs-key\">chapters left</span>.</p>\n",
+     "ar_html": "<p>احسب الأيام المتبقية والشباتر المتبقية.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "12 chapters in 6 days means ==2 chapters a day==.",
+     "ar_md": "اثنا عشر شابترًا في ستة أيام تعني شابترين كل يوم.",
+     "en_html": "<p>12 chapters in 6 days means <span class=\"hs-key\">2 chapters a day</span>.</p>\n",
+     "ar_html": "<p>اثنا عشر شابترًا في ستة أيام تعني شابترين كل يوم.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Focus Blocks",
+   "title_ar": "فترات التركيز",
+   "title_html": "Focus Blocks",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A focus block is a ==fixed time on one task== with no phone.",
+     "ar_md": "فترة التركيز وقت محدد لمهمة واحدة دون جوال.",
+     "en_html": "<p>A focus block is a <span class=\"hs-key\">fixed time on one task</span> with no phone.</p>\n",
+     "ar_html": "<p>فترة التركيز وقت محدد لمهمة واحدة دون جوال.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "A common pattern is ==25 minutes of work, then 5 of rest==.",
+     "ar_md": "من الأنماط الشائعة 25 دقيقة عمل ثم 5 دقائق راحة.",
+     "en_html": "<p>A common pattern is <span class=\"hs-key\">25 minutes of work, then 5 of rest</span>.</p>\n",
+     "ar_html": "<p>من الأنماط الشائعة 25 دقيقة عمل ثم 5 دقائق راحة.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Leave a Buffer",
+   "title_ar": "اترك وقتًا احتياطيًا",
+   "title_html": "Leave a Buffer",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Keep the ==last day for review==, not for new chapters.",
+     "ar_md": "اجعل اليوم الأخير للمراجعة، لا لشباتر جديدة.",
+     "en_html": "<p>Keep the <span class=\"hs-key\">last day for review</span>, not for new chapters.</p>\n",
+     "ar_html": "<p>اجعل اليوم الأخير للمراجعة، لا لشباتر جديدة.</p>\n"
+    },
+    {
+     "kind": "warn",
+     "star": false,
+     "en_md": "A plan with ==no spare time== breaks on the first delay.",
+     "ar_md": "الخطة التي لا وقت احتياطيًا فيها تنهار عند أول تأخير.",
+     "en_html": "<p>A plan with <span class=\"hs-key\">no spare time</span> breaks on the first delay.</p>\n",
+     "ar_html": "<p>الخطة التي لا وقت احتياطيًا فيها تنهار عند أول تأخير.</p>\n"
+    }
+   ]
+  }
+ ]
+}

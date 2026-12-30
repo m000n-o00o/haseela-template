@@ -1,0 +1,44 @@
+{
+ "course": "SKILL",
+ "chapter": 1,
+ "keywords": [
+  "Active recall",
+  "Spaced repetition",
+  "Illusion of knowing"
+ ],
+ "terms": [
+  {
+   "term": "Active recall",
+   "ar": "الاسترجاع النشط",
+   "def_en": "Testing yourself from memory.",
+   "def_ar": "اختبار النفس من الذاكرة.",
+   "keywords": [
+    "testing yourself"
+   ],
+   "def_en_html": "Testing yourself from memory.",
+   "def_ar_html": "اختبار النفس من الذاكرة."
+  },
+  {
+   "term": "Spaced repetition",
+   "ar": "التكرار المتباعد",
+   "def_en": "Reviewing at growing intervals.",
+   "def_ar": "المراجعة على فترات تطول تدريجيًا.",
+   "keywords": [
+    "growing intervals"
+   ],
+   "def_en_html": "Reviewing at growing intervals.",
+   "def_ar_html": "المراجعة على فترات تطول تدريجيًا."
+  },
+  {
+   "term": "Illusion of knowing",
+   "ar": "وهم المعرفة",
+   "def_en": "Feeling that you know something because it looks familiar.",
+   "def_ar": "الشعور بالمعرفة لأن المعلومة مألوفة.",
+   "keywords": [
+    "looks familiar"
+   ],
+   "def_en_html": "Feeling that you know something because it looks familiar.",
+   "def_ar_html": "الشعور بالمعرفة لأن المعلومة مألوفة."
+  }
+ ]
+}

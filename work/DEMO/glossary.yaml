@@ -57,3 +57,27 @@
     keywords:
     - square root
     - own units
+2:
+  keywords:
+  - Probability
+  - Outcome
+  - Complement
+  terms:
+  - term: Probability
+    ar: الاحتمال
+    def_en: A number from 0 to 1 that measures how likely an event is.
+    def_ar: عدد من 0 إلى 1 يقيس إمكان وقوع الحدث.
+    keywords:
+    - from 0 to 1
+  - term: Outcome
+    ar: الناتج
+    def_en: One possible result of an experiment.
+    def_ar: نتيجة واحدة ممكنة للتجربة.
+    keywords:
+    - possible result
+  - term: Complement
+    ar: المتمم
+    def_en: The event that A does not happen.
+    def_ar: الحدث الذي يعني عدم وقوع A.
+    keywords:
+    - does not happen

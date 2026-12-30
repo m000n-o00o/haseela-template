@@ -22,6 +22,27 @@
     "glossary",
     "questions",
     "summary",
+    "tahdeed",
+    "translation"
+   ]
+  },
+  {
+   "n": 2,
+   "title_en": "Basic Probability",
+   "title_ar": "أساسيات الاحتمال",
+   "slides": 4,
+   "viz": [],
+   "files": {
+    "summary": "DEMO-Ch02-Summary.pdf",
+    "slides": "DEMO-Ch02-Slides-Translation.pdf",
+    "definitions": "DEMO-Ch02-Definitions.pdf",
+    "questions": "DEMO-Ch02-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
     "translation"
    ]
   }

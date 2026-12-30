@@ -1,0 +1,76 @@
+# Build: COURSE=PROG node tools/final_sim.js
+v1:
+- id: prog-sim-01
+  type: mcq
+  ch: 1
+  slides:
+  - 3
+  q: What is the ==type== of 3.14 in Python?
+  choices:
+  - int
+  - float
+  - str
+  - bool
+  answer: 1
+  explain_en: Decimal numbers are ==float==.
+  explain_ar: الأعداد العشرية من النوع float.
+- id: prog-sim-02
+  type: mcq
+  ch: 1
+  slides:
+  - 4
+  q: What is the result of ==int("4") + 3==?
+  choices:
+  - '"43"'
+  - '43'
+  - An error
+  - '7'
+  answer: 3
+  explain_en: int("4") is 4, and 4 + 3 = ==7==.
+  explain_ar: بعد التحويل يصبح الجمع حسابيًا.
+- id: prog-sim-03
+  type: mcq
+  ch: 2
+  slides:
+  - 3
+  q: How many times does ==for i in range(5)== repeat?
+  choices:
+  - '5'
+  - '4'
+  - '6'
+  - '1'
+  answer: 0
+  explain_en: 'The values are 0, 1, 2, 3, 4: ==five== values.'
+  explain_ar: القيم من 0 إلى 4، وعددها خمس.
+- id: prog-sim-04
+  type: mcq
+  ch: 2
+  slides:
+  - 4
+  q: A while loop never stops. What is the ==most likely cause==?
+  choices:
+  - The list is empty
+  - The code has no comments
+  - The condition never becomes False
+  - The variable is a string
+  answer: 2
+  explain_en: The ==condition== stays True.
+  explain_ar: الشرط يبقى صحيحًا دائمًا.
+- id: prog-sim-05
+  type: tf
+  ch: 1
+  slides:
+  - 2
+  q: age = 20 ==compares== age with 20.
+  answer: false
+  explain_en: One equals sign ==assigns== the value.
+  explain_ar: علامة واحدة تعني الإسناد.
+- id: prog-sim-06
+  type: tf
+  ch: 2
+  slides:
+  - 2
+  q: Python uses ==indentation== to mark a block.
+  answer: true
+  explain_en: Lines of one block share the same ==indentation==.
+  explain_ar: أسطر الكتلة لها المسافة البادئة نفسها.

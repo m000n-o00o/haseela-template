@@ -1,0 +1,132 @@
+{
+ "course": "MATH",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "math-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "What are the solutions of ==x² − 5x + 6 = 0==?",
+   "choices": [
+    "1 and 6",
+    "−2 and −3",
+    "2 and 3",
+    "5 and 6"
+   ],
+   "answer": 2,
+   "keyword": "x² − 5x + 6 = 0",
+   "explain_en": "(x − 2)(x − 3) = 0, so x = 2 or x = 3.",
+   "explain_ar": "نحلل المعادلة إلى (x − 2)(x − 3) = 0.",
+   "q_html": "What are the solutions of <span class=\"hs-key\">x² − 5x + 6 = 0</span>?",
+   "q_plain_html": "What are the solutions of x² − 5x + 6 = 0?",
+   "choices_html": [
+    "1 and 6",
+    "−2 and −3",
+    "2 and 3",
+    "5 and 6"
+   ],
+   "explain_en_html": "(x − 2)(x − 3) = 0, so x = 2 or x = 3.",
+   "explain_ar_html": "نحلل المعادلة إلى (x − 2)(x − 3) = 0."
+  },
+  {
+   "id": "math-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "The discriminant is ==zero==. How many real solutions are there?",
+   "choices": [
+    "One",
+    "Two",
+    "None",
+    "Three"
+   ],
+   "answer": 0,
+   "keyword": "zero",
+   "explain_en": "A zero discriminant gives one repeated solution.",
+   "explain_ar": "المميز صفر، فللمعادلة حل حقيقي واحد مكرر.",
+   "q_html": "The discriminant is <span class=\"hs-key\">zero</span>. How many real solutions are there?",
+   "q_plain_html": "The discriminant is zero. How many real solutions are there?",
+   "choices_html": [
+    "One",
+    "Two",
+    "None",
+    "Three"
+   ],
+   "explain_en_html": "A zero discriminant gives one repeated solution.",
+   "explain_ar_html": "المميز صفر، فللمعادلة حل حقيقي واحد مكرر."
+  },
+  {
+   "id": "math-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "What is the ==discriminant== of x² + 2x + 5 = 0?",
+   "choices": [
+    "24",
+    "−16",
+    "4",
+    "16"
+   ],
+   "answer": 1,
+   "keyword": "discriminant",
+   "explain_en": "2² − 4(1)(5) = 4 − 20 = −16.",
+   "explain_ar": "نعوّض في b² − 4ac فيكون الناتج −16.",
+   "q_html": "What is the <span class=\"hs-key\">discriminant</span> of x² + 2x + 5 = 0?",
+   "q_plain_html": "What is the discriminant of x² + 2x + 5 = 0?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">24</span>",
+    "<span dir=\"ltr\" class=\"num\">−16</span>",
+    "<span dir=\"ltr\" class=\"num\">4</span>",
+    "<span dir=\"ltr\" class=\"num\">16</span>"
+   ],
+   "explain_en_html": "<span dir=\"ltr\" class=\"num\">2² − 4(1)(5) = 4 − 20 = −16.</span>",
+   "explain_ar_html": "نعوّض في b² − 4ac فيكون الناتج <span dir=\"ltr\" class=\"num\">−16</span>."
+  },
+  {
+   "id": "math-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    2
+   ],
+   "q": "A quadratic equation can have ==three== real solutions.",
+   "answer": false,
+   "keyword": "three",
+   "explain_en": "It has at most two.",
+   "explain_ar": "لها حلان على الأكثر.",
+   "q_html": "A quadratic equation can have <span class=\"hs-key\">three</span> real solutions.",
+   "q_plain_html": "A quadratic equation can have three real solutions.",
+   "explain_en_html": "It has at most two.",
+   "explain_ar_html": "لها حلان على الأكثر."
+  }
+ ]
+}

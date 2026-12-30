@@ -1,0 +1,112 @@
+1:
+- id: skill-1-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 2
+  q: Which activity is ==active recall==?
+  choices:
+  - Rereading a page
+  - Highlighting a line
+  - Answering questions from memory
+  - Copying the slides
+  answer: 2
+  keyword: active recall
+  explain_en: Active recall means bringing the idea back from memory.
+  explain_ar: هو استحضار الفكرة من الذاكرة دون النظر.
+- id: skill-1-02
+  type: mcq
+  source: midterm
+  slides:
+  - 3
+  q: In spaced repetition, the time between reviews usually ==___==.
+  choices:
+  - grows
+  - stays zero
+  - shrinks to a minute
+  - is random
+  answer: 0
+  keyword: ___
+  explain_en: The intervals get longer over time.
+  explain_ar: تطول الفترات تدريجيًا.
+- id: skill-1-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: Why can ==rereading== mislead a student?
+  choices:
+  - It takes no time
+  - It needs a computer
+  - It is always wrong
+  - The text feels familiar
+  answer: 3
+  keyword: rereading
+  explain_en: Familiar text feels known even when it is not.
+  explain_ar: النص المألوف يبدو مفهومًا وإن لم يكن كذلك.
+- id: skill-1-04
+  type: tf
+  source: extra
+  slides:
+  - 4
+  q: Practice questions help you find ==what you do not know==.
+  answer: true
+  keyword: what you do not know
+  explain_en: A wrong answer shows what to review.
+  explain_ar: الإجابة الخاطئة تدلك على ما تراجعه.
+2:
+- id: skill-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 2
+  q: You have ==12 chapters and 6 days==. How many chapters a day?
+  choices:
+  - '1'
+  - '2'
+  - '3'
+  - '6'
+  answer: 1
+  keyword: 12 chapters and 6 days
+  explain_en: 12 / 6 = 2.
+  explain_ar: نقسم 12 على 6.
+- id: skill-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: What is the ==last day== before the exam best used for?
+  choices:
+  - A new chapter
+  - Changing the plan
+  - Buying books
+  - Review
+  answer: 3
+  keyword: last day
+  explain_en: Keep the last day for review.
+  explain_ar: اليوم الأخير للمراجعة.
+- id: skill-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: What is a ==buffer== in a study plan?
+  choices:
+  - Spare time for delays
+  - A type of exam
+  - A long chapter
+  - A break of 5 minutes
+  answer: 0
+  keyword: buffer
+  explain_en: A buffer absorbs delays.
+  explain_ar: وقت احتياطي لأي تأخير.
+- id: skill-2-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: A ==focus block== covers several tasks at once.
+  answer: false
+  keyword: focus block
+  explain_en: It is a fixed time on one task.
+  explain_ar: فترة التركيز لمهمة واحدة.

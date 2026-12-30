@@ -6,8 +6,8 @@ Approved templates for the three downloadable files of every chapter on the Hase
 
 1. **Chapter summary** (`<chapter>-summary.pdf`): exactly 2 A4 pages, bilingual style (English point, Arabic line under it).
    - Cover band at the top of page 1 (same as the other two files): plum `#5B3768` rounded band, the logo on a light tile, kind line "ملخص الشابتر · نسخة ثنائية اللغة للمراجعة", the English chapter title, and on the other side the course code, "الشابتر N" and the Arabic chapter title.
-   - Under the cover, a light plum box (`#EDE3F0`) with the colour legend only: blue = الشرح بالإنجليزية, green = الشرح بالعربية, orange = مهم جدًا (MUST KNOW) أو مقارنة متوقعة في الاختبار, ★ = ركزت عليه الدكتورة. **No "what was removed" line.**
-   - Section bars: plum, English title on the left, Arabic title on the right, ★ before the Arabic title when the doctor focused on it.
+   - Under the cover, a light plum box (`#EDE3F0`) with the colour legend only: blue = الشرح بالإنجليزية, green = الشرح بالعربية, orange = مهم جدًا (MUST KNOW) أو مقارنة متوقعة في الاختبار, ★ = ركّز عليه أستاذ المادة. **No "what was removed" line.**
+   - Section bars: plum, English title on the left, Arabic title on the right, ★ before the Arabic title when the teacher focused on it.
    - Each point: English box (light blue `#EEF2F8`, blue left border `#3F63A8`), then its Arabic under it (light green `#EEF4E6`, green right border `#4A6626`). MUST KNOW points: orange-tinted English box (`#FBF0DC`, border `#C46A1B`) with an orange "MUST KNOW" pill.
    - Comparison tables: orange header (`#C46A1B`), Arabic under the English inside every cell, first column shaded.
    - Sequences (e.g. states) as blue outlined chips with arrows.
@@ -293,7 +293,7 @@ function summaryHTML(size) {
         <span><i style="background:#3f63a8"></i>الشرح بالإنجليزية</span>
         <span><i style="background:#4a6626"></i>الشرح بالعربية</span>
         <span><i style="background:#c46a1b"></i>مهم جدًا (MUST KNOW) أو مقارنة متوقعة في الاختبار</span>
-        <span><span class="star" style="margin:0">★</span>ركزت عليه الدكتورة</span>
+        <span><span class="star" style="margin:0">★</span>ركّز عليه أستاذ المادة</span>
       </p>
     </div>
     ${sm.sections.map((sec) => `

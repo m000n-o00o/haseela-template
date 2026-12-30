@@ -1,0 +1,132 @@
+{
+ "course": "PROG",
+ "chapter": 1,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "prog-1-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    4
+   ],
+   "q": "What does ==input()== return in Python?",
+   "choices": [
+    "int",
+    "str",
+    "bool",
+    "float"
+   ],
+   "answer": 1,
+   "keyword": "input()",
+   "explain_en": "input() always returns text.",
+   "explain_ar": "الدالة input() تعيد نصًا دائمًا.",
+   "q_html": "What does <span class=\"hs-key\">input()</span> return in Python?",
+   "q_plain_html": "What does input() return in Python?",
+   "choices_html": [
+    "int",
+    "str",
+    "bool",
+    "float"
+   ],
+   "explain_en_html": "input() always returns text.",
+   "explain_ar_html": "الدالة input() تعيد نصًا دائمًا."
+  },
+  {
+   "id": "prog-1-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "What is the result of ==\"5\" + \"2\"==?",
+   "choices": [
+    "7",
+    "10",
+    "An error",
+    "\"52\""
+   ],
+   "answer": 3,
+   "keyword": "\"5\" + \"2\"",
+   "explain_en": "Adding two strings joins them.",
+   "explain_ar": "جمع نصين يعني وصلهما.",
+   "q_html": "What is the result of <span class=\"hs-key\">&quot;5&quot; + &quot;2&quot;</span>?",
+   "q_plain_html": "What is the result of &quot;5&quot; + &quot;2&quot;?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">7</span>",
+    "<span dir=\"ltr\" class=\"num\">10</span>",
+    "An error",
+    "<span dir=\"ltr\" class=\"num\">&quot;52&quot;</span>"
+   ],
+   "explain_en_html": "Adding two strings joins them.",
+   "explain_ar_html": "جمع نصين يعني وصلهما."
+  },
+  {
+   "id": "prog-1-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "Which type stores ==True or False==?",
+   "choices": [
+    "bool",
+    "str",
+    "int",
+    "float"
+   ],
+   "answer": 0,
+   "keyword": "True or False",
+   "explain_en": "bool has only two values.",
+   "explain_ar": "النوع bool له قيمتان فقط.",
+   "q_html": "Which type stores <span class=\"hs-key\">True or False</span>?",
+   "q_plain_html": "Which type stores True or False?",
+   "choices_html": [
+    "bool",
+    "str",
+    "int",
+    "float"
+   ],
+   "explain_en_html": "bool has only two values.",
+   "explain_ar_html": "النوع bool له قيمتان فقط."
+  },
+  {
+   "id": "prog-1-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "In Python, ==5 and \"5\"== are the same type.",
+   "answer": false,
+   "keyword": "5 and \"5\"",
+   "explain_en": "5 is an int and \"5\" is a str.",
+   "explain_ar": "الأول عدد صحيح، والثاني نص.",
+   "q_html": "In Python, <span class=\"hs-key\">5 and &quot;5&quot;</span> are the same type.",
+   "q_plain_html": "In Python, 5 and &quot;5&quot; are the same type.",
+   "explain_en_html": "5 is an int and &quot;5&quot; is a str.",
+   "explain_ar_html": "الأول عدد صحيح، والثاني نص."
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+1:
+  keywords:
+  - Present simple
+  - Present continuous
+  - Stative verb
+  terms:
+  - term: Present simple
+    ar: المضارع البسيط
+    def_en: The tense for habits and facts.
+    def_ar: زمن العادات والحقائق.
+    keywords:
+    - habits and facts
+  - term: Present continuous
+    ar: المضارع المستمر
+    def_en: The tense for actions happening now.
+    def_ar: زمن الأحداث التي تجري الآن.
+    keywords:
+    - happening now
+  - term: Stative verb
+    ar: فعل الحالة
+    def_en: A verb that describes a state, not an action.
+    def_ar: فعل يصف حالة لا حركة.
+    keywords:
+    - describes a state
+2:
+  keywords:
+  - Zero conditional
+  - First conditional
+  - Second conditional
+  terms:
+  - term: Zero conditional
+    ar: الشرط الصفري
+    def_en: 'If + present, present: facts that are always true.'
+    def_ar: صيغة للحقائق الثابتة دائمًا.
+    keywords:
+    - always true
+  - term: First conditional
+    ar: الشرط الأول
+    def_en: 'If + present, will: a real future possibility.'
+    def_ar: صيغة للاحتمال الحقيقي في المستقبل.
+    keywords:
+    - real possibility
+  - term: Second conditional
+    ar: الشرط الثاني
+    def_en: 'If + past, would: an unreal or unlikely situation.'
+    def_ar: صيغة للموقف الخيالي أو المستبعد.
+    keywords:
+    - unreal

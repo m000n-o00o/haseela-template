@@ -1,0 +1,132 @@
+{
+ "course": "MATH",
+ "chapter": 1,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "math-1-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "Solve ==3x − 5 = 10==.",
+   "choices": [
+    "3",
+    "5",
+    "15",
+    "45"
+   ],
+   "answer": 1,
+   "keyword": "3x − 5 = 10",
+   "explain_en": "Add 5: 3x = 15. Divide by 3: x = 5.",
+   "explain_ar": "نجمع 5 فيصبح 3x = 15، ثم نقسم على 3.",
+   "q_html": "Solve <span class=\"hs-key\">3x − 5 = 10</span>.",
+   "q_plain_html": "Solve 3x − 5 = 10.",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">3</span>",
+    "<span dir=\"ltr\" class=\"num\">5</span>",
+    "<span dir=\"ltr\" class=\"num\">15</span>",
+    "<span dir=\"ltr\" class=\"num\">45</span>"
+   ],
+   "explain_en_html": "Add 5: 3x = 15. Divide by 3: x = 5.",
+   "explain_ar_html": "نجمع 5 فيصبح 3x = 15، ثم نقسم على 3."
+  },
+  {
+   "id": "math-1-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    2
+   ],
+   "q": "What is the ==coefficient== of x in 7x + 2 = 0?",
+   "choices": [
+    "2",
+    "9",
+    "0",
+    "7"
+   ],
+   "answer": 3,
+   "keyword": "coefficient",
+   "explain_en": "The coefficient is the number multiplied by x.",
+   "explain_ar": "المعامل هو العدد المضروب في x.",
+   "q_html": "What is the <span class=\"hs-key\">coefficient</span> of x in 7x + 2 = 0?",
+   "q_plain_html": "What is the coefficient of x in 7x + 2 = 0?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">2</span>",
+    "<span dir=\"ltr\" class=\"num\">9</span>",
+    "<span dir=\"ltr\" class=\"num\">0</span>",
+    "<span dir=\"ltr\" class=\"num\">7</span>"
+   ],
+   "explain_en_html": "The coefficient is the number multiplied by x.",
+   "explain_ar_html": "المعامل هو العدد المضروب في x."
+  },
+  {
+   "id": "math-1-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "Which equation has the solution ==x = 2==?",
+   "choices": [
+    "4x = 8",
+    "x + 2 = 0",
+    "2x = 2",
+    "x − 2 = 2"
+   ],
+   "answer": 0,
+   "keyword": "x = 2",
+   "explain_en": "4 × 2 = 8, so the equation is true.",
+   "explain_ar": "بالتعويض عن x بالعدد 2 يتحقق الطرفان في 4x = 8.",
+   "q_html": "Which equation has the solution <span class=\"hs-key\">x = 2</span>?",
+   "q_plain_html": "Which equation has the solution x = 2?",
+   "choices_html": [
+    "4x = 8",
+    "x + 2 = 0",
+    "2x = 2",
+    "x − 2 = 2"
+   ],
+   "explain_en_html": "4 × 2 = 8, so the equation is true.",
+   "explain_ar_html": "بالتعويض عن x بالعدد 2 يتحقق الطرفان في 4x = 8."
+  },
+  {
+   "id": "math-1-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "Subtracting the same number from both sides ==keeps the solution unchanged==.",
+   "answer": true,
+   "keyword": "keeps the solution unchanged",
+   "explain_en": "Both sides stay equal.",
+   "explain_ar": "يبقى الطرفان متساويين.",
+   "q_html": "Subtracting the same number from both sides <span class=\"hs-key\">keeps the solution unchanged</span>.",
+   "q_plain_html": "Subtracting the same number from both sides keeps the solution unchanged.",
+   "explain_en_html": "Both sides stay equal.",
+   "explain_ar_html": "يبقى الطرفان متساويين."
+  }
+ ]
+}

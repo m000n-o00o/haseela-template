@@ -1,0 +1,44 @@
+{
+ "course": "PROG",
+ "chapter": 2,
+ "keywords": [
+  "Condition",
+  "Loop",
+  "Indentation"
+ ],
+ "terms": [
+  {
+   "term": "Condition",
+   "ar": "الشرط",
+   "def_en": "An expression that is True or False.",
+   "def_ar": "عبارة نتيجتها True أو False.",
+   "keywords": [
+    "True or False"
+   ],
+   "def_en_html": "An expression that is True or False.",
+   "def_ar_html": "عبارة نتيجتها True أو False."
+  },
+  {
+   "term": "Loop",
+   "ar": "الحلقة",
+   "def_en": "Code that repeats.",
+   "def_ar": "كود يتكرر تنفيذه.",
+   "keywords": [
+    "repeats"
+   ],
+   "def_en_html": "Code that repeats.",
+   "def_ar_html": "كود يتكرر تنفيذه."
+  },
+  {
+   "term": "Indentation",
+   "ar": "المسافة البادئة",
+   "def_en": "The spaces at the start of a line that mark a block.",
+   "def_ar": "المسافات في أول السطر، وتحدد الكتلة.",
+   "keywords": [
+    "spaces at the start"
+   ],
+   "def_en_html": "The spaces at the start of a line that mark a block.",
+   "def_ar_html": "المسافات في أول السطر، وتحدد الكتلة."
+  }
+ ]
+}

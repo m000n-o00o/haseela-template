@@ -1,0 +1,43 @@
+{
+ "course": "ENG",
+ "course_code": "ENG101",
+ "chapter": 1,
+ "title_en": "Present Simple and Present Continuous",
+ "title_ar": "المضارع البسيط والمضارع المستمر",
+ "source_file": "ENG-ch1.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Present Simple and Present Continuous",
+   "ar_md": "**المضارع البسيط والمضارع المستمر**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>المضارع البسيط والمضارع المستمر</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "Present Simple",
+   "ar_md": "**المضارع البسيط**\n\n- نستخدمه للعادات والحقائق، مثل: تقرأ كل يوم.\n- نضيف -s مع he وshe وit.",
+   "ar_html": "<p><strong>المضارع البسيط</strong></p>\n<ul>\n<li>نستخدمه للعادات والحقائق، مثل: تقرأ كل يوم.</li>\n<li>نضيف -s مع he وshe وit.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "Present Continuous",
+   "ar_md": "**المضارع المستمر**\n\n- نستخدمه لحدث يجري الآن، مثل: إنها تقرأ.\n- الصيغة: am أو is أو are ثم الفعل مع -ing.",
+   "ar_html": "<p><strong>المضارع المستمر</strong></p>\n<ul>\n<li>نستخدمه لحدث يجري الآن، مثل: إنها تقرأ.</li>\n<li>الصيغة: am أو is أو are ثم الفعل مع -ing.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "Stative Verbs",
+   "ar_md": "**أفعال الحالة**\n\n- أفعال مثل know وwant وlike لا تأتي عادة في المستمر.\n- نقول I know ولا نقول I am knowing.",
+   "ar_html": "<p><strong>أفعال الحالة</strong></p>\n<ul>\n<li>أفعال مثل know وwant وlike لا تأتي عادة في المستمر.</li>\n<li>نقول I know ولا نقول I am knowing.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

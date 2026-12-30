@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استراحة ذهنية · حصيلة</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15191b">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reel.css?v=3">
+<style>
+/* Brain-break card shown in the reels feed after about 5 minutes of watching: one short touch game, not course content. */
+#frame { cursor: default; }
+.bk { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 50px 22px 34px; gap: 12px; text-align: center; }
+.bk-tag { font-size: 13px; font-weight: 600; color: var(--example); background: var(--example-soft); border-radius: 999px; padding: 6px 14px; }
+.bk h1 { margin: 4px 0 0; font-size: 24px; font-weight: 600; }
+.bk .sub { margin: 0; font-size: 14px; color: var(--ink-muted); min-height: 22px; }
+.bk-board { margin-top: 10px; width: 300px; height: 300px; display: grid; gap: 8px; touch-action: manipulation; }
+.bk-board button { font: inherit; border: 0; border-radius: 12px; cursor: pointer; padding: 0; color: var(--ink); -webkit-tap-highlight-color: transparent; transition: transform .15s, background .2s, opacity .2s; }
+.bk-board button:active { transform: scale(.95); }
+.bk-board button:disabled { cursor: default; }
+.mem button { background: var(--surface-raised); font-size: 30px; }
+.mem button .f { opacity: 0; transition: opacity .15s; }
+.mem button.up { background: var(--brand-soft); } .mem button.up .f { opacity: 1; }
+.mem button.done { background: var(--example-soft); } .mem button.done .f { opacity: 1; }
+.sl button { background: var(--brand-soft); font-family: var(--font-en); font-size: 28px; font-weight: 600; color: var(--brand); }
+.sl button.gap { background: transparent; }
+.sim button { opacity: .45; } .sim button.lit { opacity: 1; transform: scale(1.04); }
+.odd button { border-radius: 8px; }
+.bk-msg { min-height: 50px; margin: 0; font-size: 16px; line-height: 1.6; font-weight: 600; color: var(--example); }
+.bk-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.bk-more { font: inherit; font-size: 15px; font-weight: 600; color: var(--brand); background: none; border: 2px solid var(--brand); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+.bk-hint { font-size: 13px; color: var(--ink-muted); }
+</style>
+</head>
+<body data-course="BREAK">
+<div id="frame" role="region" aria-label="استراحة ذهنية">
+  <div class="bk">
+    <span class="bk-tag">استراحة ذهنية</span>
+    <h1 id="t"></h1>
+    <p class="sub" id="sub"></p>
+    <div class="bk-board" id="board"></div>
+    <p class="bk-msg" id="msg" aria-live="polite"></p>
+    <div class="bk-foot">
+      <button type="button" class="bk-more" id="more">أعد المحاولة</button>
+      <span class="bk-hint">مرّر للأعلى لتكمل الريلز</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var board = document.getElementById('board'), T = document.getElementById('t'), sub = document.getElementById('sub'), msg = document.getElementById('msg');
+  var timers = [];
+  function later(f, ms) { timers.push(setTimeout(f, ms)); }
+  function reset(cls, cols, title, hint) {
+    timers.forEach(clearTimeout); timers = [];
+    board.className = 'bk-board ' + cls; board.innerHTML = ''; board.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    board.style.direction = 'ltr'; T.textContent = title; sub.textContent = hint; msg.textContent = '';
+  }
+  function btn(label) { var b = document.createElement('button'); b.type = 'button'; if (label != null) b.innerHTML = label; board.appendChild(b); return b; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // 1) Memory: find the 6 pairs
+  function memory() {
+    reset('mem', 4, 'لعبة الذاكرة', 'اقلب البطاقات وطابق كل زوج.');
+    board.style.gridTemplateRows = 'repeat(3, 1fr)';
+    var sy = shuffle(['☀', '☾', '★', '♣', '♥', '♦', '☀', '☾', '★', '♣', '♥', '♦']), open = [], done = 0, moves = 0, lock = false;
+    sy.forEach(function (s) {
+      var b = btn('<span class="f">' + s + '</span>'); b.setAttribute('aria-label', 'بطاقة');
+      b.onclick = function () {
+        if (lock || b.classList.contains('up') || b.classList.contains('done')) return;
+        b.classList.add('up'); open.push([b, s]);
+        if (open.length < 2) return;
+        moves++; var a = open[0], c = open[1]; open = [];
+        if (a[1] === c[1]) { a[0].className = c[0].className = 'done'; done++; if (done === 6) msg.textContent = 'رائع! أنهيتها في ' + moves + ' محاولة.'; }
+        else { lock = true; later(function () { a[0].classList.remove('up'); c[0].classList.remove('up'); lock = false; }, 700); }
+      };
+    });
+  }
+  // 2) Sliding tiles: put 1..8 in order
+  function slide() {
+    reset('sl', 3, 'رتّب الأرقام', 'المس رقمًا بجانب الفراغ لتحرّكه حتى تصير من 1 إلى 8.');
+    board.style.gridTemplateRows = 'repeat(3, 1fr)';
+    var g = [1, 2, 3, 4, 5, 6, 7, 8, 0], e = 8, last = -1;
+    for (var k = 0; k < 40; k++) { // random legal moves keep it solvable
+      var n = [e - 3, e + 3, e % 3 ? e - 1 : -1, e % 3 < 2 ? e + 1 : -1].filter(function (x) { return x >= 0 && x < 9 && x !== last; });
+      var m = n[Math.floor(Math.random() * n.length)]; g[e] = g[m]; g[m] = 0; last = e; e = m;
+    }
+    var moves = 0;
+    function draw() {
+      board.innerHTML = '';
+      g.forEach(function (v, i) {
+        var b = btn(v || ''); if (!v) { b.className = 'gap'; b.disabled = true; b.setAttribute('aria-label', 'فراغ'); return; }
+        b.onclick = function () {
+          var z = g.indexOf(0), r = Math.floor(i / 3), c = i % 3, zr = Math.floor(z / 3), zc = z % 3;
+          if (Math.abs(r - zr) + Math.abs(c - zc) !== 1 || msg.textContent) return;
+          g[z] = v; g[i] = 0; moves++; draw();
+          if (g.join() === '1,2,3,4,5,6,7,8,0') msg.textContent = 'أحسنت! رتّبتها في ' + moves + ' حركة.';
+        };
+      });
+    }
+    draw();
+  }
+  // 3) Follow the pattern: repeat a growing color sequence
+  function simon() {
+    reset('sim', 2, 'تابع النمط', 'شاهد الألوان وهي تضيء، ثم المسها بالترتيب نفسه.');
+    board.style.gridTemplateRows = 'repeat(2, 1fr)';
+    var cols = ['var(--brand)', 'var(--must-know)', 'var(--example)', 'var(--warning)'], bs = [], seq = [], pos = 0, wait = true;
+    cols.forEach(function (c, i) {
+      var b = btn(); b.style.background = c; b.setAttribute('aria-label', 'لون ' + (i + 1)); bs.push(b);
+      b.onclick = function () {
+        if (wait) return;
+        flash(i, 250);
+        if (i !== seq[pos]) { wait = true; msg.textContent = 'وصلت إلى ' + (seq.length - 1) + '. اضغط «أعد المحاولة» وجرّب مرة ثانية.'; return; }
+        pos++;
+        if (pos === seq.length) { wait = true; if (seq.length === 7) { msg.textContent = 'ذاكرة قوية! أكملت 7 خطوات.'; return; } later(round, 700); }
+      };
+    });
+    function flash(i, ms) { bs[i].classList.add('lit'); later(function () { bs[i].classList.remove('lit'); }, ms); }
+    function round() {
+      seq.push(Math.floor(Math.random() * 4)); pos = 0; wait = true; msg.textContent = 'الخطوة ' + seq.length;
+      seq.forEach(function (i, k) { later(function () { flash(i, 420); }, 500 + k * 620); });
+      later(function () { wait = false; }, 500 + seq.length * 620);
+    }
+    later(round, 600);
+  }
+  // 4) Odd one out: find the slightly different square, it gets harder each level
+  function odd() {
+    reset('odd', 4, 'المربع المختلف', 'المس المربع الذي يختلف لونه قليلًا.');
+    var level = 0;
+    function draw() {
+      var n = Math.min(3 + level, 6), diff = Math.max(5, 22 - level * 3), h = Math.floor(Math.random() * 360), k = Math.floor(Math.random() * n * n);
+      board.innerHTML = ''; board.style.gridTemplateColumns = 'repeat(' + n + ', 1fr)'; board.style.gridTemplateRows = 'repeat(' + n + ', 1fr)';
+      for (var i = 0; i < n * n; i++) (function (i) {
+        var b = btn(); b.style.background = 'hsl(' + h + ', 55%, ' + (i === k ? 52 + diff : 52) + '%)'; b.setAttribute('aria-label', 'مربع');
+        b.onclick = function () {
+          if (i === k) { level++; if (level === 8) { msg.textContent = 'عين حادة! أنهيت 8 مستويات.'; [].forEach.call(board.children, function (x) { x.disabled = true; }); return; } msg.textContent = 'المستوى ' + (level + 1); draw(); }
+          else { b.style.opacity = '.3'; }
+        };
+      })(i);
+    }
+    draw();
+  }
+  var G = [memory, slide, simon, odd], KEY = 'haseela.breakGame', last = -1;
+  try { last = +(localStorage.getItem(KEY) || -1); } catch (e) {}
+  function next() {
+    var k = (last + 1) % G.length; last = k;
+    try { localStorage.setItem(KEY, String(k)); } catch (e) {}
+    G[k]();
+  }
+  // one game per break: the button restarts the same game, the next break brings a new one
+  document.getElementById('more').onclick = function () { G[last](); };
+  var frame = document.getElementById('frame');
+  function fit() { var s = Math.min(innerWidth / 360, innerHeight / 640); frame.style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+  if (window.parent === window) document.body.classList.add('alone');
+  next();
+  if (window.parent !== window) window.parent.postMessage({ reel: 'ready', id: 'BREAK' }, location.origin);
+})();
+</script>
+</body>
+</html>

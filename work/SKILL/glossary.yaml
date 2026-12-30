@@ -1,0 +1,48 @@
+1:
+  keywords:
+  - Active recall
+  - Spaced repetition
+  - Illusion of knowing
+  terms:
+  - term: Active recall
+    ar: الاسترجاع النشط
+    def_en: Testing yourself from memory.
+    def_ar: اختبار النفس من الذاكرة.
+    keywords:
+    - testing yourself
+  - term: Spaced repetition
+    ar: التكرار المتباعد
+    def_en: Reviewing at growing intervals.
+    def_ar: المراجعة على فترات تطول تدريجيًا.
+    keywords:
+    - growing intervals
+  - term: Illusion of knowing
+    ar: وهم المعرفة
+    def_en: Feeling that you know something because it looks familiar.
+    def_ar: الشعور بالمعرفة لأن المعلومة مألوفة.
+    keywords:
+    - looks familiar
+2:
+  keywords:
+  - Focus block
+  - Buffer
+  - Priority
+  terms:
+  - term: Focus block
+    ar: فترة التركيز
+    def_en: A fixed time spent on one task.
+    def_ar: وقت محدد لمهمة واحدة.
+    keywords:
+    - one task
+  - term: Buffer
+    ar: الوقت الاحتياطي
+    def_en: Spare time kept for delays.
+    def_ar: وقت إضافي يُترك للتأخير.
+    keywords:
+    - spare time
+  - term: Priority
+    ar: الأولوية
+    def_en: The task that matters most now.
+    def_ar: المهمة الأهم في الوقت الحالي.
+    keywords:
+    - matters most

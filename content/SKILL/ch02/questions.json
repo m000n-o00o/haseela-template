@@ -1,0 +1,132 @@
+{
+ "course": "SKILL",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "skill-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    2
+   ],
+   "q": "You have ==12 chapters and 6 days==. How many chapters a day?",
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "keyword": "12 chapters and 6 days",
+   "explain_en": "12 / 6 = 2.",
+   "explain_ar": "نقسم 12 على 6.",
+   "q_html": "You have <span class=\"hs-key\">12 chapters and 6 days</span>. How many chapters a day?",
+   "q_plain_html": "You have 12 chapters and 6 days. How many chapters a day?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">1</span>",
+    "<span dir=\"ltr\" class=\"num\">2</span>",
+    "<span dir=\"ltr\" class=\"num\">3</span>",
+    "<span dir=\"ltr\" class=\"num\">6</span>"
+   ],
+   "explain_en_html": "<span dir=\"ltr\" class=\"num\">12 / 6 = 2.</span>",
+   "explain_ar_html": "نقسم 12 على 6."
+  },
+  {
+   "id": "skill-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "What is the ==last day== before the exam best used for?",
+   "choices": [
+    "A new chapter",
+    "Changing the plan",
+    "Buying books",
+    "Review"
+   ],
+   "answer": 3,
+   "keyword": "last day",
+   "explain_en": "Keep the last day for review.",
+   "explain_ar": "اليوم الأخير للمراجعة.",
+   "q_html": "What is the <span class=\"hs-key\">last day</span> before the exam best used for?",
+   "q_plain_html": "What is the last day before the exam best used for?",
+   "choices_html": [
+    "A new chapter",
+    "Changing the plan",
+    "Buying books",
+    "Review"
+   ],
+   "explain_en_html": "Keep the last day for review.",
+   "explain_ar_html": "اليوم الأخير للمراجعة."
+  },
+  {
+   "id": "skill-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "What is a ==buffer== in a study plan?",
+   "choices": [
+    "Spare time for delays",
+    "A type of exam",
+    "A long chapter",
+    "A break of 5 minutes"
+   ],
+   "answer": 0,
+   "keyword": "buffer",
+   "explain_en": "A buffer absorbs delays.",
+   "explain_ar": "وقت احتياطي لأي تأخير.",
+   "q_html": "What is a <span class=\"hs-key\">buffer</span> in a study plan?",
+   "q_plain_html": "What is a buffer in a study plan?",
+   "choices_html": [
+    "Spare time for delays",
+    "A type of exam",
+    "A long chapter",
+    "A break of 5 minutes"
+   ],
+   "explain_en_html": "A buffer absorbs delays.",
+   "explain_ar_html": "وقت احتياطي لأي تأخير."
+  },
+  {
+   "id": "skill-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "A ==focus block== covers several tasks at once.",
+   "answer": false,
+   "keyword": "focus block",
+   "explain_en": "It is a fixed time on one task.",
+   "explain_ar": "فترة التركيز لمهمة واحدة.",
+   "q_html": "A <span class=\"hs-key\">focus block</span> covers several tasks at once.",
+   "q_plain_html": "A focus block covers several tasks at once.",
+   "explain_en_html": "It is a fixed time on one task.",
+   "explain_ar_html": "فترة التركيز لمهمة واحدة."
+  }
+ ]
+}

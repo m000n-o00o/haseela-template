@@ -1,0 +1,48 @@
+1:
+  keywords:
+  - Variable
+  - Assignment
+  - String
+  terms:
+  - term: Variable
+    ar: المتغير
+    def_en: A name that refers to a value.
+    def_ar: اسم يشير إلى قيمة.
+    keywords:
+    - name that refers to a value
+  - term: Assignment
+    ar: الإسناد
+    def_en: Giving a value to a variable with one equals sign.
+    def_ar: إعطاء المتغير قيمة بعلامة = واحدة.
+    keywords:
+    - giving a value
+  - term: String
+    ar: النص
+    def_en: Text written between quotes.
+    def_ar: نص مكتوب بين علامتي تنصيص.
+    keywords:
+    - text between quotes
+2:
+  keywords:
+  - Condition
+  - Loop
+  - Indentation
+  terms:
+  - term: Condition
+    ar: الشرط
+    def_en: An expression that is True or False.
+    def_ar: عبارة نتيجتها True أو False.
+    keywords:
+    - True or False
+  - term: Loop
+    ar: الحلقة
+    def_en: Code that repeats.
+    def_ar: كود يتكرر تنفيذه.
+    keywords:
+    - repeats
+  - term: Indentation
+    ar: المسافة البادئة
+    def_en: The spaces at the start of a line that mark a block.
+    def_ar: المسافات في أول السطر، وتحدد الكتلة.
+    keywords:
+    - spaces at the start

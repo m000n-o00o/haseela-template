@@ -1,0 +1,156 @@
+{
+ "course": "MATH",
+ "sets": [
+  {
+   "v": "v1",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "math-sim-01",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      3
+     ],
+     "q": "Solve 5x + 10 = 30.",
+     "q_html": "Solve <span class=\"hs-key\">5x + 10 = 30</span>.",
+     "q_plain_html": "Solve 5x + 10 = 30.",
+     "choices": [
+      "2",
+      "4",
+      "8",
+      "20"
+     ],
+     "choices_html": [
+      "2",
+      "4",
+      "8",
+      "20"
+     ],
+     "answer": 1,
+     "explain_en": "5x = 20, so x = 4.",
+     "explain_en_html": "5x = 20, so x = <span class=\"hs-key\">4</span>.",
+     "explain_ar": "نطرح 10 ثم نقسم على 5.",
+     "explain_ar_html": "نطرح 10 ثم نقسم على 5."
+    },
+    {
+     "id": "math-sim-02",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      4
+     ],
+     "q": "Which value of x makes 2x − 1 = 9 true?",
+     "q_html": "Which value of x makes <span class=\"hs-key\">2x − 1 = 9</span> true?",
+     "q_plain_html": "Which value of x makes 2x − 1 = 9 true?",
+     "choices": [
+      "4",
+      "10",
+      "5",
+      "8"
+     ],
+     "choices_html": [
+      "4",
+      "10",
+      "5",
+      "8"
+     ],
+     "answer": 2,
+     "explain_en": "2(5) − 1 = 9.",
+     "explain_en_html": "2(5) − 1 = <span class=\"hs-key\">9</span>.",
+     "explain_ar": "بالتعويض بالعدد 5 يتحقق الطرفان.",
+     "explain_ar_html": "بالتعويض بالعدد 5 يتحقق الطرفان."
+    },
+    {
+     "id": "math-sim-03",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "What are the solutions of x² − 9 = 0?",
+     "q_html": "What are the solutions of <span class=\"hs-key\">x² − 9 = 0</span>?",
+     "q_plain_html": "What are the solutions of x² − 9 = 0?",
+     "choices": [
+      "3 and −3",
+      "9 and −9",
+      "0 and 9",
+      "3 only"
+     ],
+     "choices_html": [
+      "3 and −3",
+      "9 and −9",
+      "0 and 9",
+      "3 only"
+     ],
+     "answer": 0,
+     "explain_en": "(x − 3)(x + 3) = 0, so x = 3 or −3.",
+     "explain_en_html": "(x − 3)(x + 3) = 0, so x = <span class=\"hs-key\">3 or −3</span>.",
+     "explain_ar": "نحلل الفرق بين مربعين.",
+     "explain_ar_html": "نحلل الفرق بين مربعين."
+    },
+    {
+     "id": "math-sim-04",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "The curve of a quadratic is shown. How many real solutions does it have?",
+     "q_html": "The curve of a quadratic is shown. How many <span class=\"hs-key\">real solutions</span> does it have?",
+     "q_plain_html": "The curve of a quadratic is shown. How many real solutions does it have?",
+     "choices": [
+      "None",
+      "One",
+      "Three",
+      "Two"
+     ],
+     "choices_html": [
+      "None",
+      "One",
+      "Three",
+      "Two"
+     ],
+     "answer": 3,
+     "explain_en": "The curve crosses the x-axis at two points.",
+     "explain_en_html": "The curve crosses the x-axis at <span class=\"hs-key\">two</span> points.",
+     "explain_ar": "المنحنى يقطع محور x في نقطتين.",
+     "explain_ar_html": "المنحنى يقطع محور x في نقطتين.",
+     "fig_html": "<svg class=\"sim-fig\" viewBox=\"0 0 320 140\" role=\"img\" aria-label=\"An upward parabola that crosses the horizontal axis at two points\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 70H300M160 8V132\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\".5\"/><polyline points=\"64.0,10.0 70.4,23.9 76.8,36.9 83.2,48.9 89.6,59.9 96.0,70.0 102.4,79.1 108.8,87.3 115.2,94.5 121.6,100.7 128.0,106.0 134.4,110.3 140.8,113.7 147.2,116.1 153.6,117.5 160.0,118.0 166.4,117.5 172.8,116.1 179.2,113.7 185.6,110.3 192.0,106.0 198.4,100.7 204.8,94.5 211.2,87.3 217.6,79.1 224.0,70.0 230.4,59.9 236.8,48.9 243.2,36.9 249.6,23.9 256.0,10.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><g fill=\"currentColor\"><circle cx=\"96\" cy=\"70\" r=\"5\"/><circle cx=\"224\" cy=\"70\" r=\"5\"/></g><text x=\"292\" y=\"64\" font-size=\"12\" fill=\"currentColor\">x</text></svg>"
+    },
+    {
+     "id": "math-sim-05",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "3x + 1 = 0 is a linear equation.",
+     "q_html": "3x + 1 = 0 is a <span class=\"hs-key\">linear</span> equation.",
+     "q_plain_html": "3x + 1 = 0 is a linear equation.",
+     "answer": true,
+     "explain_en": "The highest power of x is 1.",
+     "explain_en_html": "The highest power of x is 1.",
+     "explain_ar": "أعلى قوة للمتغير هي 1.",
+     "explain_ar_html": "أعلى قوة للمتغير هي 1."
+    },
+    {
+     "id": "math-sim-06",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "A negative discriminant means two real solutions.",
+     "q_html": "A <span class=\"hs-key\">negative discriminant</span> means two real solutions.",
+     "q_plain_html": "A negative discriminant means two real solutions.",
+     "answer": false,
+     "explain_en": "It means there are no real solutions.",
+     "explain_en_html": "It means there are <span class=\"hs-key\">no</span> real solutions.",
+     "explain_ar": "المميز السالب يعني عدم وجود حل حقيقي.",
+     "explain_ar_html": "المميز السالب يعني عدم وجود حل حقيقي."
+    }
+   ]
+  }
+ ]
+}

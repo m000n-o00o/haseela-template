@@ -1,0 +1,155 @@
+{
+ "course": "SKILL",
+ "sets": [
+  {
+   "v": "v1",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "skill-sim-01",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "A student closes the book and explains the idea from memory. What is this?",
+     "q_html": "A student closes the book and <span class=\"hs-key\">explains the idea from memory</span>. What is this?",
+     "q_plain_html": "A student closes the book and explains the idea from memory. What is this?",
+     "choices": [
+      "Rereading",
+      "Active recall",
+      "Highlighting",
+      "Skimming"
+     ],
+     "choices_html": [
+      "Rereading",
+      "Active recall",
+      "Highlighting",
+      "Skimming"
+     ],
+     "answer": 1,
+     "explain_en": "Bringing it back from memory is active recall.",
+     "explain_en_html": "Bringing it back from memory is <span class=\"hs-key\">active recall</span>.",
+     "explain_ar": "استحضار الفكرة من الذاكرة هو الاسترجاع النشط.",
+     "explain_ar_html": "استحضار الفكرة من الذاكرة هو الاسترجاع النشط."
+    },
+    {
+     "id": "skill-sim-02",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      3
+     ],
+     "q": "Which schedule is spaced repetition?",
+     "q_html": "Which schedule is <span class=\"hs-key\">spaced repetition</span>?",
+     "q_plain_html": "Which schedule is spaced repetition?",
+     "choices": [
+      "Five times tonight",
+      "Once a year",
+      "Days 1, 3 and 7",
+      "Only before the exam"
+     ],
+     "choices_html": [
+      "Five times tonight",
+      "Once a year",
+      "Days 1, 3 and 7",
+      "Only before the exam"
+     ],
+     "answer": 2,
+     "explain_en": "The intervals grow.",
+     "explain_en_html": "The intervals <span class=\"hs-key\">grow</span>.",
+     "explain_ar": "الفترات تطول تدريجيًا.",
+     "explain_ar_html": "الفترات تطول تدريجيًا."
+    },
+    {
+     "id": "skill-sim-03",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "15 chapters in 5 days: how many chapters a day?",
+     "q_html": "<span class=\"hs-key\">15 chapters in 5 days</span>: how many chapters a day?",
+     "q_plain_html": "15 chapters in 5 days: how many chapters a day?",
+     "choices": [
+      "5",
+      "2",
+      "10",
+      "3"
+     ],
+     "choices_html": [
+      "5",
+      "2",
+      "10",
+      "3"
+     ],
+     "answer": 3,
+     "explain_en": "15 / 5 = 3.",
+     "explain_en_html": "15 / 5 = <span class=\"hs-key\">3</span>.",
+     "explain_ar": "نقسم 15 على 5.",
+     "explain_ar_html": "نقسم 15 على 5."
+    },
+    {
+     "id": "skill-sim-04",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "What should the buffer day be kept for?",
+     "q_html": "What should the <span class=\"hs-key\">buffer day</span> be kept for?",
+     "q_plain_html": "What should the buffer day be kept for?",
+     "choices": [
+      "Delays",
+      "New chapters",
+      "A second plan",
+      "Nothing at all"
+     ],
+     "choices_html": [
+      "Delays",
+      "New chapters",
+      "A second plan",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain_en": "It absorbs delays.",
+     "explain_en_html": "It absorbs <span class=\"hs-key\">delays</span>.",
+     "explain_ar": "يُترك لأي تأخير.",
+     "explain_ar_html": "يُترك لأي تأخير."
+    },
+    {
+     "id": "skill-sim-05",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      4
+     ],
+     "q": "Text that feels familiar is always well remembered.",
+     "q_html": "Text that feels familiar is always <span class=\"hs-key\">well remembered</span>.",
+     "q_plain_html": "Text that feels familiar is always well remembered.",
+     "answer": false,
+     "explain_en": "This is the illusion of knowing.",
+     "explain_en_html": "This is the <span class=\"hs-key\">illusion of knowing</span>.",
+     "explain_ar": "وهذا هو وهم المعرفة.",
+     "explain_ar_html": "وهذا هو وهم المعرفة."
+    },
+    {
+     "id": "skill-sim-06",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "A focus block has one task.",
+     "q_html": "A focus block has <span class=\"hs-key\">one task</span>.",
+     "q_plain_html": "A focus block has one task.",
+     "answer": true,
+     "explain_en": "One task, fixed time.",
+     "explain_en_html": "One task, fixed time.",
+     "explain_ar": "مهمة واحدة ووقت محدد.",
+     "explain_ar_html": "مهمة واحدة ووقت محدد."
+    }
+   ]
+  }
+ ]
+}

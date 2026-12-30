@@ -6,3 +6,4 @@ Thumbs.db
 tools/node_modules/
 work/*/flags_ch*.txt
 /haseela-*.zip
+tools/narration/.env

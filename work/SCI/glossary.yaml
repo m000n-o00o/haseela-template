@@ -1,0 +1,48 @@
+1:
+  keywords:
+  - Melting
+  - Condensation
+  - Particle
+  terms:
+  - term: Melting
+    ar: الانصهار
+    def_en: The change from solid to liquid.
+    def_ar: التحول من الصلب إلى السائل.
+    keywords:
+    - solid to liquid
+  - term: Condensation
+    ar: التكثف
+    def_en: The change from gas to liquid.
+    def_ar: التحول من الغاز إلى السائل.
+    keywords:
+    - gas to liquid
+  - term: Particle
+    ar: الجسيم
+    def_en: A very small piece of matter, such as a molecule.
+    def_ar: جزء صغير جدًا من المادة، مثل الجزيء.
+    keywords:
+    - small piece of matter
+2:
+  keywords:
+  - Nucleus
+  - Mitochondria
+  - Chloroplast
+  terms:
+  - term: Nucleus
+    ar: النواة
+    def_en: The part that holds DNA and controls the cell.
+    def_ar: الجزء الذي يحوي DNA ويتحكم في الخلية.
+    keywords:
+    - holds DNA
+  - term: Mitochondria
+    ar: الميتوكوندريا
+    def_en: The parts that release energy from food.
+    def_ar: الأجزاء التي تطلق الطاقة من الغذاء.
+    keywords:
+    - release energy
+  - term: Chloroplast
+    ar: البلاستيدة الخضراء
+    def_en: The part of a plant cell where photosynthesis happens.
+    def_ar: جزء الخلية النباتية الذي يحدث فيه البناء الضوئي.
+    keywords:
+    - photosynthesis

@@ -1,0 +1,43 @@
+{
+ "course": "MATH",
+ "course_code": "MATH101",
+ "chapter": 1,
+ "title_en": "Linear Equations",
+ "title_ar": "المعادلات الخطية",
+ "source_file": "MATH-ch1.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Linear Equations",
+   "ar_md": "**المعادلات الخطية**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>المعادلات الخطية</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "What Is a Linear Equation?",
+   "ar_md": "**ما المعادلة الخطية؟**\n\n- المعادلة الخطية بمتغير واحد صورتها ax + b = 0، بشرط ألا يساوي a صفرًا.\n- الحل هو قيمة x التي تجعل المعادلة صحيحة.",
+   "ar_html": "<p><strong>ما المعادلة الخطية؟</strong></p>\n<ul>\n<li>المعادلة الخطية بمتغير واحد صورتها ax + b = 0، بشرط ألا يساوي a صفرًا.</li>\n<li>الحل هو قيمة x التي تجعل المعادلة صحيحة.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "Solving Step by Step",
+   "ar_md": "**خطوات الحل**\n\n- نجري العملية نفسها على الطرفين.\n- نطرح 3 فيصبح 2x = 8، ثم نقسم على 2 فيكون x = 4.",
+   "ar_html": "<p><strong>خطوات الحل</strong></p>\n<ul>\n<li>نجري العملية نفسها على الطرفين.</li>\n<li>نطرح 3 فيصبح 2x = 8، ثم نقسم على 2 فيكون x = 4.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "Checking the Answer",
+   "ar_md": "**التحقق من الحل**\n\n- نعوّض بالقيمة في المعادلة الأصلية.\n- بالتعويض يكون الناتج 11، فالحل صحيح.",
+   "ar_html": "<p><strong>التحقق من الحل</strong></p>\n<ul>\n<li>نعوّض بالقيمة في المعادلة الأصلية.</li>\n<li>بالتعويض يكون الناتج 11، فالحل صحيح.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

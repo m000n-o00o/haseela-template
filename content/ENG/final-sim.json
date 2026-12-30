@@ -1,0 +1,155 @@
+{
+ "course": "ENG",
+ "sets": [
+  {
+   "v": "v1",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "eng-sim-01",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "Water ___ at 100 °C at sea level.",
+     "q_html": "Water <span class=\"hs-key\">___</span> at 100 °C at sea level.",
+     "q_plain_html": "Water ___ at 100 °C at sea level.",
+     "choices": [
+      "is boiling",
+      "boil",
+      "boiled",
+      "boils"
+     ],
+     "choices_html": [
+      "is boiling",
+      "boil",
+      "boiled",
+      "boils"
+     ],
+     "answer": 3,
+     "explain_en": "A fact takes the present simple.",
+     "explain_en_html": "A fact takes the <span class=\"hs-key\">present simple</span>.",
+     "explain_ar": "حقيقة ثابتة، فنستخدم المضارع البسيط.",
+     "explain_ar_html": "حقيقة ثابتة، فنستخدم المضارع البسيط."
+    },
+    {
+     "id": "eng-sim-02",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      3
+     ],
+     "q": "Be quiet! They ___ an exam right now.",
+     "q_html": "Be quiet! They <span class=\"hs-key\">___</span> an exam right now.",
+     "q_plain_html": "Be quiet! They ___ an exam right now.",
+     "choices": [
+      "take",
+      "are taking",
+      "takes",
+      "took"
+     ],
+     "choices_html": [
+      "take",
+      "are taking",
+      "takes",
+      "took"
+     ],
+     "answer": 1,
+     "explain_en": "\"Right now\" needs the present continuous.",
+     "explain_en_html": "&quot;Right now&quot; needs the <span class=\"hs-key\">present continuous</span>.",
+     "explain_ar": "عبارة right now تدل على المضارع المستمر.",
+     "explain_ar_html": "عبارة right now تدل على المضارع المستمر."
+    },
+    {
+     "id": "eng-sim-03",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "If you study, you ___ the test.",
+     "q_html": "If you study, you <span class=\"hs-key\">___</span> the test.",
+     "q_plain_html": "If you study, you ___ the test.",
+     "choices": [
+      "will pass",
+      "would pass",
+      "passed",
+      "passing"
+     ],
+     "choices_html": [
+      "will pass",
+      "would pass",
+      "passed",
+      "passing"
+     ],
+     "answer": 0,
+     "explain_en": "First conditional: if + present, will + verb.",
+     "explain_en_html": "First conditional: if + present, <span class=\"hs-key\">will</span> + verb.",
+     "explain_ar": "احتمال حقيقي، فنستخدم will.",
+     "explain_ar_html": "احتمال حقيقي، فنستخدم will."
+    },
+    {
+     "id": "eng-sim-04",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "If I ___ more time, I would learn Spanish.",
+     "q_html": "If I <span class=\"hs-key\">___</span> more time, I would learn Spanish.",
+     "q_plain_html": "If I ___ more time, I would learn Spanish.",
+     "choices": [
+      "have",
+      "will have",
+      "had",
+      "having"
+     ],
+     "choices_html": [
+      "have",
+      "will have",
+      "had",
+      "having"
+     ],
+     "answer": 2,
+     "explain_en": "Second conditional: if + past, would + verb.",
+     "explain_en_html": "Second conditional: if + <span class=\"hs-key\">past</span>, would + verb.",
+     "explain_ar": "وجود would يعني أن ما بعد if ماضٍ.",
+     "explain_ar_html": "وجود would يعني أن ما بعد if ماضٍ."
+    },
+    {
+     "id": "eng-sim-05",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      4
+     ],
+     "q": "\"I am wanting a coffee\" is the usual form.",
+     "q_html": "&quot;I am wanting a coffee&quot; is the <span class=\"hs-key\">usual</span> form.",
+     "q_plain_html": "&quot;I am wanting a coffee&quot; is the usual form.",
+     "answer": false,
+     "explain_en": "Want is a stative verb: I want a coffee.",
+     "explain_en_html": "Want is a stative verb: <span class=\"hs-key\">I want</span> a coffee.",
+     "explain_ar": "الفعل want من أفعال الحالة.",
+     "explain_ar_html": "الفعل want من أفعال الحالة."
+    },
+    {
+     "id": "eng-sim-06",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "The zero conditional uses the present in both parts.",
+     "q_html": "The zero conditional uses the <span class=\"hs-key\">present in both parts</span>.",
+     "q_plain_html": "The zero conditional uses the present in both parts.",
+     "answer": true,
+     "explain_en": "If + present, present.",
+     "explain_en_html": "If + present, <span class=\"hs-key\">present</span>.",
+     "explain_ar": "مضارع في الجزأين.",
+     "explain_ar_html": "مضارع في الجزأين."
+    }
+   ]
+  }
+ ]
+}

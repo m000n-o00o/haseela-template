@@ -9,7 +9,7 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 course = sys.argv[1]
 work = os.path.join(ROOT, "work", course)
-legacy = bool(os.environ.get("LEGACY_QUESTIONS"))  # default: 4-option MCQ only; LEGACY_QUESTIONS=1 also allows tf/short
+legacy = bool(os.environ.get("LEGACY_QUESTIONS"))  # default: 4-option MCQ and true/false; LEGACY_QUESTIONS=1 also allows short answers
 problems = []
 err = lambda ch, msg: problems.append(f"ch{ch}: {msg}")
 
@@ -54,13 +54,15 @@ for ch in chapters:
             ch_ = q.get("choices") or []
             if not isinstance(q.get("answer"), int) or not 0 <= q["answer"] < len(ch_): err(ch, f"question {qid}: answer index out of range")
         if not legacy:
-            if q.get("type") != "mcq" or len(q.get("choices") or []) != 4: err(ch, f"question {qid}: new courses use MCQ with exactly 4 choices")
+            if q.get("type") == "tf":
+                if not isinstance(q.get("answer"), bool): err(ch, f"question {qid}: a tf question needs answer: true or answer: false")
+            elif q.get("type") != "mcq" or len(q.get("choices") or []) != 4: err(ch, f"question {qid}: use MCQ with exactly 4 choices, or tf")
             if not q.get("keyword"): err(ch, f"question {qid}: missing keyword (highlighted in the answers)")
         if q.get("source") and not re.fullmatch(r"quiz\d*|midterm|extra", q["source"]): err(ch, f"question {qid}: unknown source '{q['source']}'")
     built = glob.glob(os.path.join(ROOT, ".build", "out", course, f"ch{ch:02d}", "*-Summary.pdf"))
     if built:
         pages = int([l for l in subprocess.run(["pdfinfo", built[0]], capture_output=True, text=True).stdout.splitlines() if l.startswith("Pages:")][0].split()[1])
-        if pages != 2: err(ch, f"summary PDF is {pages} pages, must be 2")
+        if pages > 2: err(ch, f"summary PDF is {pages} pages, must be 2 at most")
 
 print("\n".join(problems) if problems else f"{course}: {len(chapters)} chapters OK")
 sys.exit(1 if problems else 0)

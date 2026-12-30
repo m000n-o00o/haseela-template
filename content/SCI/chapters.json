@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "n": 1,
+   "title_en": "States of Matter",
+   "title_ar": "حالات المادة",
+   "slides": 4,
+   "viz": [
+    {
+     "file": "viz/water.html",
+     "title": "حالات الماء مع الحرارة"
+    }
+   ],
+   "files": {
+    "summary": "SCI-Ch01-Summary.pdf",
+    "slides": "SCI-Ch01-Slides-Translation.pdf",
+    "definitions": "SCI-Ch01-Definitions.pdf",
+    "questions": "SCI-Ch01-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "tahdeed",
+    "translation"
+   ]
+  },
+  {
+   "n": 2,
+   "title_en": "The Cell",
+   "title_ar": "الخلية",
+   "slides": 4,
+   "viz": [],
+   "files": {
+    "summary": "SCI-Ch02-Summary.pdf",
+    "slides": "SCI-Ch02-Slides-Translation.pdf",
+    "definitions": "SCI-Ch02-Definitions.pdf",
+    "questions": "SCI-Ch02-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "translation"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "course": "PROG",
+ "course_code": "CS101",
+ "chapter": 1,
+ "title_en": "Variables and Data Types",
+ "title_ar": "المتغيرات وأنواع البيانات",
+ "source_file": "PROG-ch1.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Variables and Data Types",
+   "ar_md": "**المتغيرات وأنواع البيانات**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>المتغيرات وأنواع البيانات</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "Variables",
+   "ar_md": "**المتغيرات**\n\n- المتغير اسم يشير إلى قيمة، مثل age = 20.\n- في Python علامة = واحدة للإسناد، وعلامتان للمقارنة.",
+   "ar_html": "<p><strong>المتغيرات</strong></p>\n<ul>\n<li>المتغير اسم يشير إلى قيمة، مثل age = 20.</li>\n<li>في Python علامة = واحدة للإسناد، وعلامتان للمقارنة.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "Basic Types",
+   "ar_md": "**الأنواع الأساسية**\n\n- النوع int للأعداد الصحيحة، وfloat للأعداد العشرية.\n- النوع str للنصوص بين علامتي تنصيص، وbool للقيمتين True وFalse.",
+   "ar_html": "<p><strong>الأنواع الأساسية</strong></p>\n<ul>\n<li>النوع int للأعداد الصحيحة، وfloat للأعداد العشرية.</li>\n<li>النوع str للنصوص بين علامتي تنصيص، وbool للقيمتين True وFalse.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "Converting Types",
+   "ar_md": "**تحويل الأنواع**\n\n- الدالة input() تعيد نصًا دائمًا.\n- بعد التحويل يكون الناتج 7، أما جمع النصين فيعطي النص 52.",
+   "ar_html": "<p><strong>تحويل الأنواع</strong></p>\n<ul>\n<li>الدالة input() تعيد نصًا دائمًا.</li>\n<li>بعد التحويل يكون الناتج 7، أما جمع النصين فيعطي النص 52.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

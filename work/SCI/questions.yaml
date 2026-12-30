@@ -1,0 +1,112 @@
+1:
+- id: sci-1-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 2
+  q: Which state has a ==fixed volume but no fixed shape==?
+  choices:
+  - Solid
+  - Gas
+  - Liquid
+  - Ice
+  answer: 2
+  keyword: fixed volume but no fixed shape
+  explain_en: A liquid takes the shape of its container but keeps its volume.
+  explain_ar: السائل يأخذ شكل الإناء مع بقاء حجمه.
+- id: sci-1-02
+  type: mcq
+  source: midterm
+  slides:
+  - 3
+  q: Water drops form on a cold glass. What is this ==change of state==?
+  choices:
+  - Condensation
+  - Evaporation
+  - Melting
+  - Freezing
+  answer: 0
+  keyword: change of state
+  explain_en: Water vapour in the air turns into liquid.
+  explain_ar: بخار الماء في الهواء يتحول إلى سائل.
+- id: sci-1-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: What happens to particles when a substance is ==heated==?
+  choices:
+  - They stop moving
+  - They move faster
+  - They disappear
+  - They get heavier
+  answer: 1
+  keyword: heated
+  explain_en: Heat gives particles more kinetic energy.
+  explain_ar: التسخين يزيد الطاقة الحركية للجسيمات.
+- id: sci-1-04
+  type: tf
+  source: extra
+  slides:
+  - 2
+  q: A ==gas== has a fixed shape.
+  answer: false
+  keyword: gas
+  explain_en: A gas fills its whole container.
+  explain_ar: الغاز يملأ الإناء كله.
+2:
+- id: sci-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: Which part of the cell ==releases energy== from food?
+  choices:
+  - Nucleus
+  - Cell wall
+  - Mitochondria
+  - Cell membrane
+  answer: 2
+  keyword: releases energy
+  explain_en: Mitochondria release energy the cell can use.
+  explain_ar: الميتوكوندريا هي التي تطلق الطاقة.
+- id: sci-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: Which part is found in ==plant cells but not animal cells==?
+  choices:
+  - Nucleus
+  - Cell wall
+  - Cell membrane
+  - Mitochondria
+  answer: 1
+  keyword: plant cells but not animal cells
+  explain_en: Animal cells have no cell wall.
+  explain_ar: الخلية الحيوانية ليس لها جدار خلوي.
+- id: sci-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 3
+  q: Where is most of the ==DNA== in an animal cell?
+  choices:
+  - Nucleus
+  - Cell membrane
+  - Chloroplast
+  - Cell wall
+  answer: 0
+  keyword: DNA
+  explain_en: The nucleus holds the DNA.
+  explain_ar: توجد معظم مادة DNA في النواة.
+- id: sci-2-04
+  type: tf
+  source: extra
+  slides:
+  - 4
+  q: ==Photosynthesis== happens in chloroplasts.
+  answer: true
+  keyword: Photosynthesis
+  explain_en: Chloroplasts capture light energy.
+  explain_ar: البلاستيدات الخضراء تلتقط طاقة الضوء.

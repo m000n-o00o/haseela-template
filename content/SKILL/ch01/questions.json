@@ -1,0 +1,132 @@
+{
+ "course": "SKILL",
+ "chapter": 1,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "skill-1-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    2
+   ],
+   "q": "Which activity is ==active recall==?",
+   "choices": [
+    "Rereading a page",
+    "Highlighting a line",
+    "Answering questions from memory",
+    "Copying the slides"
+   ],
+   "answer": 2,
+   "keyword": "active recall",
+   "explain_en": "Active recall means bringing the idea back from memory.",
+   "explain_ar": "هو استحضار الفكرة من الذاكرة دون النظر.",
+   "q_html": "Which activity is <span class=\"hs-key\">active recall</span>?",
+   "q_plain_html": "Which activity is active recall?",
+   "choices_html": [
+    "Rereading a page",
+    "Highlighting a line",
+    "Answering questions from memory",
+    "Copying the slides"
+   ],
+   "explain_en_html": "Active recall means bringing the idea back from memory.",
+   "explain_ar_html": "هو استحضار الفكرة من الذاكرة دون النظر."
+  },
+  {
+   "id": "skill-1-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    3
+   ],
+   "q": "In spaced repetition, the time between reviews usually ==___==.",
+   "choices": [
+    "grows",
+    "stays zero",
+    "shrinks to a minute",
+    "is random"
+   ],
+   "answer": 0,
+   "keyword": "___",
+   "explain_en": "The intervals get longer over time.",
+   "explain_ar": "تطول الفترات تدريجيًا.",
+   "q_html": "In spaced repetition, the time between reviews usually <span class=\"hs-key\">___</span>.",
+   "q_plain_html": "In spaced repetition, the time between reviews usually ___.",
+   "choices_html": [
+    "grows",
+    "stays zero",
+    "shrinks to a minute",
+    "is random"
+   ],
+   "explain_en_html": "The intervals get longer over time.",
+   "explain_ar_html": "تطول الفترات تدريجيًا."
+  },
+  {
+   "id": "skill-1-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "Why can ==rereading== mislead a student?",
+   "choices": [
+    "It takes no time",
+    "It needs a computer",
+    "It is always wrong",
+    "The text feels familiar"
+   ],
+   "answer": 3,
+   "keyword": "rereading",
+   "explain_en": "Familiar text feels known even when it is not.",
+   "explain_ar": "النص المألوف يبدو مفهومًا وإن لم يكن كذلك.",
+   "q_html": "Why can <span class=\"hs-key\">rereading</span> mislead a student?",
+   "q_plain_html": "Why can rereading mislead a student?",
+   "choices_html": [
+    "It takes no time",
+    "It needs a computer",
+    "It is always wrong",
+    "The text feels familiar"
+   ],
+   "explain_en_html": "Familiar text feels known even when it is not.",
+   "explain_ar_html": "النص المألوف يبدو مفهومًا وإن لم يكن كذلك."
+  },
+  {
+   "id": "skill-1-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "Practice questions help you find ==what you do not know==.",
+   "answer": true,
+   "keyword": "what you do not know",
+   "explain_en": "A wrong answer shows what to review.",
+   "explain_ar": "الإجابة الخاطئة تدلك على ما تراجعه.",
+   "q_html": "Practice questions help you find <span class=\"hs-key\">what you do not know</span>.",
+   "q_plain_html": "Practice questions help you find what you do not know.",
+   "explain_en_html": "A wrong answer shows what to review.",
+   "explain_ar_html": "الإجابة الخاطئة تدلك على ما تراجعه."
+  }
+ ]
+}

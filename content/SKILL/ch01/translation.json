@@ -1,0 +1,43 @@
+{
+ "course": "SKILL",
+ "course_code": "SKL101",
+ "chapter": 1,
+ "title_en": "How Memory Works",
+ "title_ar": "كيف تعمل الذاكرة",
+ "source_file": "SKILL-ch1.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "How Memory Works",
+   "ar_md": "**كيف تعمل الذاكرة**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>كيف تعمل الذاكرة</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "Active Recall",
+   "ar_md": "**الاسترجاع النشط**\n\n- الاسترجاع النشط هو أن تختبر نفسك بدل إعادة القراءة.\n- أغلق الكتاب واكتب ما تتذكره.",
+   "ar_html": "<p><strong>الاسترجاع النشط</strong></p>\n<ul>\n<li>الاسترجاع النشط هو أن تختبر نفسك بدل إعادة القراءة.</li>\n<li>أغلق الكتاب واكتب ما تتذكره.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "Spaced Repetition",
+   "ar_md": "**التكرار المتباعد**\n\n- راجع الفكرة نفسها على فترات تطول تدريجيًا.\n- مثال: بعد يوم، ثم ثلاثة أيام، ثم سبعة.",
+   "ar_html": "<p><strong>التكرار المتباعد</strong></p>\n<ul>\n<li>راجع الفكرة نفسها على فترات تطول تدريجيًا.</li>\n<li>مثال: بعد يوم، ثم ثلاثة أيام، ثم سبعة.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "Rereading Is Not Enough",
+   "ar_md": "**القراءة وحدها لا تكفي**\n\n- إعادة القراءة سهلة وتعطي شعورًا وهميًا بالفهم.\n- استخدم الأسئلة لتكتشف ما لا تعرفه.",
+   "ar_html": "<p><strong>القراءة وحدها لا تكفي</strong></p>\n<ul>\n<li>إعادة القراءة سهلة وتعطي شعورًا وهميًا بالفهم.</li>\n<li>استخدم الأسئلة لتكتشف ما لا تعرفه.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

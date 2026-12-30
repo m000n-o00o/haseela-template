@@ -1,0 +1,77 @@
+{
+ "course": "MATH",
+ "chapter": 2,
+ "title_en": "Chapter 2 — Quadratic Equations",
+ "title_ar": "المعادلات التربيعية",
+ "sections": [
+  {
+   "title": "Standard Form",
+   "title_ar": "الصورة القياسية",
+   "title_html": "Standard Form",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A quadratic equation has the form ==ax² + bx + c = 0==, where a ≠ 0.",
+     "ar_md": "المعادلة التربيعية صورتها ax² + bx + c = 0، بشرط ألا يساوي a صفرًا.",
+     "en_html": "<p>A quadratic equation has the form <span class=\"hs-key\">ax² + bx + c = 0</span>, where a ≠ 0.</p>\n",
+     "ar_html": "<p>المعادلة التربيعية صورتها ax² + bx + c = 0، بشرط ألا يساوي a صفرًا.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "It has ==at most two== real solutions.",
+     "ar_md": "لها حلان حقيقيان على الأكثر. وجود x² هو ما يميزها عن المعادلة الخطية.",
+     "en_html": "<p>It has <span class=\"hs-key\">at most two</span> real solutions.</p>\n",
+     "ar_html": "<p>لها حلان حقيقيان على الأكثر. وجود x² هو ما يميزها عن المعادلة الخطية.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Solving by Factoring",
+   "title_ar": "الحل بالتحليل",
+   "title_html": "Solving by Factoring",
+   "points": [
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "x² − 5x + 6 = 0 becomes ==(x − 2)(x − 3) = 0==, so x = 2 or x = 3.",
+     "ar_md": "نحللها إلى (x − 2)(x − 3) = 0، فيكون x = 2 أو x = 3.",
+     "en_html": "<p>x² − 5x + 6 = 0 becomes <span class=\"hs-key\">(x − 2)(x − 3) = 0</span>, so x = 2 or x = 3.</p>\n",
+     "ar_html": "<p>نحللها إلى (x − 2)(x − 3) = 0، فيكون x = 2 أو x = 3.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "If a product is zero, ==at least one factor is zero==.",
+     "ar_md": "إذا كان ناتج الضرب صفرًا فأحد العاملين على الأقل صفر. نبحث عن عددين حاصل ضربهما 6 ومجموعهما 5، وهما 2 و3.",
+     "en_html": "<p>If a product is zero, <span class=\"hs-key\">at least one factor is zero</span>.</p>\n",
+     "ar_html": "<p>إذا كان ناتج الضرب صفرًا فأحد العاملين على الأقل صفر. نبحث عن عددين حاصل ضربهما 6 ومجموعهما 5، وهما 2 و3.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "The Discriminant",
+   "title_ar": "المميز",
+   "title_html": "The Discriminant",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "The discriminant is ==b² − 4ac==.",
+     "ar_md": "المميز هو b² − 4ac.",
+     "en_html": "<p>The discriminant is <span class=\"hs-key\">b² − 4ac</span>.</p>\n",
+     "ar_html": "<p>المميز هو b² − 4ac.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Positive==: two real solutions. ==Zero==: one. ==Negative==: none.",
+     "ar_md": "الموجب يعني حلين حقيقيين، والصفر حلًا واحدًا، والسالب لا حل حقيقي. المميز يخبرنا بعدد الحلول قبل أن نبدأ الحل.",
+     "en_html": "<p><span class=\"hs-key\">Positive</span>: two real solutions. <span class=\"hs-key\">Zero</span>: one. <span class=\"hs-key\">Negative</span>: none.</p>\n",
+     "ar_html": "<p>الموجب يعني حلين حقيقيين، والصفر حلًا واحدًا، والسالب لا حل حقيقي. المميز يخبرنا بعدد الحلول قبل أن نبدأ الحل.</p>\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "course": "MATH",
+ "course_code": "MATH101",
+ "chapter": 2,
+ "title_en": "Quadratic Equations",
+ "title_ar": "المعادلات التربيعية",
+ "source_file": "MATH-ch2.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Quadratic Equations",
+   "ar_md": "**المعادلات التربيعية**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>المعادلات التربيعية</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "Standard Form",
+   "ar_md": "**الصورة القياسية**\n\n- المعادلة التربيعية صورتها ax² + bx + c = 0، بشرط ألا يساوي a صفرًا.\n- لها حلان حقيقيان على الأكثر.",
+   "ar_html": "<p><strong>الصورة القياسية</strong></p>\n<ul>\n<li>المعادلة التربيعية صورتها ax² + bx + c = 0، بشرط ألا يساوي a صفرًا.</li>\n<li>لها حلان حقيقيان على الأكثر.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "Solving by Factoring",
+   "ar_md": "**الحل بالتحليل**\n\n- نحللها إلى (x − 2)(x − 3) = 0، فيكون x = 2 أو x = 3.\n- إذا كان ناتج الضرب صفرًا فأحد العاملين على الأقل صفر.",
+   "ar_html": "<p><strong>الحل بالتحليل</strong></p>\n<ul>\n<li>نحللها إلى (x − 2)(x − 3) = 0، فيكون x = 2 أو x = 3.</li>\n<li>إذا كان ناتج الضرب صفرًا فأحد العاملين على الأقل صفر.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "The Discriminant",
+   "ar_md": "**المميز**\n\n- المميز هو b² − 4ac.\n- الموجب يعني حلين حقيقيين، والصفر حلًا واحدًا، والسالب لا حل حقيقي.",
+   "ar_html": "<p><strong>المميز</strong></p>\n<ul>\n<li>المميز هو b² − 4ac.</li>\n<li>الموجب يعني حلين حقيقيين، والصفر حلًا واحدًا، والسالب لا حل حقيقي.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

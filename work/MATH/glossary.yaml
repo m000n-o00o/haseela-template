@@ -1,0 +1,48 @@
+1:
+  keywords:
+  - Variable
+  - Coefficient
+  - Solution
+  terms:
+  - term: Variable
+    ar: المتغير
+    def_en: A letter that stands for an unknown value.
+    def_ar: حرف يمثل قيمة مجهولة.
+    keywords:
+    - unknown value
+  - term: Coefficient
+    ar: المعامل
+    def_en: The number multiplied by the variable.
+    def_ar: العدد المضروب في المتغير.
+    keywords:
+    - multiplied by the variable
+  - term: Solution
+    ar: الحل
+    def_en: The value that makes the equation true.
+    def_ar: القيمة التي تجعل المعادلة صحيحة.
+    keywords:
+    - makes the equation true
+2:
+  keywords:
+  - Quadratic equation
+  - Factoring
+  - Discriminant
+  terms:
+  - term: Quadratic equation
+    ar: المعادلة التربيعية
+    def_en: An equation whose highest power of x is 2.
+    def_ar: معادلة أعلى قوة فيها للمتغير x هي 2.
+    keywords:
+    - highest power
+  - term: Factoring
+    ar: التحليل
+    def_en: Writing an expression as a product of factors.
+    def_ar: كتابة العبارة على صورة حاصل ضرب عوامل.
+    keywords:
+    - product of factors
+  - term: Discriminant
+    ar: المميز
+    def_en: The value b² − 4ac, which shows the number of real solutions.
+    def_ar: القيمة b² − 4ac، وتبيّن عدد الحلول الحقيقية.
+    keywords:
+    - number of real solutions

@@ -1,0 +1,77 @@
+{
+ "course": "PROG",
+ "chapter": 2,
+ "title_en": "Chapter 2 — Conditions and Loops",
+ "title_ar": "الشروط والتكرار",
+ "sections": [
+  {
+   "title": "if, elif, else",
+   "title_ar": "الجمل الشرطية",
+   "title_html": "if, elif, else",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "An if statement runs code ==only when a condition is True==.",
+     "ar_md": "تنفذ if الكود إذا كان الشرط صحيحًا فقط.",
+     "en_html": "<p>An if statement runs code <span class=\"hs-key\">only when a condition is True</span>.</p>\n",
+     "ar_html": "<p>تنفذ if الكود إذا كان الشرط صحيحًا فقط.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Python uses ==indentation== to mark the block.",
+     "ar_md": "تحدد Python أسطر الكتلة بالمسافة البادئة.",
+     "en_html": "<p>Python uses <span class=\"hs-key\">indentation</span> to mark the block.</p>\n",
+     "ar_html": "<p>تحدد Python أسطر الكتلة بالمسافة البادئة.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "for Loops",
+   "title_ar": "حلقة for",
+   "title_html": "for Loops",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A for loop repeats code ==for each item== in a sequence.",
+     "ar_md": "تكرر for الكود لكل عنصر في السلسلة.",
+     "en_html": "<p>A for loop repeats code <span class=\"hs-key\">for each item</span> in a sequence.</p>\n",
+     "ar_html": "<p>تكرر for الكود لكل عنصر في السلسلة.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "range(3) gives ==0, 1, 2==: three values, without 3.",
+     "ar_md": "تعطي range(3) القيم 0 و1 و2، ولا تشمل 3.",
+     "en_html": "<p>range(3) gives <span class=\"hs-key\">0, 1, 2</span>: three values, without 3.</p>\n",
+     "ar_html": "<p>تعطي range<span dir=\"ltr\" class=\"num\">(3)</span> القيم 0 و1 و2، ولا تشمل 3.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "while Loops",
+   "title_ar": "حلقة while",
+   "title_html": "while Loops",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A while loop repeats ==as long as== its condition is True.",
+     "ar_md": "تتكرر while ما دام الشرط صحيحًا.",
+     "en_html": "<p>A while loop repeats <span class=\"hs-key\">as long as</span> its condition is True.</p>\n",
+     "ar_html": "<p>تتكرر while ما دام الشرط صحيحًا.</p>\n"
+    },
+    {
+     "kind": "warn",
+     "star": false,
+     "en_md": "If the condition never becomes False, the loop is ==infinite==.",
+     "ar_md": "إذا لم يصبح الشرط خاطئًا أبدًا كانت الحلقة لا نهائية.",
+     "en_html": "<p>If the condition never becomes False, the loop is <span class=\"hs-key\">infinite</span>.</p>\n",
+     "ar_html": "<p>إذا لم يصبح الشرط خاطئًا أبدًا كانت الحلقة لا نهائية.</p>\n"
+    }
+   ]
+  }
+ ]
+}

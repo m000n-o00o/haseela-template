@@ -19,7 +19,7 @@ function md(text, { inline = false } = {}) {
     store.push(katex.renderToString(m.trim(), { displayMode: false, throwOnError: true }));
     return `@@M${store.length - 1}@@`;
   });
-  t = t.replace(/==([^=\n]+?)==/g, '<span class="hs-key">$1</span>');
+  t = t.replace(/==((?:[^=\n]|=(?!=))+?)==/g, '<span class="hs-key">$1</span>');
   t = t.replace(/<ar>([\s\S]+?)<\/ar>/g, '<span class="ar-sub" dir="rtl">$1</span>');
   // Text made only of numbers/operators (no letters) stays left-to-right in any context.
   if (!/[A-Za-z\u0600-\u06FF@]/.test(t) && /\d/.test(t)) t = `<span dir="ltr" class="num">${t}</span>`;
@@ -33,7 +33,7 @@ function md(text, { inline = false } = {}) {
   return html;
 }
 // Plain text without the marker syntax (for places that do not render HTML).
-const plain = s => String(s).replace(/==([^=\n]+?)==/g, '$1');
+const plain = s => String(s).replace(/==((?:[^=\n]|=(?!=))+?)==/g, '$1');
 
 function fontFaces() {
   const ar = `${FONT_DIR('ibm-plex-sans-arabic')}/ibm-plex-sans-arabic-arabic`;
@@ -74,9 +74,9 @@ function band({ course, chapter, kind, kindAr, titleEn, titleAr, legend }) {
 <span><i class="sw" style="background:var(--warning-soft);border-left:3px solid var(--warning)"></i>Common mistake · خطأ شائع</span>
 <span><b class="mk">MUST KNOW</b> مهم جدًا</span>
 <span><span class="hs-key">keyword</span> كلمة مفتاحية</span>
-<span>${STAR} ركّزت عليه الدكتورة</span>
+<span>${STAR} نقطة مهمة</span>
 <span><span class="ar-demo" dir="rtl">الشرح العربي</span> تحت كل نقطة</span></div>` : '';
-  return `<div class="band"><div class="b1"><div class="brand">${LOGO}<span>حصيلة</span></div><div class="kind">${course} · Chapter ${chapter} · ${kind} <span dir="rtl">· ${kindAr}</span></div></div>
+  return `<div class="band"><div class="b1"><div class="brand">${LOGO}<span>حصيلة</span></div><div class="kind">${course} · ${typeof chapter === 'number' ? `Chapter ${chapter}` : chapter} · ${kind} <span dir="rtl">· ${kindAr}</span></div></div>
 <div class="b2"><h1>${titleEn}</h1><h2 dir="rtl">${titleAr}</h2></div>${leg}</div>`;
 }
 const DISCLAIMER = `<div class="disc" dir="rtl"><p>هذا العمل اجتهادٌ شخصي، فما أصبنا فيه فمن الله، وما أخطأنا فمن أنفسنا والشيطان.</p><p>للاستخدام الدراسي فقط، ولا يُغني عن الشباتر الأصلية. يُمنع البيع والاستخدام التجاري.</p></div>`;

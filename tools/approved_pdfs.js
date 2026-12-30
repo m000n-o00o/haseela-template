@@ -11,7 +11,8 @@ const { chromium } = require('playwright');
 const job = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const site = { notice: job.notice };
 const meta = { code: job.code };
-const entry = { num: job.num };
+// label_en/label_ar (LABEL_EN/LABEL_AR in build.js) name an item that is not a numbered chapter, e.g. the final review.
+const entry = { num: job.num, en: job.label_en || `Chapter ${job.num}`, ar: job.label_ar || `الشابتر ${job.num}` };
 const ch = { title: job.title, summary: job.summary, questions: job.questions, terms: job.terms };
 const logo = fs.readFileSync(path.join(__dirname, '..', 'assets/img/favicon.svg'), 'utf8').replace(/<title>.*?<\/title>/, '');
 
@@ -40,7 +41,7 @@ ${faces}
 @page {
   size: A4; margin: 20mm 16mm 22mm;
   @top-right { content: "حصيلة"; font: 600 8.5pt "IBM Plex Sans Arabic"; color: #5b3768; }
-  @top-left { content: "${esc(meta.code)} · Chapter ${entry.num}"; font: 400 8.5pt "IBM Plex Sans"; color: #566064; }
+  @top-left { content: "${esc(meta.code)} · ${esc(entry.en)}"; font: 400 8.5pt "IBM Plex Sans"; color: #566064; }
   @bottom-center { content: "صفحة " counter(page) " من " counter(pages); font: 400 8.5pt "IBM Plex Sans Arabic"; color: #566064; }
 }
 @page :first { @top-right { content: none; } @top-left { content: none; } }
@@ -100,14 +101,21 @@ const cover = (kind, extra) => `
 <div class="cover">
   ${logo}
   <div class="t"><p class="kind">${kind}</p><h1>${esc(ch.title)}</h1></div>
-  <div class="meta"><b>${esc(meta.code)}</b>الشابتر ${entry.num}<br>${extra}</div>
+  <div class="meta"><b>${esc(meta.code)}</b>${esc(entry.ar)}<br>${extra}</div>
+</div>`;
+// Comprehensive summary (tools/comprehensive.js): one file for the whole course, chapters as bands.
+const coverAll = () => `
+<div class="cover">
+  ${logo}
+  <div class="t"><p class="kind">الملخص الشامل · كل الشباتر · نسخة ثنائية اللغة</p><h1>${esc(ch.title)}</h1></div>
+  <div class="meta"><b>${esc(meta.code)}</b>${esc(ch.summary.title_ar || '')}</div>
 </div>`;
 const notice = `<div class="notice">${[].concat(site.notice || []).map((l) => `<p>${esc(l)}</p>`).join('')}</div>`;
 const page = (body) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${body}${notice}</body></html>`;
 
 function questionsHTML() {
   const qs = ch.questions || [];
-  const sources = [...new Set(qs.map((q) => q.source))].join('، ');
+  const sources = [...new Set(qs.flatMap((q) => String(q.source).split(' · ')))].join('، ');
   return page(`
     ${cover('ملف الأسئلة', countQ(qs.length))}
     <p class="how">المصادر: ${esc(sources)}. الإجابات وشرحها في آخر الملف، وتُظلَّل فيها الكلمة التي تدل على الإجابة في نص السؤال.</p>
@@ -155,8 +163,8 @@ ${faces}
 @page {
   size: A4; margin: 14mm 12mm 14mm;
   @top-right { content: "حصيلة"; font: 600 7.5pt "IBM Plex Sans Arabic"; color: #5b3768; }
-  @top-left { content: "${esc(meta.code)} · Chapter ${entry.num}"; font: 400 7.5pt "IBM Plex Sans"; color: #566064; }
-  @bottom-left { content: "${esc(meta.code)} · Chapter ${entry.num} · Summary"; font: 400 7.5pt "IBM Plex Sans"; color: #566064; }
+  @top-left { content: "${esc(meta.code)}${job.comprehensive ? '' : ` · ${esc(entry.en)}`}"; font: 400 7.5pt "IBM Plex Sans"; color: #566064; }
+  @bottom-left { content: "${esc(meta.code)} · ${job.comprehensive ? 'Comprehensive Summary' : `${esc(entry.en)} · Summary`}"; font: 400 7.5pt "IBM Plex Sans"; color: #566064; }
   @bottom-right { content: "صفحة " counter(page) " من " counter(pages); font: 400 7.5pt "IBM Plex Sans Arabic"; color: #566064; }
 }
 @page :first { @top-right { content: none; } @top-left { content: none; } }
@@ -238,16 +246,17 @@ function summaryHTML(size) {
     return '';
   };
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${SUMMARY_CSS(size)}</style></head><body>
-    ${cover('ملخص الشابتر · نسخة ثنائية اللغة للمراجعة', sm.title_ar ? esc(sm.title_ar.replace(/^الشابتر [^:]+:\s*/, '')) : '')}
+    ${job.comprehensive ? coverAll() : cover('ملخص الشابتر · نسخة ثنائية اللغة للمراجعة', sm.title_ar ? esc(sm.title_ar.replace(/^الشابتر [^:]+:\s*/, '')) : '')}
     <div class="how">
       <p class="legend">
         <span><i style="background:#3f63a8"></i>الشرح بالإنجليزية</span>
         <span><i style="background:#4a6626"></i>الشرح بالعربية</span>
         <span><i style="background:#c46a1b"></i>مهم جدًا (MUST KNOW) أو مقارنة متوقعة في الاختبار</span>
-        <span><span class="star" style="margin:0">★</span>ركزت عليه الدكتورة</span>
+        <span><span class="star" style="margin:0">★</span>نقطة مهمة</span>
       </p>
     </div>
-    ${sm.sections.map((sec) => `
+    ${sm.sections.map((sec) => `${sec.band ? `
+      <div class="ch-band"><span class="en">${esc(sec.band.num)} · ${esc(sec.band.en)}</span><span class="ar">${esc(sec.band.ar)}</span></div>` : ''}
       <div class="sec"><span class="en">${esc(sec.title)}</span><span class="ar">${sec.star ? '<span class="star">★</span>' : ''}${esc(sec.title_ar || '')}</span></div>
       ${sec.blocks.map(block).join('')}`).join('')}
     ${notice}
@@ -257,7 +266,7 @@ function summaryHTML(size) {
 // Renders the summary, stepping the text size down until it fits in two pages.
 async function renderSummary(p, file) {
   let last;
-  for (let size = 9.5; size >= 7.5; size -= 0.25) {
+  for (let size = 9.5; size >= (job.summary_min || 7.5); size -= 0.25) {  // summary_min (SUMMARY_MIN): smallest size before allowing more than two pages
     await p.setContent(summaryHTML(size), { waitUntil: 'load' });
     await p.evaluate(() => document.fonts.ready);
     const buf = await p.pdf({ preferCSSPageSize: true, printBackground: true });
@@ -275,6 +284,14 @@ async function renderSummary(p, file) {
   const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--no-sandbox'] });
   const p = await browser.newPage();
   let summaryPages = 0;
+  if (job.comprehensive) {
+    await p.setContent(summaryHTML(job.size || 9), { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.pdf({ path: job.out.summary, preferCSSPageSize: true, printBackground: true });
+    console.log('wrote', path.basename(job.out.summary));
+    await browser.close();
+    return;
+  }
   if (ch.summary && job.out.summary) summaryPages = await renderSummary(p, job.out.summary);
   const outputs = [];
   if ((ch.questions || []).length && job.out.questions) outputs.push([job.out.questions, questionsHTML()]);

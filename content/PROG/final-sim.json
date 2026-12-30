@@ -1,0 +1,155 @@
+{
+ "course": "PROG",
+ "sets": [
+  {
+   "v": "v1",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "prog-sim-01",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      3
+     ],
+     "q": "What is the type of 3.14 in Python?",
+     "q_html": "What is the <span class=\"hs-key\">type</span> of 3.14 in Python?",
+     "q_plain_html": "What is the type of 3.14 in Python?",
+     "choices": [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     "choices_html": [
+      "int",
+      "float",
+      "str",
+      "bool"
+     ],
+     "answer": 1,
+     "explain_en": "Decimal numbers are float.",
+     "explain_en_html": "Decimal numbers are <span class=\"hs-key\">float</span>.",
+     "explain_ar": "الأعداد العشرية من النوع float.",
+     "explain_ar_html": "الأعداد العشرية من النوع float."
+    },
+    {
+     "id": "prog-sim-02",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      4
+     ],
+     "q": "What is the result of int(\"4\") + 3?",
+     "q_html": "What is the result of <span class=\"hs-key\">int(&quot;4&quot;) + 3</span>?",
+     "q_plain_html": "What is the result of int(&quot;4&quot;) + 3?",
+     "choices": [
+      "\"43\"",
+      "43",
+      "An error",
+      "7"
+     ],
+     "choices_html": [
+      "&quot;43&quot;",
+      "43",
+      "An error",
+      "7"
+     ],
+     "answer": 3,
+     "explain_en": "int(\"4\") is 4, and 4 + 3 = 7.",
+     "explain_en_html": "int(&quot;4&quot;) is 4, and 4 + 3 = <span class=\"hs-key\">7</span>.",
+     "explain_ar": "بعد التحويل يصبح الجمع حسابيًا.",
+     "explain_ar_html": "بعد التحويل يصبح الجمع حسابيًا."
+    },
+    {
+     "id": "prog-sim-03",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "How many times does for i in range(5) repeat?",
+     "q_html": "How many times does <span class=\"hs-key\">for i in range(5)</span> repeat?",
+     "q_plain_html": "How many times does for i in range(5) repeat?",
+     "choices": [
+      "5",
+      "4",
+      "6",
+      "1"
+     ],
+     "choices_html": [
+      "5",
+      "4",
+      "6",
+      "1"
+     ],
+     "answer": 0,
+     "explain_en": "The values are 0, 1, 2, 3, 4: five values.",
+     "explain_en_html": "The values are 0, 1, 2, 3, 4: <span class=\"hs-key\">five</span> values.",
+     "explain_ar": "القيم من 0 إلى 4، وعددها خمس.",
+     "explain_ar_html": "القيم من 0 إلى 4، وعددها خمس."
+    },
+    {
+     "id": "prog-sim-04",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "A while loop never stops. What is the most likely cause?",
+     "q_html": "A while loop never stops. What is the <span class=\"hs-key\">most likely cause</span>?",
+     "q_plain_html": "A while loop never stops. What is the most likely cause?",
+     "choices": [
+      "The list is empty",
+      "The code has no comments",
+      "The condition never becomes False",
+      "The variable is a string"
+     ],
+     "choices_html": [
+      "The list is empty",
+      "The code has no comments",
+      "The condition never becomes False",
+      "The variable is a string"
+     ],
+     "answer": 2,
+     "explain_en": "The condition stays True.",
+     "explain_en_html": "The <span class=\"hs-key\">condition</span> stays True.",
+     "explain_ar": "الشرط يبقى صحيحًا دائمًا.",
+     "explain_ar_html": "الشرط يبقى صحيحًا دائمًا."
+    },
+    {
+     "id": "prog-sim-05",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "age = 20 compares age with 20.",
+     "q_html": "age = 20 <span class=\"hs-key\">compares</span> age with 20.",
+     "q_plain_html": "age = 20 compares age with 20.",
+     "answer": false,
+     "explain_en": "One equals sign assigns the value.",
+     "explain_en_html": "One equals sign <span class=\"hs-key\">assigns</span> the value.",
+     "explain_ar": "علامة واحدة تعني الإسناد.",
+     "explain_ar_html": "علامة واحدة تعني الإسناد."
+    },
+    {
+     "id": "prog-sim-06",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "Python uses indentation to mark a block.",
+     "q_html": "Python uses <span class=\"hs-key\">indentation</span> to mark a block.",
+     "q_plain_html": "Python uses indentation to mark a block.",
+     "answer": true,
+     "explain_en": "Lines of one block share the same indentation.",
+     "explain_en_html": "Lines of one block share the same <span class=\"hs-key\">indentation</span>.",
+     "explain_ar": "أسطر الكتلة لها المسافة البادئة نفسها.",
+     "explain_ar_html": "أسطر الكتلة لها المسافة البادئة نفسها."
+    }
+   ]
+  }
+ ]
+}

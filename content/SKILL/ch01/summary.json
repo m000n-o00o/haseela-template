@@ -1,0 +1,77 @@
+{
+ "course": "SKILL",
+ "chapter": 1,
+ "title_en": "Chapter 1 — How Memory Works",
+ "title_ar": "كيف تعمل الذاكرة",
+ "sections": [
+  {
+   "title": "Active Recall",
+   "title_ar": "الاسترجاع النشط",
+   "title_html": "Active Recall",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Active recall means ==testing yourself== instead of rereading.",
+     "ar_md": "الاسترجاع النشط هو أن تختبر نفسك بدل إعادة القراءة.",
+     "en_html": "<p>Active recall means <span class=\"hs-key\">testing yourself</span> instead of rereading.</p>\n",
+     "ar_html": "<p>الاسترجاع النشط هو أن تختبر نفسك بدل إعادة القراءة.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "Close the book and ==write what you remember==.",
+     "ar_md": "أغلق الكتاب واكتب ما تتذكره.",
+     "en_html": "<p>Close the book and <span class=\"hs-key\">write what you remember</span>.</p>\n",
+     "ar_html": "<p>أغلق الكتاب واكتب ما تتذكره.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Spaced Repetition",
+   "title_ar": "التكرار المتباعد",
+   "title_html": "Spaced Repetition",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Review the same idea ==at growing intervals==.",
+     "ar_md": "راجع الفكرة نفسها على فترات تطول تدريجيًا.",
+     "en_html": "<p>Review the same idea <span class=\"hs-key\">at growing intervals</span>.</p>\n",
+     "ar_html": "<p>راجع الفكرة نفسها على فترات تطول تدريجيًا.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "For example: after ==1 day, 3 days, then 7 days==.",
+     "ar_md": "مثال: بعد يوم، ثم ثلاثة أيام، ثم سبعة.",
+     "en_html": "<p>For example: after <span class=\"hs-key\">1 day, 3 days, then 7 days</span>.</p>\n",
+     "ar_html": "<p>مثال: بعد يوم، ثم ثلاثة أيام، ثم سبعة.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Rereading Is Not Enough",
+   "title_ar": "القراءة وحدها لا تكفي",
+   "title_html": "Rereading Is Not Enough",
+   "points": [
+    {
+     "kind": "warn",
+     "star": false,
+     "en_md": "Rereading feels easy and gives an ==illusion of knowing==.",
+     "ar_md": "إعادة القراءة سهلة وتعطي شعورًا وهميًا بالفهم.",
+     "en_html": "<p>Rereading feels easy and gives an <span class=\"hs-key\">illusion of knowing</span>.</p>\n",
+     "ar_html": "<p>إعادة القراءة سهلة وتعطي شعورًا وهميًا بالفهم.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Use questions to find ==what you do not know==.",
+     "ar_md": "استخدم الأسئلة لتكتشف ما لا تعرفه.",
+     "en_html": "<p>Use questions to find <span class=\"hs-key\">what you do not know</span>.</p>\n",
+     "ar_html": "<p>استخدم الأسئلة لتكتشف ما لا تعرفه.</p>\n"
+    }
+   ]
+  }
+ ]
+}

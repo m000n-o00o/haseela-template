@@ -1,7 +1,7 @@
 {
   "name": "haseela-tools",
   "private": true,
-  "description": "Build tools for the Haseela study site. Run from the repo root, e.g. COURSE=DM node tools/build.js 1,2,3",
+  "description": "Build tools for the Haseela study site. Run from the repo root, e.g. COURSE=DEMO node tools/build.js 1,2,3",
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.2.0",

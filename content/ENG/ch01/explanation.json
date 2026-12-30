@@ -1,0 +1,77 @@
+{
+ "course": "ENG",
+ "chapter": 1,
+ "title_en": "Chapter 1 — Present Simple and Present Continuous",
+ "title_ar": "المضارع البسيط والمضارع المستمر",
+ "sections": [
+  {
+   "title": "Present Simple",
+   "title_ar": "المضارع البسيط",
+   "title_html": "Present Simple",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Use it for ==habits and facts==: She reads every day.",
+     "ar_md": "نستخدمه للعادات والحقائق، مثل: تقرأ كل يوم.",
+     "en_html": "<p>Use it for <span class=\"hs-key\">habits and facts</span>: She reads every day.</p>\n",
+     "ar_html": "<p>نستخدمه للعادات والحقائق، مثل: تقرأ كل يوم.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Add ==-s== with he, she and it.",
+     "ar_md": "نضيف -s مع he وshe وit. كلمات مثل always وevery day علامة على المضارع البسيط.",
+     "en_html": "<p>Add <span class=\"hs-key\">-s</span> with he, she and it.</p>\n",
+     "ar_html": "<p>نضيف -s مع he وshe وit. كلمات مثل always وevery day علامة على المضارع البسيط.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Present Continuous",
+   "title_ar": "المضارع المستمر",
+   "title_html": "Present Continuous",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Use it for actions ==happening now==: She is reading.",
+     "ar_md": "نستخدمه لحدث يجري الآن، مثل: إنها تقرأ.",
+     "en_html": "<p>Use it for actions <span class=\"hs-key\">happening now</span>: She is reading.</p>\n",
+     "ar_html": "<p>نستخدمه لحدث يجري الآن، مثل: إنها تقرأ.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Form: ==am / is / are + verb-ing==.",
+     "ar_md": "الصيغة: am أو is أو are ثم الفعل مع -ing. كلمات مثل now وat the moment علامة على المضارع المستمر.",
+     "en_html": "<p>Form: <span class=\"hs-key\">am / is / are + verb-ing</span>.</p>\n",
+     "ar_html": "<p>الصيغة: am أو is أو are ثم الفعل مع -ing. كلمات مثل now وat the moment علامة على المضارع المستمر.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Stative Verbs",
+   "title_ar": "أفعال الحالة",
+   "title_html": "Stative Verbs",
+   "points": [
+    {
+     "kind": "warn",
+     "star": false,
+     "en_md": "Verbs such as ==know, want, like== are not usually continuous.",
+     "ar_md": "أفعال مثل know وwant وlike لا تأتي عادة في المستمر.",
+     "en_html": "<p>Verbs such as <span class=\"hs-key\">know, want, like</span> are not usually continuous.</p>\n",
+     "ar_html": "<p>أفعال مثل know وwant وlike لا تأتي عادة في المستمر.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "Say ==I know==, not I am knowing.",
+     "ar_md": "نقول I know ولا نقول I am knowing. هذه الأفعال تصف حالة ثابتة، لا حركة يمكن رؤيتها وهي تحدث.",
+     "en_html": "<p>Say <span class=\"hs-key\">I know</span>, not I am knowing.</p>\n",
+     "ar_html": "<p>نقول I know ولا نقول I am knowing. هذه الأفعال تصف حالة ثابتة، لا حركة يمكن رؤيتها وهي تحدث.</p>\n"
+    }
+   ]
+  }
+ ]
+}

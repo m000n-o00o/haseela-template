@@ -1,0 +1,77 @@
+{
+ "course": "DEMO",
+ "chapter": 2,
+ "title_en": "Chapter 2 — Basic Probability",
+ "title_ar": "أساسيات الاحتمال",
+ "sections": [
+  {
+   "title": "What Is Probability?",
+   "title_ar": "ما الاحتمال؟",
+   "title_html": "What Is Probability?",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Probability is a number ==from 0 to 1== that measures how likely an event is.",
+     "ar_md": "الاحتمال عدد من 0 إلى 1 يقيس مدى إمكان وقوع الحدث.",
+     "en_html": "<p>Probability is a number <span class=\"hs-key\">from 0 to 1</span> that measures how likely an event is.</p>\n",
+     "ar_html": "<p>الاحتمال عدد من 0 إلى 1 يقيس مدى إمكان وقوع الحدث.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==0== means impossible and ==1== means certain.",
+     "ar_md": "الصفر يعني مستحيلًا، والواحد يعني مؤكدًا. إذا خرج لك احتمال أكبر من 1 فهناك خطأ في الحساب.",
+     "en_html": "<p><span class=\"hs-key\">0</span> means impossible and <span class=\"hs-key\">1</span> means certain.</p>\n",
+     "ar_html": "<p>الصفر يعني مستحيلًا، والواحد يعني مؤكدًا. إذا خرج لك احتمال أكبر من 1 فهناك خطأ في الحساب.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Equally Likely Outcomes",
+   "title_ar": "النواتج المتساوية الاحتمال",
+   "title_html": "Equally Likely Outcomes",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "P(A) = ==favourable outcomes / all outcomes==.",
+     "ar_md": "الاحتمال يساوي عدد النواتج المطلوبة على عدد كل النواتج.",
+     "en_html": "<p>P(A) = <span class=\"hs-key\">favourable outcomes / all outcomes</span>.</p>\n",
+     "ar_html": "<p>الاحتمال يساوي عدد النواتج المطلوبة على عدد كل النواتج.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "An even number on a fair die: 3 / 6 = ==0.5==.",
+     "ar_md": "ظهور عدد زوجي على حجر نرد سليم: 3 من 6، أي 0.5. هذه القاعدة تصح فقط إذا كانت النواتج متساوية في إمكان وقوعها.",
+     "en_html": "<p>An even number on a fair die: 3 / 6 = <span class=\"hs-key\">0.5</span>.</p>\n",
+     "ar_html": "<p>ظهور عدد زوجي على حجر نرد سليم: 3 من 6، أي 0.5. هذه القاعدة تصح فقط إذا كانت النواتج متساوية في إمكان وقوعها.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "The Complement",
+   "title_ar": "الحدث المتمم",
+   "title_html": "The Complement",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "P(not A) = ==1 − P(A)==.",
+     "ar_md": "احتمال عدم وقوع الحدث يساوي 1 ناقص احتمال وقوعه.",
+     "en_html": "<p>P(not A) = <span class=\"hs-key\">1 − P(A)</span>.</p>\n",
+     "ar_html": "<p>احتمال عدم وقوع الحدث يساوي 1 ناقص احتمال وقوعه.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "If P(rain) = 0.3, then P(no rain) = ==0.7==.",
+     "ar_md": "إذا كان احتمال المطر 0.3 فاحتمال عدمه 0.7. إذا كان حساب الحدث طويلًا فاحسب متممه ثم اطرحه من 1.",
+     "en_html": "<p>If P(rain) = 0.3, then P(no rain) = <span class=\"hs-key\">0.7</span>.</p>\n",
+     "ar_html": "<p>إذا كان احتمال المطر 0.3 فاحتمال عدمه 0.7. إذا كان حساب الحدث طويلًا فاحسب متممه ثم اطرحه من 1.</p>\n"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "course": "PROG",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "prog-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "Which values does ==range(3)== give?",
+   "choices": [
+    "1, 2, 3",
+    "0, 1, 2, 3",
+    "0, 1, 2",
+    "3 only"
+   ],
+   "answer": 2,
+   "keyword": "range(3)",
+   "explain_en": "range starts at 0 and stops before 3.",
+   "explain_ar": "تبدأ range من الصفر وتتوقف قبل 3.",
+   "q_html": "Which values does <span class=\"hs-key\">range(3)</span> give?",
+   "q_plain_html": "Which values does range(3) give?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">1, 2, 3</span>",
+    "<span dir=\"ltr\" class=\"num\">0, 1, 2, 3</span>",
+    "<span dir=\"ltr\" class=\"num\">0, 1, 2</span>",
+    "3 only"
+   ],
+   "explain_en_html": "range starts at 0 and stops before 3.",
+   "explain_ar_html": "تبدأ range من الصفر وتتوقف قبل 3."
+  },
+  {
+   "id": "prog-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    2
+   ],
+   "q": "How does Python mark the ==block== of an if statement?",
+   "choices": [
+    "With braces",
+    "With indentation",
+    "With semicolons",
+    "With brackets"
+   ],
+   "answer": 1,
+   "keyword": "block",
+   "explain_en": "Lines in the same block share the same indentation.",
+   "explain_ar": "أسطر الكتلة الواحدة لها المسافة البادئة نفسها.",
+   "q_html": "How does Python mark the <span class=\"hs-key\">block</span> of an if statement?",
+   "q_plain_html": "How does Python mark the block of an if statement?",
+   "choices_html": [
+    "With braces",
+    "With indentation",
+    "With semicolons",
+    "With brackets"
+   ],
+   "explain_en_html": "Lines in the same block share the same indentation.",
+   "explain_ar_html": "أسطر الكتلة الواحدة لها المسافة البادئة نفسها."
+  },
+  {
+   "id": "prog-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "When does a ==while== loop stop?",
+   "choices": [
+    "After ten times",
+    "When its condition is False",
+    "When its condition is True",
+    "It never stops"
+   ],
+   "answer": 1,
+   "keyword": "while",
+   "explain_en": "It repeats only while the condition is True.",
+   "explain_ar": "تتوقف عندما يصبح الشرط خاطئًا.",
+   "q_html": "When does a <span class=\"hs-key\">while</span> loop stop?",
+   "q_plain_html": "When does a while loop stop?",
+   "choices_html": [
+    "After ten times",
+    "When its condition is False",
+    "When its condition is True",
+    "It never stops"
+   ],
+   "explain_en_html": "It repeats only while the condition is True.",
+   "explain_ar_html": "تتوقف عندما يصبح الشرط خاطئًا."
+  },
+  {
+   "id": "prog-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "A ==for== loop can go over the items of a list.",
+   "answer": true,
+   "keyword": "for",
+   "explain_en": "A list is a sequence of items.",
+   "explain_ar": "القائمة سلسلة من العناصر.",
+   "q_html": "A <span class=\"hs-key\">for</span> loop can go over the items of a list.",
+   "q_plain_html": "A for loop can go over the items of a list.",
+   "explain_en_html": "A list is a sequence of items.",
+   "explain_ar_html": "القائمة سلسلة من العناصر."
+  }
+ ]
+}

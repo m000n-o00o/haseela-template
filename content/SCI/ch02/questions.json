@@ -1,0 +1,132 @@
+{
+ "course": "SCI",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "sci-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "Which part of the cell ==releases energy== from food?",
+   "choices": [
+    "Nucleus",
+    "Cell wall",
+    "Mitochondria",
+    "Cell membrane"
+   ],
+   "answer": 2,
+   "keyword": "releases energy",
+   "explain_en": "Mitochondria release energy the cell can use.",
+   "explain_ar": "الميتوكوندريا هي التي تطلق الطاقة.",
+   "q_html": "Which part of the cell <span class=\"hs-key\">releases energy</span> from food?",
+   "q_plain_html": "Which part of the cell releases energy from food?",
+   "choices_html": [
+    "Nucleus",
+    "Cell wall",
+    "Mitochondria",
+    "Cell membrane"
+   ],
+   "explain_en_html": "Mitochondria release energy the cell can use.",
+   "explain_ar_html": "الميتوكوندريا هي التي تطلق الطاقة."
+  },
+  {
+   "id": "sci-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "Which part is found in ==plant cells but not animal cells==?",
+   "choices": [
+    "Nucleus",
+    "Cell wall",
+    "Cell membrane",
+    "Mitochondria"
+   ],
+   "answer": 1,
+   "keyword": "plant cells but not animal cells",
+   "explain_en": "Animal cells have no cell wall.",
+   "explain_ar": "الخلية الحيوانية ليس لها جدار خلوي.",
+   "q_html": "Which part is found in <span class=\"hs-key\">plant cells but not animal cells</span>?",
+   "q_plain_html": "Which part is found in plant cells but not animal cells?",
+   "choices_html": [
+    "Nucleus",
+    "Cell wall",
+    "Cell membrane",
+    "Mitochondria"
+   ],
+   "explain_en_html": "Animal cells have no cell wall.",
+   "explain_ar_html": "الخلية الحيوانية ليس لها جدار خلوي."
+  },
+  {
+   "id": "sci-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "Where is most of the ==DNA== in an animal cell?",
+   "choices": [
+    "Nucleus",
+    "Cell membrane",
+    "Chloroplast",
+    "Cell wall"
+   ],
+   "answer": 0,
+   "keyword": "DNA",
+   "explain_en": "The nucleus holds the DNA.",
+   "explain_ar": "توجد معظم مادة DNA في النواة.",
+   "q_html": "Where is most of the <span class=\"hs-key\">DNA</span> in an animal cell?",
+   "q_plain_html": "Where is most of the DNA in an animal cell?",
+   "choices_html": [
+    "Nucleus",
+    "Cell membrane",
+    "Chloroplast",
+    "Cell wall"
+   ],
+   "explain_en_html": "The nucleus holds the DNA.",
+   "explain_ar_html": "توجد معظم مادة DNA في النواة."
+  },
+  {
+   "id": "sci-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "==Photosynthesis== happens in chloroplasts.",
+   "answer": true,
+   "keyword": "Photosynthesis",
+   "explain_en": "Chloroplasts capture light energy.",
+   "explain_ar": "البلاستيدات الخضراء تلتقط طاقة الضوء.",
+   "q_html": "<span class=\"hs-key\">Photosynthesis</span> happens in chloroplasts.",
+   "q_plain_html": "Photosynthesis happens in chloroplasts.",
+   "explain_en_html": "Chloroplasts capture light energy.",
+   "explain_ar_html": "البلاستيدات الخضراء تلتقط طاقة الضوء."
+  }
+ ]
+}

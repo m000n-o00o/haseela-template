@@ -1,0 +1,132 @@
+{
+ "course": "ENG",
+ "chapter": 1,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "eng-1-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    2
+   ],
+   "q": "Choose the correct sentence with ==every day==.",
+   "choices": [
+    "She walk to school every day.",
+    "She walks to school every day.",
+    "She is walk to school every day.",
+    "She walking to school every day."
+   ],
+   "answer": 1,
+   "keyword": "every day",
+   "explain_en": "A habit takes the present simple, with -s after she.",
+   "explain_ar": "عادة يومية، فنستخدم المضارع البسيط ونضيف -s مع she.",
+   "q_html": "Choose the correct sentence with <span class=\"hs-key\">every day</span>.",
+   "q_plain_html": "Choose the correct sentence with every day.",
+   "choices_html": [
+    "She walk to school every day.",
+    "She walks to school every day.",
+    "She is walk to school every day.",
+    "She walking to school every day."
+   ],
+   "explain_en_html": "A habit takes the present simple, with -s after she.",
+   "explain_ar_html": "عادة يومية، فنستخدم المضارع البسيط ونضيف -s مع she."
+  },
+  {
+   "id": "eng-1-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    3
+   ],
+   "q": "Look! The baby ==___== now.",
+   "choices": [
+    "sleep",
+    "sleeps",
+    "slept",
+    "is sleeping"
+   ],
+   "answer": 3,
+   "keyword": "___",
+   "explain_en": "\"Look!\" and \"now\" show an action in progress.",
+   "explain_ar": "كلمتا Look وnow تدلان على حدث يجري الآن.",
+   "q_html": "Look! The baby <span class=\"hs-key\">___</span> now.",
+   "q_plain_html": "Look! The baby ___ now.",
+   "choices_html": [
+    "sleep",
+    "sleeps",
+    "slept",
+    "is sleeping"
+   ],
+   "explain_en_html": "&quot;Look!&quot; and &quot;now&quot; show an action in progress.",
+   "explain_ar_html": "كلمتا Look وnow تدلان على حدث يجري الآن."
+  },
+  {
+   "id": "eng-1-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "Which verb is ==not usually== used in the continuous?",
+   "choices": [
+    "run",
+    "eat",
+    "know",
+    "write"
+   ],
+   "answer": 2,
+   "keyword": "not usually",
+   "explain_en": "Know is a stative verb.",
+   "explain_ar": "الفعل know من أفعال الحالة.",
+   "q_html": "Which verb is <span class=\"hs-key\">not usually</span> used in the continuous?",
+   "q_plain_html": "Which verb is not usually used in the continuous?",
+   "choices_html": [
+    "run",
+    "eat",
+    "know",
+    "write"
+   ],
+   "explain_en_html": "Know is a stative verb.",
+   "explain_ar_html": "الفعل know من أفعال الحالة."
+  },
+  {
+   "id": "eng-1-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "The present continuous uses ==am, is or are==.",
+   "answer": true,
+   "keyword": "am, is or are",
+   "explain_en": "The form is am/is/are + verb-ing.",
+   "explain_ar": "الصيغة: am أو is أو are ثم الفعل مع -ing.",
+   "q_html": "The present continuous uses <span class=\"hs-key\">am, is or are</span>.",
+   "q_plain_html": "The present continuous uses am, is or are.",
+   "explain_en_html": "The form is am/is/are + verb-ing.",
+   "explain_ar_html": "الصيغة: am أو is أو are ثم الفعل مع -ing."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "course": "SCI",
+ "chapter": 2,
+ "keywords": [
+  "Nucleus",
+  "Mitochondria",
+  "Chloroplast"
+ ],
+ "terms": [
+  {
+   "term": "Nucleus",
+   "ar": "النواة",
+   "def_en": "The part that holds DNA and controls the cell.",
+   "def_ar": "الجزء الذي يحوي DNA ويتحكم في الخلية.",
+   "keywords": [
+    "holds DNA"
+   ],
+   "def_en_html": "The part that holds DNA and controls the cell.",
+   "def_ar_html": "الجزء الذي يحوي DNA ويتحكم في الخلية."
+  },
+  {
+   "term": "Mitochondria",
+   "ar": "الميتوكوندريا",
+   "def_en": "The parts that release energy from food.",
+   "def_ar": "الأجزاء التي تطلق الطاقة من الغذاء.",
+   "keywords": [
+    "release energy"
+   ],
+   "def_en_html": "The parts that release energy from food.",
+   "def_ar_html": "الأجزاء التي تطلق الطاقة من الغذاء."
+  },
+  {
+   "term": "Chloroplast",
+   "ar": "البلاستيدة الخضراء",
+   "def_en": "The part of a plant cell where photosynthesis happens.",
+   "def_ar": "جزء الخلية النباتية الذي يحدث فيه البناء الضوئي.",
+   "keywords": [
+    "photosynthesis"
+   ],
+   "def_en_html": "The part of a plant cell where photosynthesis happens.",
+   "def_ar_html": "جزء الخلية النباتية الذي يحدث فيه البناء الضوئي."
+  }
+ ]
+}

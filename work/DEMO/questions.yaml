@@ -1,7 +1,7 @@
 1:
 - id: demo-1-01
   type: mcq
-  source: extra
+  source: quiz1
   slides:
   - 3
   q: What is the ==mean== of 4, 7, 7, 9, 13?
@@ -61,7 +61,7 @@
   explain_ar: المنوال القيمة الأكثر تكرارًا.
 - id: demo-1-05
   type: mcq
-  source: extra
+  source: quiz1
   slides:
   - 4
   q: If 13 is changed to ==53== in 4, 7, 7, 9, 13, what happens?
@@ -106,7 +106,7 @@
   explain_ar: المدى = 13 − 4 = 9.
 - id: demo-1-08
   type: mcq
-  source: extra
+  source: midterm
   slides:
   - 5
   q: The squared deviations of 4, 7, 7, 9, 13 sum to 44. What is the ==sample variance==?
@@ -133,10 +133,10 @@
   answer: 1
   keyword: standard deviation
   explain_en: The variance is in squared units; its square root returns to the data's units.
-  explain_ar: التباين بوحدة مربعة، والجذر يرجعنا لوحدة البيانات.
+  explain_ar: التباين بوحدة مربعة، والجذر يعيدنا إلى وحدة البيانات.
 - id: demo-1-10
   type: mcq
-  source: extra
+  source: midterm
   slides:
   - 4
   - 6
@@ -150,3 +150,59 @@
   keyword: very high value
   explain_en: One outlier pulls the mean; the median resists it.
   explain_ar: قيمة شاذة واحدة تسحب المتوسط، والوسيط يقاومها.
+2:
+- id: demo-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: A fair die is rolled. What is the probability of an ==even number==?
+  choices:
+  - 1/6
+  - 1/3
+  - 1/2
+  - 2/3
+  answer: 2
+  keyword: even number
+  explain_en: 'Three of six outcomes are even: 3/6 = 1/2.'
+  explain_ar: ثلاثة نواتج زوجية من ستة.
+- id: demo-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: If P(A) = 0.35, what is ==P(not A)==?
+  choices:
+  - '0.65'
+  - '0.35'
+  - '1.35'
+  - '0.75'
+  answer: 0
+  keyword: P(not A)
+  explain_en: 1 − 0.35 = 0.65.
+  explain_ar: نطرح من 1 فيكون الناتج 0.65.
+- id: demo-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 2
+  q: Which value ==cannot== be a probability?
+  choices:
+  - '0'
+  - '0.2'
+  - '1'
+  - '1.2'
+  answer: 3
+  keyword: cannot
+  explain_en: A probability is never above 1.
+  explain_ar: الاحتمال لا يزيد على 1.
+- id: demo-2-04
+  type: tf
+  source: extra
+  slides:
+  - 2
+  q: A probability of ==0== means the event is impossible.
+  answer: true
+  keyword: '0'
+  explain_en: 0 is the lowest probability.
+  explain_ar: الصفر أقل قيمة للاحتمال.

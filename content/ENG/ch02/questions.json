@@ -1,0 +1,132 @@
+{
+ "course": "ENG",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "eng-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "If it rains tomorrow, we ==___== at home.",
+   "choices": [
+    "stayed",
+    "will stay",
+    "would stayed",
+    "staying"
+   ],
+   "answer": 1,
+   "keyword": "___",
+   "explain_en": "A real future possibility: if + present, will + verb.",
+   "explain_ar": "احتمال حقيقي في المستقبل، فنستخدم will ثم الفعل.",
+   "q_html": "If it rains tomorrow, we <span class=\"hs-key\">___</span> at home.",
+   "q_plain_html": "If it rains tomorrow, we ___ at home.",
+   "choices_html": [
+    "stayed",
+    "will stay",
+    "would stayed",
+    "staying"
+   ],
+   "explain_en_html": "A real future possibility: if + present, will + verb.",
+   "explain_ar_html": "احتمال حقيقي في المستقبل، فنستخدم will ثم الفعل."
+  },
+  {
+   "id": "eng-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "If I ==___== a bird, I would fly.",
+   "choices": [
+    "am",
+    "will be",
+    "were",
+    "be"
+   ],
+   "answer": 2,
+   "keyword": "___",
+   "explain_en": "An unreal situation takes the past form.",
+   "explain_ar": "موقف خيالي، فيأتي الفعل بعد if بصيغة الماضي.",
+   "q_html": "If I <span class=\"hs-key\">___</span> a bird, I would fly.",
+   "q_plain_html": "If I ___ a bird, I would fly.",
+   "choices_html": [
+    "am",
+    "will be",
+    "were",
+    "be"
+   ],
+   "explain_en_html": "An unreal situation takes the past form.",
+   "explain_ar_html": "موقف خيالي، فيأتي الفعل بعد if بصيغة الماضي."
+  },
+  {
+   "id": "eng-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    2
+   ],
+   "q": "Which sentence states a ==fact that is always true==?",
+   "choices": [
+    "If you heat ice, it melts.",
+    "If I win, I will travel.",
+    "If I were rich, I would travel.",
+    "If he calls, I will answer."
+   ],
+   "answer": 0,
+   "keyword": "fact that is always true",
+   "explain_en": "Zero conditional: present in both parts.",
+   "explain_ar": "الشرط الصفري: مضارع في الجزأين.",
+   "q_html": "Which sentence states a <span class=\"hs-key\">fact that is always true</span>?",
+   "q_plain_html": "Which sentence states a fact that is always true?",
+   "choices_html": [
+    "If you heat ice, it melts.",
+    "If I win, I will travel.",
+    "If I were rich, I would travel.",
+    "If he calls, I will answer."
+   ],
+   "explain_en_html": "Zero conditional: present in both parts.",
+   "explain_ar_html": "الشرط الصفري: مضارع في الجزأين."
+  },
+  {
+   "id": "eng-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    3
+   ],
+   "q": "In the first conditional, ==will== comes right after if.",
+   "answer": false,
+   "keyword": "will",
+   "explain_en": "After if we use the present simple.",
+   "explain_ar": "بعد if نستخدم المضارع البسيط.",
+   "q_html": "In the first conditional, <span class=\"hs-key\">will</span> comes right after if.",
+   "q_plain_html": "In the first conditional, will comes right after if.",
+   "explain_en_html": "After if we use the present simple.",
+   "explain_ar_html": "بعد if نستخدم المضارع البسيط."
+  }
+ ]
+}

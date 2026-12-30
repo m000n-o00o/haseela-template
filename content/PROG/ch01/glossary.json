@@ -1,0 +1,44 @@
+{
+ "course": "PROG",
+ "chapter": 1,
+ "keywords": [
+  "Variable",
+  "Assignment",
+  "String"
+ ],
+ "terms": [
+  {
+   "term": "Variable",
+   "ar": "المتغير",
+   "def_en": "A name that refers to a value.",
+   "def_ar": "اسم يشير إلى قيمة.",
+   "keywords": [
+    "name that refers to a value"
+   ],
+   "def_en_html": "A name that refers to a value.",
+   "def_ar_html": "اسم يشير إلى قيمة."
+  },
+  {
+   "term": "Assignment",
+   "ar": "الإسناد",
+   "def_en": "Giving a value to a variable with one equals sign.",
+   "def_ar": "إعطاء المتغير قيمة بعلامة = واحدة.",
+   "keywords": [
+    "giving a value"
+   ],
+   "def_en_html": "Giving a value to a variable with one equals sign.",
+   "def_ar_html": "إعطاء المتغير قيمة بعلامة = واحدة."
+  },
+  {
+   "term": "String",
+   "ar": "النص",
+   "def_en": "Text written between quotes.",
+   "def_ar": "نص مكتوب بين علامتي تنصيص.",
+   "keywords": [
+    "text between quotes"
+   ],
+   "def_en_html": "Text written between quotes.",
+   "def_ar_html": "نص مكتوب بين علامتي تنصيص."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+# Build: COURSE=ENG node tools/final_sim.js
+v1:
+- id: eng-sim-01
+  type: mcq
+  ch: 1
+  slides:
+  - 2
+  q: Water ==___== at 100 °C at sea level.
+  choices:
+  - is boiling
+  - boil
+  - boiled
+  - boils
+  answer: 3
+  explain_en: A fact takes the ==present simple==.
+  explain_ar: حقيقة ثابتة، فنستخدم المضارع البسيط.
+- id: eng-sim-02
+  type: mcq
+  ch: 1
+  slides:
+  - 3
+  q: Be quiet! They ==___== an exam right now.
+  choices:
+  - take
+  - are taking
+  - takes
+  - took
+  answer: 1
+  explain_en: '"Right now" needs the ==present continuous==.'
+  explain_ar: عبارة right now تدل على المضارع المستمر.
+- id: eng-sim-03
+  type: mcq
+  ch: 2
+  slides:
+  - 3
+  q: If you study, you ==___== the test.
+  choices:
+  - will pass
+  - would pass
+  - passed
+  - passing
+  answer: 0
+  explain_en: 'First conditional: if + present, ==will== + verb.'
+  explain_ar: احتمال حقيقي، فنستخدم will.
+- id: eng-sim-04
+  type: mcq
+  ch: 2
+  slides:
+  - 4
+  q: If I ==___== more time, I would learn Spanish.
+  choices:
+  - have
+  - will have
+  - had
+  - having
+  answer: 2
+  explain_en: 'Second conditional: if + ==past==, would + verb.'
+  explain_ar: وجود would يعني أن ما بعد if ماضٍ.
+- id: eng-sim-05
+  type: tf
+  ch: 1
+  slides:
+  - 4
+  q: '"I am wanting a coffee" is the ==usual== form.'
+  answer: false
+  explain_en: 'Want is a stative verb: ==I want== a coffee.'
+  explain_ar: الفعل want من أفعال الحالة.
+- id: eng-sim-06
+  type: tf
+  ch: 2
+  slides:
+  - 2
+  q: The zero conditional uses the ==present in both parts==.
+  answer: true
+  explain_en: If + present, ==present==.
+  explain_ar: مضارع في الجزأين.

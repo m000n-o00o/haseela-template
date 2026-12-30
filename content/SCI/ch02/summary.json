@@ -1,0 +1,85 @@
+{
+ "course": "SCI",
+ "chapter": 2,
+ "title_en": "Chapter 2 — The Cell",
+ "title_ar": "الخلية",
+ "sections": [
+  {
+   "title": "The Unit of Life",
+   "title_ar": "وحدة الحياة",
+   "title_html": "The Unit of Life",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "The cell is the ==basic unit== of all living things.",
+     "ar_md": "الخلية هي الوحدة الأساسية لكل الكائنات الحية.",
+     "en_html": "<p>The cell is the <span class=\"hs-key\">basic unit</span> of all living things.</p>\n",
+     "ar_html": "<p>الخلية هي الوحدة الأساسية لكل الكائنات الحية.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Some organisms have ==one cell==; others have many.",
+     "ar_md": "بعض الكائنات من خلية واحدة، وبعضها من خلايا كثيرة.",
+     "en_html": "<p>Some organisms have <span class=\"hs-key\">one cell</span>; others have many.</p>\n",
+     "ar_html": "<p>بعض الكائنات من خلية واحدة، وبعضها من خلايا كثيرة.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Main Parts",
+   "title_ar": "الأجزاء الرئيسة",
+   "title_html": "Main Parts",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Nucleus==: holds DNA and controls the cell.",
+     "ar_md": "النواة تحوي DNA وتتحكم في الخلية.",
+     "en_html": "<p><span class=\"hs-key\">Nucleus</span>: holds DNA and controls the cell.</p>\n",
+     "ar_html": "<p>النواة تحوي DNA وتتحكم في الخلية.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Mitochondria==: release energy from food.",
+     "ar_md": "الميتوكوندريا تطلق الطاقة من الغذاء.",
+     "en_html": "<p><span class=\"hs-key\">Mitochondria</span>: release energy from food.</p>\n",
+     "ar_html": "<p>الميتوكوندريا تطلق الطاقة من الغذاء.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Cell membrane==: controls what enters and leaves.",
+     "ar_md": "غشاء الخلية ينظم الداخل والخارج.",
+     "en_html": "<p><span class=\"hs-key\">Cell membrane</span>: controls what enters and leaves.</p>\n",
+     "ar_html": "<p>غشاء الخلية ينظم الداخل والخارج.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Plant and Animal Cells",
+   "title_ar": "الخلية النباتية والحيوانية",
+   "title_html": "Plant and Animal Cells",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Plant cells also have a ==cell wall== and ==chloroplasts==.",
+     "ar_md": "للخلية النباتية جدار خلوي وبلاستيدات خضراء.",
+     "en_html": "<p>Plant cells also have a <span class=\"hs-key\">cell wall</span> and <span class=\"hs-key\">chloroplasts</span>.</p>\n",
+     "ar_html": "<p>للخلية النباتية جدار خلوي وبلاستيدات خضراء.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "Chloroplasts carry out ==photosynthesis==.",
+     "ar_md": "تحدث عملية البناء الضوئي في البلاستيدات الخضراء.",
+     "en_html": "<p>Chloroplasts carry out <span class=\"hs-key\">photosynthesis</span>.</p>\n",
+     "ar_html": "<p>تحدث عملية البناء الضوئي في البلاستيدات الخضراء.</p>\n"
+    }
+   ]
+  }
+ ]
+}

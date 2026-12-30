@@ -1,0 +1,44 @@
+{
+ "course": "ENG",
+ "chapter": 1,
+ "keywords": [
+  "Present simple",
+  "Present continuous",
+  "Stative verb"
+ ],
+ "terms": [
+  {
+   "term": "Present simple",
+   "ar": "المضارع البسيط",
+   "def_en": "The tense for habits and facts.",
+   "def_ar": "زمن العادات والحقائق.",
+   "keywords": [
+    "habits and facts"
+   ],
+   "def_en_html": "The tense for habits and facts.",
+   "def_ar_html": "زمن العادات والحقائق."
+  },
+  {
+   "term": "Present continuous",
+   "ar": "المضارع المستمر",
+   "def_en": "The tense for actions happening now.",
+   "def_ar": "زمن الأحداث التي تجري الآن.",
+   "keywords": [
+    "happening now"
+   ],
+   "def_en_html": "The tense for actions happening now.",
+   "def_ar_html": "زمن الأحداث التي تجري الآن."
+  },
+  {
+   "term": "Stative verb",
+   "ar": "فعل الحالة",
+   "def_en": "A verb that describes a state, not an action.",
+   "def_ar": "فعل يصف حالة لا حركة.",
+   "keywords": [
+    "describes a state"
+   ],
+   "def_en_html": "A verb that describes a state, not an action.",
+   "def_ar_html": "فعل يصف حالة لا حركة."
+  }
+ ]
+}

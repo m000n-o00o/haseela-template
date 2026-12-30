@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المميز وعدد الحلول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>/* theme: ?theme=light|dark, else follow the device */(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>/*STYLE*/
+svg{width:100%;height:auto;display:block}input[type=range]{width:100%}</style>
+</head>
+<body>
+<main>
+<h1>المميز وعدد الحلول</h1>
+<p class="lead">حرّك قيمة c في المعادلة ⁦x² − 4x + c = 0⁩، وراقب عدد نقاط التقاطع مع المحور.</p>
+<div class="card"><label for="c">قيمة c: <b class="ltr" id="cv"></b></label><input type="range" dir="ltr" id="c" min="0" max="8" step="1" value="3"></div>
+<div class="card"><svg id="g" viewBox="0 0 420 220" role="img" aria-label="منحنى المعادلة ونقاط تقاطعه مع المحور"></svg><p id="m" aria-live="polite"></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){const c=+$('c').value,D=16-4*c;$('cv').textContent=c;
+ const X=x=>90+x*60,Y=y=>130-y*12;let p='';for(let x=-1;x<=5.01;x+=.1)p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(x*x-4*x+c).toFixed(1);
+ let g=`<path d="M20 130H400" stroke="var(--mute)"/><path d="${p}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+ const r=D<0?[]:D===0?[2]:[2-Math.sqrt(D)/2,2+Math.sqrt(D)/2];r.forEach(x=>g+=`<circle cx="${X(x)}" cy="130" r="7" fill="var(--accent2)"/>`);
+ $('g').innerHTML=g;const f=x=>Number.isInteger(x)?x:x.toFixed(2);
+ $('m').innerHTML=`المميز: <bdi dir="ltr">16 − 4(${c}) = ${D}</bdi>. `+(D>0?`موجب، فللمعادلة حلان: <bdi dir="ltr">${f(r[0])}</bdi> و<bdi dir="ltr">${f(r[1])}</bdi>.`:D===0?'صفر، فللمعادلة حل واحد: 2.':'سالب، فلا يوجد حل حقيقي.');}
+$('c').oninput=draw;draw();
+</script>
+</body>
+</html>

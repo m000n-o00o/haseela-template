@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "n": 1,
+   "title_en": "Present Simple and Present Continuous",
+   "title_ar": "المضارع البسيط والمضارع المستمر",
+   "slides": 4,
+   "viz": [],
+   "files": {
+    "summary": "ENG-Ch01-Summary.pdf",
+    "slides": "ENG-Ch01-Slides-Translation.pdf",
+    "definitions": "ENG-Ch01-Definitions.pdf",
+    "questions": "ENG-Ch01-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "tahdeed",
+    "translation"
+   ]
+  },
+  {
+   "n": 2,
+   "title_en": "Conditionals",
+   "title_ar": "الجمل الشرطية",
+   "slides": 4,
+   "viz": [
+    {
+     "file": "viz/conditional.html",
+     "title": "اختر نوع الجملة الشرطية"
+    }
+   ],
+   "files": {
+    "summary": "ENG-Ch02-Summary.pdf",
+    "slides": "ENG-Ch02-Slides-Translation.pdf",
+    "definitions": "ENG-Ch02-Definitions.pdf",
+    "questions": "ENG-Ch02-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "translation"
+   ]
+  }
+ ]
+}

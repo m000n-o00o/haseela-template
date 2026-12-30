@@ -1,0 +1,8 @@
+{"reels": [
+ {"id": "MATH-1", "course": "MATH", "chapter": 1, "title": "المعادلة الخطية ميزان", "file": "reels/MATH-ch01.html"},
+ {"id": "SCI-1", "course": "SCI", "chapter": 1, "title": "حالات المادة الثلاث", "file": "reels/SCI-ch01.html"},
+ {"id": "ENG-2", "course": "ENG", "chapter": 2, "title": "أنواع الجملة الشرطية", "file": "reels/ENG-ch02.html"},
+ {"id": "PROG-2", "course": "PROG", "chapter": 2, "title": "كيف تعمل حلقة for", "file": "reels/PROG-ch02.html"},
+ {"id": "DEMO-1", "course": "DEMO", "chapter": 1, "title": "المتوسط والوسيط والقيمة الشاذة", "file": "reels/DEMO-ch01.html"},
+ {"id": "SKILL-1", "course": "SKILL", "chapter": 1, "title": "اختبر نفسك بدل إعادة القراءة", "file": "reels/SKILL-ch01.html"}
+]}

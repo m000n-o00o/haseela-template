@@ -1,0 +1,132 @@
+{
+ "course": "DEMO",
+ "chapter": 2,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "demo-2-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    3
+   ],
+   "q": "A fair die is rolled. What is the probability of an ==even number==?",
+   "choices": [
+    "1/6",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 2,
+   "keyword": "even number",
+   "explain_en": "Three of six outcomes are even: 3/6 = 1/2.",
+   "explain_ar": "ثلاثة نواتج زوجية من ستة.",
+   "q_html": "A fair die is rolled. What is the probability of an <span class=\"hs-key\">even number</span>?",
+   "q_plain_html": "A fair die is rolled. What is the probability of an even number?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">1/6</span>",
+    "<span dir=\"ltr\" class=\"num\">1/3</span>",
+    "<span dir=\"ltr\" class=\"num\">1/2</span>",
+    "<span dir=\"ltr\" class=\"num\">2/3</span>"
+   ],
+   "explain_en_html": "Three of six outcomes are even: 3/6 = 1/2.",
+   "explain_ar_html": "ثلاثة نواتج زوجية من ستة."
+  },
+  {
+   "id": "demo-2-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    4
+   ],
+   "q": "If P(A) = 0.35, what is ==P(not A)==?",
+   "choices": [
+    "0.65",
+    "0.35",
+    "1.35",
+    "0.75"
+   ],
+   "answer": 0,
+   "keyword": "P(not A)",
+   "explain_en": "1 − 0.35 = 0.65.",
+   "explain_ar": "نطرح من 1 فيكون الناتج 0.65.",
+   "q_html": "If P(A) = 0.35, what is <span class=\"hs-key\">P(not A)</span>?",
+   "q_plain_html": "If P(A) = 0.35, what is P(not A)?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">0.65</span>",
+    "<span dir=\"ltr\" class=\"num\">0.35</span>",
+    "<span dir=\"ltr\" class=\"num\">1.35</span>",
+    "<span dir=\"ltr\" class=\"num\">0.75</span>"
+   ],
+   "explain_en_html": "<span dir=\"ltr\" class=\"num\">1 − 0.35 = 0.65.</span>",
+   "explain_ar_html": "نطرح من 1 فيكون الناتج 0.65."
+  },
+  {
+   "id": "demo-2-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    2
+   ],
+   "q": "Which value ==cannot== be a probability?",
+   "choices": [
+    "0",
+    "0.2",
+    "1",
+    "1.2"
+   ],
+   "answer": 3,
+   "keyword": "cannot",
+   "explain_en": "A probability is never above 1.",
+   "explain_ar": "الاحتمال لا يزيد على 1.",
+   "q_html": "Which value <span class=\"hs-key\">cannot</span> be a probability?",
+   "q_plain_html": "Which value cannot be a probability?",
+   "choices_html": [
+    "<span dir=\"ltr\" class=\"num\">0</span>",
+    "<span dir=\"ltr\" class=\"num\">0.2</span>",
+    "<span dir=\"ltr\" class=\"num\">1</span>",
+    "<span dir=\"ltr\" class=\"num\">1.2</span>"
+   ],
+   "explain_en_html": "A probability is never above 1.",
+   "explain_ar_html": "الاحتمال لا يزيد على 1."
+  },
+  {
+   "id": "demo-2-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    2
+   ],
+   "q": "A probability of ==0== means the event is impossible.",
+   "answer": true,
+   "keyword": "0",
+   "explain_en": "0 is the lowest probability.",
+   "explain_ar": "الصفر أقل قيمة للاحتمال.",
+   "q_html": "A probability of <span class=\"hs-key\">0</span> means the event is impossible.",
+   "q_plain_html": "A probability of 0 means the event is impossible.",
+   "explain_en_html": "0 is the lowest probability.",
+   "explain_ar_html": "الصفر أقل قيمة للاحتمال."
+  }
+ ]
+}

@@ -14,6 +14,10 @@
    "en": "Quiz 2",
    "ar": "كويز 2"
   },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
   "midterm": {
    "en": "Midterm",
    "ar": "ميد"
@@ -23,7 +27,7 @@
   {
    "id": "demo-1-01",
    "type": "mcq",
-   "source": "extra",
+   "source": "quiz1",
    "slides": [
     3
    ],
@@ -139,7 +143,7 @@
   {
    "id": "demo-1-05",
    "type": "mcq",
-   "source": "extra",
+   "source": "quiz1",
    "slides": [
     4
    ],
@@ -226,7 +230,7 @@
   {
    "id": "demo-1-08",
    "type": "mcq",
-   "source": "extra",
+   "source": "midterm",
    "slides": [
     5
    ],
@@ -269,7 +273,7 @@
    "answer": 1,
    "keyword": "standard deviation",
    "explain_en": "The variance is in squared units; its square root returns to the data's units.",
-   "explain_ar": "التباين بوحدة مربعة، والجذر يرجعنا لوحدة البيانات.",
+   "explain_ar": "التباين بوحدة مربعة، والجذر يعيدنا إلى وحدة البيانات.",
    "q_html": "Why is the <span class=\"hs-key\">standard deviation</span> easier to interpret than the variance?",
    "q_plain_html": "Why is the standard deviation easier to interpret than the variance?",
    "choices_html": [
@@ -279,12 +283,12 @@
     "It divides by n − 1"
    ],
    "explain_en_html": "The variance is in squared units; its square root returns to the data&#39;s units.",
-   "explain_ar_html": "التباين بوحدة مربعة، والجذر يرجعنا لوحدة البيانات."
+   "explain_ar_html": "التباين بوحدة مربعة، والجذر يعيدنا إلى وحدة البيانات."
   },
   {
    "id": "demo-1-10",
    "type": "mcq",
-   "source": "extra",
+   "source": "midterm",
    "slides": [
     4,
     6

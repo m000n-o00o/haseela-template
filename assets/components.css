@@ -69,4 +69,14 @@
   .hs-card { padding: var(--space-4); }
   .hs-count__days { font-size: 32px; line-height: 40px; }
   .hs-block { padding: var(--space-3) var(--space-4); }
+  .hs-chapter--weak { gap: 8px 12px; }
+  .hs-chapter--weak .hs-chapter__title { order: -1; flex-basis: 100%; }
+  .hs-chapter--weak a { margin-inline-start: auto; }
 }
+a.q-slide-link { text-decoration: none; color: var(--brand); }
+a.q-slide-link:hover { text-decoration: underline; }
+.q-ref a { color: var(--brand); }
+.q-wrong summary { cursor: pointer; font-weight: 600; }
+.q-wrong__list { margin: 8px 0 0; padding-inline-start: 22px; display: flex; flex-direction: column; gap: 12px; }
+.q-wrong__list li { border-bottom: 1px solid var(--line, #e5e0d8); padding-bottom: 10px; }
+.q-wrong__list a { color: var(--brand); }

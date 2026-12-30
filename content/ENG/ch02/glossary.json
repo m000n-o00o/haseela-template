@@ -1,0 +1,44 @@
+{
+ "course": "ENG",
+ "chapter": 2,
+ "keywords": [
+  "Zero conditional",
+  "First conditional",
+  "Second conditional"
+ ],
+ "terms": [
+  {
+   "term": "Zero conditional",
+   "ar": "الشرط الصفري",
+   "def_en": "If + present, present: facts that are always true.",
+   "def_ar": "صيغة للحقائق الثابتة دائمًا.",
+   "keywords": [
+    "always true"
+   ],
+   "def_en_html": "If + present, present: facts that are always true.",
+   "def_ar_html": "صيغة للحقائق الثابتة دائمًا."
+  },
+  {
+   "term": "First conditional",
+   "ar": "الشرط الأول",
+   "def_en": "If + present, will: a real future possibility.",
+   "def_ar": "صيغة للاحتمال الحقيقي في المستقبل.",
+   "keywords": [
+    "real possibility"
+   ],
+   "def_en_html": "If + present, will: a real future possibility.",
+   "def_ar_html": "صيغة للاحتمال الحقيقي في المستقبل."
+  },
+  {
+   "term": "Second conditional",
+   "ar": "الشرط الثاني",
+   "def_en": "If + past, would: an unreal or unlikely situation.",
+   "def_ar": "صيغة للموقف الخيالي أو المستبعد.",
+   "keywords": [
+    "unreal"
+   ],
+   "def_en_html": "If + past, would: an unreal or unlikely situation.",
+   "def_ar_html": "صيغة للموقف الخيالي أو المستبعد."
+  }
+ ]
+}

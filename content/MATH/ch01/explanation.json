@@ -1,0 +1,77 @@
+{
+ "course": "MATH",
+ "chapter": 1,
+ "title_en": "Chapter 1 — Linear Equations",
+ "title_ar": "المعادلات الخطية",
+ "sections": [
+  {
+   "title": "What Is a Linear Equation?",
+   "title_ar": "ما المعادلة الخطية؟",
+   "title_html": "What Is a Linear Equation?",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "A linear equation in one variable has the form ==ax + b = 0==, where a ≠ 0.",
+     "ar_md": "المعادلة الخطية بمتغير واحد صورتها ax + b = 0، بشرط ألا يساوي a صفرًا.",
+     "en_html": "<p>A linear equation in one variable has the form <span class=\"hs-key\">ax + b = 0</span>, where a ≠ 0.</p>\n",
+     "ar_html": "<p>المعادلة الخطية بمتغير واحد صورتها ax + b = 0، بشرط ألا يساوي a صفرًا.</p>\n"
+    },
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "The ==solution== is the value of x that makes the equation true.",
+     "ar_md": "الحل هو قيمة x التي تجعل المعادلة صحيحة. المعادلة مثل ميزان بكفتين متساويتين، وما نفعله في كفة نفعله في الأخرى.",
+     "en_html": "<p>The <span class=\"hs-key\">solution</span> is the value of x that makes the equation true.</p>\n",
+     "ar_html": "<p>الحل هو قيمة x التي تجعل المعادلة صحيحة. المعادلة مثل ميزان بكفتين متساويتين، وما نفعله في كفة نفعله في الأخرى.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Solving Step by Step",
+   "title_ar": "خطوات الحل",
+   "title_html": "Solving Step by Step",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Do the ==same operation on both sides==.",
+     "ar_md": "نجري العملية نفسها على الطرفين.",
+     "en_html": "<p>Do the <span class=\"hs-key\">same operation on both sides</span>.</p>\n",
+     "ar_html": "<p>نجري العملية نفسها على الطرفين.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "2x + 3 = 11: subtract 3, so 2x = 8; divide by 2, so ==x = 4==.",
+     "ar_md": "نطرح 3 فيصبح 2x = 8، ثم نقسم على 2 فيكون x = 4. نبدأ بالتخلص من العدد المضاف، ثم من العدد المضروب في x.",
+     "en_html": "<p>2x + 3 = 11: subtract 3, so 2x = 8; divide by 2, so <span class=\"hs-key\">x = 4</span>.</p>\n",
+     "ar_html": "<p>نطرح 3 فيصبح 2x = 8، ثم نقسم على 2 فيكون x = 4. نبدأ بالتخلص من العدد المضاف، ثم من العدد المضروب في x.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Checking the Answer",
+   "title_ar": "التحقق من الحل",
+   "title_html": "Checking the Answer",
+   "points": [
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "==Substitute== the value back into the original equation.",
+     "ar_md": "نعوّض بالقيمة في المعادلة الأصلية.",
+     "en_html": "<p><span class=\"hs-key\">Substitute</span> the value back into the original equation.</p>\n",
+     "ar_html": "<p>نعوّض بالقيمة في المعادلة الأصلية.</p>\n"
+    },
+    {
+     "kind": "ex",
+     "star": false,
+     "en_md": "2(4) + 3 = 8 + 3 = ==11==, so x = 4 is correct.",
+     "ar_md": "بالتعويض يكون الناتج 11، فالحل صحيح. التعويض يكشف خطأ الإشارة خلال ثوانٍ، ولذلك يستحق الوقت في الاختبار.",
+     "en_html": "<p>2(4) + 3 = 8 + 3 = <span class=\"hs-key\">11</span>, so x = 4 is correct.</p>\n",
+     "ar_html": "<p>بالتعويض يكون الناتج 11، فالحل صحيح. التعويض يكشف خطأ الإشارة خلال ثوانٍ، ولذلك يستحق الوقت في الاختبار.</p>\n"
+    }
+   ]
+  }
+ ]
+}

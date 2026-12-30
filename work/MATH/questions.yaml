@@ -1,0 +1,112 @@
+1:
+- id: math-1-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: Solve ==3x − 5 = 10==.
+  choices:
+  - '3'
+  - '5'
+  - '15'
+  - '45'
+  answer: 1
+  keyword: 3x − 5 = 10
+  explain_en: 'Add 5: 3x = 15. Divide by 3: x = 5.'
+  explain_ar: نجمع 5 فيصبح 3x = 15، ثم نقسم على 3.
+- id: math-1-02
+  type: mcq
+  source: midterm
+  slides:
+  - 2
+  q: What is the ==coefficient== of x in 7x + 2 = 0?
+  choices:
+  - '2'
+  - '9'
+  - '0'
+  - '7'
+  answer: 3
+  keyword: coefficient
+  explain_en: The coefficient is the number multiplied by x.
+  explain_ar: المعامل هو العدد المضروب في x.
+- id: math-1-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: Which equation has the solution ==x = 2==?
+  choices:
+  - 4x = 8
+  - x + 2 = 0
+  - 2x = 2
+  - x − 2 = 2
+  answer: 0
+  keyword: x = 2
+  explain_en: 4 × 2 = 8, so the equation is true.
+  explain_ar: بالتعويض عن x بالعدد 2 يتحقق الطرفان في 4x = 8.
+- id: math-1-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: Subtracting the same number from both sides ==keeps the solution unchanged==.
+  answer: true
+  keyword: keeps the solution unchanged
+  explain_en: Both sides stay equal.
+  explain_ar: يبقى الطرفان متساويين.
+2:
+- id: math-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: What are the solutions of ==x² − 5x + 6 = 0==?
+  choices:
+  - 1 and 6
+  - −2 and −3
+  - 2 and 3
+  - 5 and 6
+  answer: 2
+  keyword: x² − 5x + 6 = 0
+  explain_en: (x − 2)(x − 3) = 0, so x = 2 or x = 3.
+  explain_ar: نحلل المعادلة إلى (x − 2)(x − 3) = 0.
+- id: math-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: The discriminant is ==zero==. How many real solutions are there?
+  choices:
+  - One
+  - Two
+  - None
+  - Three
+  answer: 0
+  keyword: zero
+  explain_en: A zero discriminant gives one repeated solution.
+  explain_ar: المميز صفر، فللمعادلة حل حقيقي واحد مكرر.
+- id: math-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: What is the ==discriminant== of x² + 2x + 5 = 0?
+  choices:
+  - '24'
+  - −16
+  - '4'
+  - '16'
+  answer: 1
+  keyword: discriminant
+  explain_en: 2² − 4(1)(5) = 4 − 20 = −16.
+  explain_ar: نعوّض في b² − 4ac فيكون الناتج −16.
+- id: math-2-04
+  type: tf
+  source: extra
+  slides:
+  - 2
+  q: A quadratic equation can have ==three== real solutions.
+  answer: false
+  keyword: three
+  explain_en: It has at most two.
+  explain_ar: لها حلان على الأكثر.

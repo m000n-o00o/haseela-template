@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختر نوع الجملة الشرطية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>/* theme: ?theme=light|dark, else follow the device */(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>/*STYLE*/
+svg{width:100%;height:auto;display:block}input[type=range]{width:100%}.opts{display:flex;flex-wrap:wrap;gap:8px}.big{font-size:1.2em;font-weight:600;direction:ltr;text-align:left}</style>
+</head>
+<body>
+<main>
+<h1>اختر نوع الجملة الشرطية</h1>
+<p class="lead">اختر معنى الجملة، وتظهر صيغتها ومثالها.</p>
+<div class="card opts" id="o"></div>
+<div class="card"><p class="note">الصيغة</p><p class="big" id="f"></p><p class="note">المثال</p><p class="big" id="e"></p><p id="m" aria-live="polite"></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const D=[['حقيقة ثابتة','If + present, present','If you heat ice, it melts.','الشرط الصفري: النتيجة تحدث دائمًا.'],['احتمال حقيقي','If + present, will + verb','If it rains, we will stay home.','الشرط الأول: قد يحدث في المستقبل.'],['موقف خيالي','If + past, would + verb','If I had wings, I would fly.','الشرط الثاني: الموقف غير حقيقي.']];
+function show(i){$('f').textContent=D[i][1];$('e').textContent=D[i][2];$('m').textContent=D[i][3];$('o').innerHTML=D.map((d,k)=>`<button type="button" class="${k===i?'primary':''}" aria-pressed="${k===i}" data-k="${k}">${d[0]}</button>`).join('')}
+$('o').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};show(0);
+</script>
+</body>
+</html>

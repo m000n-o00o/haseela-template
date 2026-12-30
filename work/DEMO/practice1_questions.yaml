@@ -1,0 +1,41 @@
+# A question set of its own, kept apart from the chapter questions.
+# Build: SET=practice1 COURSE=DEMO node tools/question_set.js  ->  content/DEMO/practice1-questions.json
+1:
+  - id: demo-p1-01
+    type: mcq
+    slides: [2]
+    q: Five friends own 1, 2, 2, 3 and 12 books. What is the ==median==?
+    choices: ['2', '3', '4', '12']
+    answer: 0
+    explain_en: The values are sorted, and the 3rd of 5 is ==2==. The mean is 20 / 5 = 4.
+    explain_ar: القيم مرتبة، والثالثة من خمس قيم هي 2. أما المتوسط فهو 4.
+  - id: demo-p1-02
+    type: mcq
+    slides: [5]
+    q: The highest temperature in a week was 31 and the lowest was 19. What is the ==range==?
+    choices: ['25', '50', '12', '31']
+    answer: 2
+    explain_en: Range = max − min = 31 − 19 = ==12==.
+    explain_ar: المدى هو أكبر قيمة ناقص أصغر قيمة، أي 12.
+  - id: demo-p1-03
+    type: mcq
+    slides: [2]
+    q: Which measure still works for ==non-numeric data==, such as favourite colour?
+    choices: [Mean, Median, Standard deviation, Mode]
+    answer: 3
+    explain_en: The ==mode== only counts how often a value appears, so the values need not be numbers.
+    explain_ar: المنوال يعتمد على عدد مرات التكرار فقط، فلا يشترط أن تكون القيم أرقامًا.
+  - id: demo-p1-04
+    type: tf
+    slides: [5]
+    q: If all values are equal, the standard deviation is ==zero==.
+    answer: true
+    explain_en: Every deviation from the mean is 0, so the variance and its square root are 0.
+    explain_ar: كل الانحرافات عن المتوسط تساوي صفرًا، فالتباين وجذره يساويان صفرًا.
+  - id: demo-p1-05
+    type: tf
+    slides: [4]
+    q: The mean is ==robust== to outliers.
+    answer: false
+    explain_en: The mean uses every value, so one outlier can move it far. The median is the robust one.
+    explain_ar: المتوسط يستخدم كل القيم، فقيمة شاذة واحدة قد تبعده كثيرًا. والوسيط هو المتين.

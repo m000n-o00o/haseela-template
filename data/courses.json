@@ -1,10 +1,218 @@
 {
+ "utc_offset": "+03:00",
  "courses": [
   {
+   "code": "MATH",
+   "id": "MATH101",
+   "name": "Mathematics",
+   "name_ar": "الرياضيات",
+   "color": "#ffcf3f",
+   "art": "math",
+   "exam": "+6",
+   "exam_end": "14:30",
+   "complete": true,
+   "comprehensive": "MATH-Comprehensive-Summary.pdf",
+   "formulas": "MATH-Formulas.pdf",
+   "final_sim": true,
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "MATH-Midterm",
+     "note": "سؤالان."
+    },
+    {
+     "title": "الكويزات",
+     "file": "MATH-Quizzes",
+     "note": "سؤالان."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين المفاهيم المتشابهة، ملف PDF",
+     "file": "MATH-Comparisons.pdf"
+    }
+   ]
+  },
+  {
+   "code": "SCI",
+   "id": "SCI101",
+   "name": "General Science",
+   "name_ar": "العلوم",
+   "color": "#7fdcb2",
+   "art": "flask",
+   "exam": "+9",
+   "exam_end": "14:30",
+   "complete": true,
+   "comprehensive": "SCI-Comprehensive-Summary.pdf",
+   "final_sim": true,
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "SCI-Midterm",
+     "note": "سؤالان."
+    },
+    {
+     "title": "الكويزات",
+     "file": "SCI-Quizzes",
+     "note": "سؤالان."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين المفاهيم المتشابهة، ملف PDF",
+     "file": "SCI-Comparisons.pdf"
+    }
+   ]
+  },
+  {
+   "code": "ENG",
+   "id": "ENG101",
+   "name": "English Language",
+   "name_ar": "اللغة الإنجليزية",
+   "color": "#ff9d84",
+   "art": "book",
+   "exam": "+12",
+   "exam_end": "14:30",
+   "complete": true,
+   "comprehensive": "ENG-Comprehensive-Summary.pdf",
+   "final_sim": true,
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "ENG-Midterm",
+     "note": "سؤالان."
+    },
+    {
+     "title": "الكويزات",
+     "file": "ENG-Quizzes",
+     "note": "سؤالان."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين المفاهيم المتشابهة، ملف PDF",
+     "file": "ENG-Comparisons.pdf"
+    }
+   ]
+  },
+  {
+   "code": "PROG",
+   "id": "CS101",
+   "name": "Programming",
+   "name_ar": "البرمجة",
+   "color": "#8fd0ff",
+   "art": "code",
+   "exam": "+15",
+   "exam_end": "14:30",
+   "complete": true,
+   "comprehensive": "PROG-Comprehensive-Summary.pdf",
+   "final_sim": true,
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "PROG-Midterm",
+     "note": "سؤالان."
+    },
+    {
+     "title": "الكويزات",
+     "file": "PROG-Quizzes",
+     "note": "سؤالان."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين المفاهيم المتشابهة، ملف PDF",
+     "file": "PROG-Comparisons.pdf"
+    }
+   ]
+  },
+  {
    "code": "DEMO",
-   "id": "",
-   "name": "Demo Course",
-   "name_ar": "مادة تجريبية"
+   "id": "STAT101",
+   "name": "Statistics",
+   "name_ar": "الإحصاء",
+   "color": "#cfaaff",
+   "art": "chart",
+   "exam": "+20",
+   "exam_end": "14:30",
+   "comprehensive": "DEMO-Comprehensive-Summary.pdf",
+   "formulas": "DEMO-Formulas.pdf",
+   "final_sim": true,
+   "question_sets": [
+    {
+     "id": "practice1",
+     "title": "تدريب إضافي",
+     "sub": "مجموعة أسئلة مستقلة عن أسئلة الشباتر",
+     "files": [
+      {
+       "title": "التدريب، بدون حلول",
+       "sub": "للحل على الورق",
+       "file": "DEMO-practice1-No-Answers.pdf"
+      },
+      {
+       "title": "التدريب، مع الحلول",
+       "sub": "الإجابة والشرح تحت كل سؤال",
+       "file": "DEMO-practice1-With-Answers.pdf"
+      }
+     ]
+    }
+   ],
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "DEMO-Midterm",
+     "note": "ثلاثة أسئلة."
+    },
+    {
+     "title": "الكويزات",
+     "file": "DEMO-Quizzes",
+     "note": "ثلاثة أسئلة."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين كل مفهومين متشابهين، ملف PDF",
+     "file": "DEMO-Comparisons.pdf"
+    }
+   ],
+   "complete": true
+  },
+  {
+   "code": "SKILL",
+   "id": "SKL101",
+   "name": "Study Skills",
+   "name_ar": "مهارات المذاكرة",
+   "color": "#ffa6cf",
+   "art": "flow",
+   "exam": "+23",
+   "exam_end": "14:30",
+   "complete": true,
+   "comprehensive": "SKILL-Comprehensive-Summary.pdf",
+   "final_sim": true,
+   "exam_files": [
+    {
+     "title": "الميد",
+     "file": "SKILL-Midterm",
+     "note": "سؤالان."
+    },
+    {
+     "title": "الكويزات",
+     "file": "SKILL-Quizzes",
+     "note": "سؤالان."
+    }
+   ],
+   "extra_files": [
+    {
+     "title": "المقارنات",
+     "sub": "الفرق بين المفاهيم المتشابهة، ملف PDF",
+     "file": "SKILL-Comparisons.pdf"
+    }
+   ]
   }
  ]
 }

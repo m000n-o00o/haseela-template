@@ -1,0 +1,132 @@
+{
+ "course": "SCI",
+ "chapter": 1,
+ "source_labels": {
+  "extra": {
+   "en": "Extra",
+   "ar": "أسئلة إضافية"
+  },
+  "quiz1": {
+   "en": "Quiz 1",
+   "ar": "كويز 1"
+  },
+  "quiz2": {
+   "en": "Quiz 2",
+   "ar": "كويز 2"
+  },
+  "quiz3": {
+   "en": "Quiz 3",
+   "ar": "كويز 3"
+  },
+  "midterm": {
+   "en": "Midterm",
+   "ar": "ميد"
+  }
+ },
+ "questions": [
+  {
+   "id": "sci-1-01",
+   "type": "mcq",
+   "source": "quiz1",
+   "slides": [
+    2
+   ],
+   "q": "Which state has a ==fixed volume but no fixed shape==?",
+   "choices": [
+    "Solid",
+    "Gas",
+    "Liquid",
+    "Ice"
+   ],
+   "answer": 2,
+   "keyword": "fixed volume but no fixed shape",
+   "explain_en": "A liquid takes the shape of its container but keeps its volume.",
+   "explain_ar": "السائل يأخذ شكل الإناء مع بقاء حجمه.",
+   "q_html": "Which state has a <span class=\"hs-key\">fixed volume but no fixed shape</span>?",
+   "q_plain_html": "Which state has a fixed volume but no fixed shape?",
+   "choices_html": [
+    "Solid",
+    "Gas",
+    "Liquid",
+    "Ice"
+   ],
+   "explain_en_html": "A liquid takes the shape of its container but keeps its volume.",
+   "explain_ar_html": "السائل يأخذ شكل الإناء مع بقاء حجمه."
+  },
+  {
+   "id": "sci-1-02",
+   "type": "mcq",
+   "source": "midterm",
+   "slides": [
+    3
+   ],
+   "q": "Water drops form on a cold glass. What is this ==change of state==?",
+   "choices": [
+    "Condensation",
+    "Evaporation",
+    "Melting",
+    "Freezing"
+   ],
+   "answer": 0,
+   "keyword": "change of state",
+   "explain_en": "Water vapour in the air turns into liquid.",
+   "explain_ar": "بخار الماء في الهواء يتحول إلى سائل.",
+   "q_html": "Water drops form on a cold glass. What is this <span class=\"hs-key\">change of state</span>?",
+   "q_plain_html": "Water drops form on a cold glass. What is this change of state?",
+   "choices_html": [
+    "Condensation",
+    "Evaporation",
+    "Melting",
+    "Freezing"
+   ],
+   "explain_en_html": "Water vapour in the air turns into liquid.",
+   "explain_ar_html": "بخار الماء في الهواء يتحول إلى سائل."
+  },
+  {
+   "id": "sci-1-03",
+   "type": "mcq",
+   "source": "extra",
+   "slides": [
+    4
+   ],
+   "q": "What happens to particles when a substance is ==heated==?",
+   "choices": [
+    "They stop moving",
+    "They move faster",
+    "They disappear",
+    "They get heavier"
+   ],
+   "answer": 1,
+   "keyword": "heated",
+   "explain_en": "Heat gives particles more kinetic energy.",
+   "explain_ar": "التسخين يزيد الطاقة الحركية للجسيمات.",
+   "q_html": "What happens to particles when a substance is <span class=\"hs-key\">heated</span>?",
+   "q_plain_html": "What happens to particles when a substance is heated?",
+   "choices_html": [
+    "They stop moving",
+    "They move faster",
+    "They disappear",
+    "They get heavier"
+   ],
+   "explain_en_html": "Heat gives particles more kinetic energy.",
+   "explain_ar_html": "التسخين يزيد الطاقة الحركية للجسيمات."
+  },
+  {
+   "id": "sci-1-04",
+   "type": "tf",
+   "source": "extra",
+   "slides": [
+    2
+   ],
+   "q": "A ==gas== has a fixed shape.",
+   "answer": false,
+   "keyword": "gas",
+   "explain_en": "A gas fills its whole container.",
+   "explain_ar": "الغاز يملأ الإناء كله.",
+   "q_html": "A <span class=\"hs-key\">gas</span> has a fixed shape.",
+   "q_plain_html": "A gas has a fixed shape.",
+   "explain_en_html": "A gas fills its whole container.",
+   "explain_ar_html": "الغاز يملأ الإناء كله."
+  }
+ ]
+}

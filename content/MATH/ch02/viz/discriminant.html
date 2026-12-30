@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المميز وعدد الحلول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>/* theme: ?theme=light|dark, else follow the device */(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>/* حصيلة — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f5f2ea; --surface-raised: #fbf9f4; --surface-sunken: #ece7db;
+  --ink: #1e2629; --ink-muted: #566064; --line: #d9d2c2;
+  --brand: #5b3768; --brand-soft: #ede3f0; --on-brand: #fbf9f4;
+  --example: #4a6626; --example-soft: #e6edd9;
+  --warning: #a3402a; --warning-soft: #f6e1da;
+  --highlight: #f2dc8a;
+  --must-know: #7a4a0c; --must-know-soft: #f6e5c3;
+  --focus-star: #b9770e; --focus-ring: var(--brand);
+  --shadow-card: 0 1px 2px rgba(30,38,41,0.06), 0 4px 12px rgba(30,38,41,0.05);
+}
+[data-theme="dark"] {
+  --surface: #15191b; --surface-raised: #1c2124; --surface-sunken: #101315;
+  --ink: #e9e5db; --ink-muted: #a3abae; --line: #30373a;
+  --brand: #c9a6d8; --brand-soft: #2d2133; --on-brand: #15191b;
+  --example: #a7c77e; --example-soft: #243019;
+  --warning: #eb9a84; --warning-soft: #3a221c;
+  --highlight: #5c4c1c;
+  --must-know: #ebc27a; --must-know-soft: #3a2d17;
+  --focus-star: #e5ae4f; --focus-ring: var(--brand);
+  --shadow-card: none;
+}
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 14px; --radius-pill: 999px;
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;line-height:1.6}
+main{max-width:1060px;margin:auto;padding:20px 16px 40px}
+h1{font-size:1.35rem;margin:0 0 2px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.92rem}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer;min-height:40px}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{font-size:.92rem;color:var(--mute)}
+input[type=range]{accent-color:var(--accent);width:160px}
+input[type=number]{font:inherit;width:90px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:center}
+th{color:var(--mute);font-weight:500}
+tr.cur td{background:var(--soft)}
+.tag{display:inline-block;border-radius:6px;padding:0 8px;font-size:.85rem}
+.tag.ok{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.tag.no{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.note{font-size:.88rem;color:var(--mute)}
+svg text{fill:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif}
+
+:root,[data-theme]{--bg:var(--surface);--card:var(--surface-raised);--mute:var(--ink-muted);--accent:var(--brand);--accent2:var(--warning);--good:var(--example);--bad:var(--warning);--soft:var(--brand-soft)}
+html,body{font-family:var(--font-arabic)}
+.mono{font-family:var(--font-mono)}
+.card{border-radius:var(--radius-lg);box-shadow:var(--shadow-card)}
+button{border-radius:var(--radius-md);min-height:44px;font-family:var(--font-arabic)}
+button.primary{color:var(--on-brand)}
+svg text{font-family:var(--font-sans)}
+
+svg{width:100%;height:auto;display:block}input[type=range]{width:100%}</style>
+</head>
+<body>
+<main>
+<h1>المميز وعدد الحلول</h1>
+<p class="lead">حرّك قيمة c في المعادلة ⁦x² − 4x + c = 0⁩، وراقب عدد نقاط التقاطع مع المحور.</p>
+<div class="card"><label for="c">قيمة c: <b class="ltr" id="cv"></b></label><input type="range" dir="ltr" id="c" min="0" max="8" step="1" value="3"></div>
+<div class="card"><svg id="g" viewBox="0 0 420 220" role="img" aria-label="منحنى المعادلة ونقاط تقاطعه مع المحور"></svg><p id="m" aria-live="polite"></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){const c=+$('c').value,D=16-4*c;$('cv').textContent=c;
+ const X=x=>90+x*60,Y=y=>130-y*12;let p='';for(let x=-1;x<=5.01;x+=.1)p+=(p?'L':'M')+X(x).toFixed(1)+' '+Y(x*x-4*x+c).toFixed(1);
+ let g=`<path d="M20 130H400" stroke="var(--mute)"/><path d="${p}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+ const r=D<0?[]:D===0?[2]:[2-Math.sqrt(D)/2,2+Math.sqrt(D)/2];r.forEach(x=>g+=`<circle cx="${X(x)}" cy="130" r="7" fill="var(--accent2)"/>`);
+ $('g').innerHTML=g;const f=x=>Number.isInteger(x)?x:x.toFixed(2);
+ $('m').innerHTML=`المميز: <bdi dir="ltr">16 − 4(${c}) = ${D}</bdi>. `+(D>0?`موجب، فللمعادلة حلان: <bdi dir="ltr">${f(r[0])}</bdi> و<bdi dir="ltr">${f(r[1])}</bdi>.`:D===0?'صفر، فللمعادلة حل واحد: 2.':'سالب، فلا يوجد حل حقيقي.');}
+$('c').oninput=draw;draw();
+</script>
+</body>
+</html>

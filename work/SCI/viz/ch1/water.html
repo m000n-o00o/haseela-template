@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حالات الماء مع الحرارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>/* theme: ?theme=light|dark, else follow the device */(function(){var t=new URLSearchParams(location.search).get("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>
+<style>/*STYLE*/
+svg{width:100%;height:auto;display:block}input[type=range]{width:100%}</style>
+</head>
+<body>
+<main>
+<h1>حالات الماء مع الحرارة</h1>
+<p class="lead">حرّك درجة الحرارة، وراقب حالة الماء النقي وحركة جسيماته عند مستوى سطح البحر.</p>
+<div class="card"><label for="t">درجة الحرارة: <b class="ltr" id="tv"></b></label><input type="range" dir="ltr" id="t" min="-20" max="120" step="5" value="20"></div>
+<div class="card"><svg id="g" viewBox="0 0 420 200" role="img" aria-label="جسيمات الماء داخل إناء"></svg><p id="m" aria-live="polite"></p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R=(i,k)=>((Math.sin(i*k*12.9898)*43758.5453)%1+1)%1;
+function draw(){const t=+$('t').value,s=t<0?0:t<100?1:2;$('tv').textContent=t+' °C';let g='<path d="M90 15V185H330V15" fill="none" stroke="var(--mute)" stroke-width="3"/>';
+ for(let i=1;i<=32;i++){const a=(i-1)%8,b=Math.floor((i-1)/8);const x=s===0?150+a*17:s===1?104+a*30+R(i,1)*8:104+R(i,3)*212,y=s===0?174-b*17:s===1?174-b*20-R(i,2)*7:24+R(i,7)*150;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--accent${s===1?'2':''})"/>`}
+ $('g').innerHTML=g;$('m').textContent=t===0?'عند الصفر يتحول الجليد إلى ماء (انصهار).':t===100?'عند 100 يغلي الماء ويتحول إلى بخار.':['صلب: الجسيمات مرتبة وتهتز في مكانها.','سائل: الجسيمات متقاربة وتنزلق فوق بعضها.','غاز: الجسيمات متباعدة وتملأ الإناء.'][s];}
+$('t').oninput=draw;draw();
+</script>
+</body>
+</html>

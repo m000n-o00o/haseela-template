@@ -3,11 +3,11 @@
 // the cached copy is used only when there is no connection.
 // Images, fonts, PDFs and other static files are cache-first.
 // This file also replaces the service worker of the earlier site version: a new VERSION deletes old caches.
-const VERSION = 'haseela-v3';
+const VERSION = 'haseela-v200';
 const CORE = [
-  './', 'index.html', 'course.html', 'chapter.html', 'bank.html', 'planner.html', 'glossary.html', '404.html',
-  'assets/tokens.css', 'assets/components.css', 'assets/site.css?v=3', 'assets/app.js?v=3', 'assets/katex/katex.min.css',
-  'assets/img/favicon.svg', 'data/courses.json', 'data/team.json', 'manifest.webmanifest'
+  './', 'index.html', 'course.html', 'chapter.html', 'bank.html', 'planner.html', 'glossary.html', 'reels.html', '404.html',
+  'assets/tokens.css?v=200', 'assets/components.css?v=200', 'assets/site.css?v=200', 'assets/covers.css?v=200', 'assets/app.js?v=200', 'assets/katex/katex.min.css',
+  'assets/img/favicon.svg', 'data/courses.json', 'data/team.json', 'data/videos.json', 'data/reels.json', 'data/study/index.json', 'manifest.webmanifest'
 ];
 
 self.addEventListener('install', (e) => {
@@ -27,6 +27,8 @@ self.addEventListener('fetch', (e) => {
   const sameSite = url.origin === location.origin;
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!sameSite && !fonts) return;
+  // audio is streamed in ranges (206), which the cache can't hold: let the browser fetch it directly
+  if (req.headers.has('range') || /\.(mp3|m4a)$/.test(url.pathname)) return;
   const networkFirst = sameSite && (req.mode === 'navigate' || /\.(html|json|js|css)$/.test(url.pathname) || url.pathname.endsWith('/'));
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     if (networkFirst) {

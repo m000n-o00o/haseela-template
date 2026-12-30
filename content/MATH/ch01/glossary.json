@@ -1,0 +1,44 @@
+{
+ "course": "MATH",
+ "chapter": 1,
+ "keywords": [
+  "Variable",
+  "Coefficient",
+  "Solution"
+ ],
+ "terms": [
+  {
+   "term": "Variable",
+   "ar": "المتغير",
+   "def_en": "A letter that stands for an unknown value.",
+   "def_ar": "حرف يمثل قيمة مجهولة.",
+   "keywords": [
+    "unknown value"
+   ],
+   "def_en_html": "A letter that stands for an unknown value.",
+   "def_ar_html": "حرف يمثل قيمة مجهولة."
+  },
+  {
+   "term": "Coefficient",
+   "ar": "المعامل",
+   "def_en": "The number multiplied by the variable.",
+   "def_ar": "العدد المضروب في المتغير.",
+   "keywords": [
+    "multiplied by the variable"
+   ],
+   "def_en_html": "The number multiplied by the variable.",
+   "def_ar_html": "العدد المضروب في المتغير."
+  },
+  {
+   "term": "Solution",
+   "ar": "الحل",
+   "def_en": "The value that makes the equation true.",
+   "def_ar": "القيمة التي تجعل المعادلة صحيحة.",
+   "keywords": [
+    "makes the equation true"
+   ],
+   "def_en_html": "The value that makes the equation true.",
+   "def_ar_html": "القيمة التي تجعل المعادلة صحيحة."
+  }
+ ]
+}

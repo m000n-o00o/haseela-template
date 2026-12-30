@@ -1,14 +1,20 @@
 // Build all site-ready files for one course's chapters into .build/out/<COURSE>/chNN/.
-// Usage (repo root): COURSE=DM node tools/build.js 1,2,3   (ONLY=explain rebuilds just the explanation)
+// Usage (repo root): COURSE=DEMO node tools/build.js 1,2,3   (ONLY=explain, ONLY=summary, ONLY=terms or ONLY=questions rebuilds just that part)
+// Second slide set: VARIANT=v2 COURSE=DEMO node tools/build.js 1,2 builds only slides + translation (+ -V2 slides PDF).
+// The teacher's summary as its own mode: VARIANT=brief COURSE=DEMO node tools/build.js 1 builds slides + translation + terms + questions from work/DEMO/brief.
 const fs = require('fs');
 const path = require('path');
 const yaml = require('js-yaml');
 const { execFileSync } = require('child_process');
 const { md, plain, page, fontFaces, band, DISCLAIMER, TEMPLATE_CSS } = require('./lib');
 const summary = require('./summary');
+const { isoBidi } = require('./bidi');
 
-const { WORK, SRC, OUT, COURSE, SHARED } = require('./config');
+const { ROOT, WORK, SRC, OUT, COURSE, SHARED, VARIANT } = require('./config');
 const pad = n => String(n).padStart(2, '0');
+// An item that is not a numbered chapter (a final review): LABEL_EN="Final Review" LABEL_AR="مراجعة الفاينل" SUMMARY_MIN=9
+const LABEL_EN = process.env.LABEL_EN, LABEL_AR = process.env.LABEL_AR;
+const chLab = ch => LABEL_EN || `Chapter ${ch}`;
 
 function pdf(htmlPath, pdfPath, header = '') {
   const job = `/tmp/pdfjob-${process.pid}.json`;
@@ -20,7 +26,7 @@ function pdf(htmlPath, pdfPath, header = '') {
 // ---------- approved PDF templates (docs/approved-templates.md) ----------
 // Set LEGACY_PDF=1 to use the older lib.js PDF layout instead.
 const APPROVED = !process.env.LEGACY_PDF;
-const SOURCE_AR = { quiz1: 'كويز 1', quiz2: 'كويز 2', midterm: 'ميد', extra: 'أسئلة إضافية' };
+const SOURCE_AR = { quiz1: 'كويز 1', quiz2: 'كويز 2', quiz3: 'كويز 3', midterm: 'ميد', extra: 'أسئلة إضافية' };
 const NOTICE = ['هذا العمل اجتهادٌ شخصي، فما أصبنا فيه فمن الله، وما أخطأنا فمن أنفسنا والشيطان.', 'للاستخدام الدراسي فقط، ولا يُغني عن الشباتر الأصلية. يُمنع البيع والاستخدام التجاري.'];
 // Markdown table rows -> [{en, ar}] cells ("English <ar>Arabic</ar>").
 function tableCells(src) {
@@ -41,7 +47,7 @@ function approvedSummary(s) {
 }
 function approvedPdfs(ch, dir, data) {
   const job = `/tmp/approved-${process.pid}.json`;
-  fs.writeFileSync(job, JSON.stringify({ code: COURSE, num: ch, notice: NOTICE, ...data }));
+  fs.writeFileSync(job, JSON.stringify({ code: COURSE, num: ch, notice: NOTICE, label_en: LABEL_EN, label_ar: LABEL_AR, summary_min: +process.env.SUMMARY_MIN || undefined, ...data }));
   execFileSync('node', [path.join(__dirname, 'approved_pdfs.js'), job], { stdio: 'inherit' });
 }
 
@@ -139,20 +145,20 @@ function buildGlossary(ch, dir, title, titleAr) {
     terms: g.terms.map(t => ({ ...t, def_en_html: md(t.def_en, { inline: true }), def_ar_html: md(t.def_ar, { inline: true }) })) };
   for (const t of json.terms) if (!t.keywords || !t.keywords.length) throw new Error(`no keywords: ${t.term}`);
   fs.writeFileSync(path.join(dir, 'glossary.json'), JSON.stringify(json, null, 1));
-  let body = band({ course: COURSE, chapter: ch, kind: 'Definitions & Keywords', kindAr: 'التعاريف والكلمات المفتاحية', titleEn: title, titleAr: titleAr }) + `
+  let body = band({ course: COURSE, chapter: LABEL_EN || ch, kind: 'Definitions & Keywords', kindAr: 'التعاريف والكلمات المفتاحية', titleEn: title, titleAr: titleAr }) + `
 <table><tr><th>Term</th><th>Definition</th><th>Keywords</th></tr>`;
   for (const t of json.terms) body += `<tr><td class="t">${t.term}<span class="ar" dir="rtl">${t.ar}</span></td><td class="d">${t.def_en_html}<span class="ar" dir="rtl">${t.def_ar_html}</span></td><td class="k">${t.keywords.map(k => `<span class="hs-key">${k}</span>`).join(' ')}</td></tr>`;
   body += `</table><div class="kw"><b>Chapter keywords:</b> ${g.keywords.join(' · ')}</div>` + DISCLAIMER;
   const h = path.join(dir, '_glossary.html');
   fs.writeFileSync(h, page({ title: `${COURSE} Ch${ch} Glossary`, body, extraCss: TEMPLATE_CSS + glossCss }));
-  if (APPROVED) approvedPdfs(ch, dir, { title, terms: json.terms.map(t => ({ term: t.term, ar: t.ar, meaning: t.def_en, keywords: t.keywords })), out: { terms: path.join(dir, `${COURSE}-Ch${pad(ch)}-Definitions.pdf`) } });
-  else pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Definitions.pdf`), `Haseela · ${COURSE} · Chapter ${ch} · Definitions`);
+  if (APPROVED) approvedPdfs(ch, dir, { title, terms: json.terms.map(t => ({ term: t.term, ar: t.ar, meaning: t.def_en, keywords: t.keywords })), out: { terms: path.join(dir, `${COURSE}-Ch${pad(ch)}-Definitions${VARIANT ? '-' + VARIANT.toUpperCase() : ''}.pdf`) } });
+  else pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Definitions${VARIANT ? '-' + VARIANT.toUpperCase() : ''}.pdf`), `Haseela · ${COURSE} · ${chLab(ch)} · Definitions`);
   fs.unlinkSync(h);
   return json;
 }
 
 // ---------- questions ----------
-const SOURCE_LABEL = { extra: { en: 'Extra', ar: 'أسئلة إضافية' }, quiz1: { en: 'Quiz 1', ar: 'كويز 1' }, quiz2: { en: 'Quiz 2', ar: 'كويز 2' }, midterm: { en: 'Midterm', ar: 'ميد' } };
+const SOURCE_LABEL = { extra: { en: 'Extra', ar: 'أسئلة إضافية' }, quiz1: { en: 'Quiz 1', ar: 'كويز 1' }, quiz2: { en: 'Quiz 2', ar: 'كويز 2' }, quiz3: { en: 'Quiz 3', ar: 'كويز 3' }, midterm: { en: 'Midterm', ar: 'ميد' } };
 const qCss = `
 @page{size:A4;margin:10mm 12mm 13mm}
 body{font-size:10pt;line-height:1.5}
@@ -185,7 +191,7 @@ function buildQuestions(ch, dir, title, titleAr) {
     if (!q.explain_en || !q.explain_ar) throw new Error(`missing explanation ${q.id}`);
   }
   fs.writeFileSync(path.join(dir, 'questions.json'), JSON.stringify({ course: COURSE, chapter: ch, source_labels: SOURCE_LABEL, questions: items }, null, 1));
-  let body = band({ course: COURSE, chapter: ch, kind: `Questions (${items.length})`, kindAr: 'الأسئلة', titleEn: title, titleAr: titleAr }) + `<p class="sub">Questions first; answers with explanations at the end. <span dir="rtl">الأسئلة أولًا، والإجابات مع الشرح في الآخر.</span></p>`;
+  let body = band({ course: COURSE, chapter: LABEL_EN || ch, kind: `Questions (${items.length})`, kindAr: 'الأسئلة', titleEn: title, titleAr: titleAr }) + `<p class="sub">Questions first; answers with explanations at the end. <span dir="rtl">الأسئلة أولًا، والإجابات مع الشرح في الآخر.</span></p>`;
   items.forEach((q, i) => {
     const lab = SOURCE_LABEL[q.source];
     body += `<div class="q"><div class="h">Q${i + 1}<span class="tag">${lab.en} · <span dir="rtl">${lab.ar}</span></span> Slides ${q.slides.join(', ')}</div><p>${q.type === 'tf' ? 'True or False: ' : ''}${q.q_plain_html}</p>`;
@@ -201,9 +207,13 @@ function buildQuestions(ch, dir, title, titleAr) {
   body += `</div>` + DISCLAIMER;
   const h = path.join(dir, '_q.html');
   fs.writeFileSync(h, page({ title: `${COURSE} Ch${ch} Questions`, body, extraCss: TEMPLATE_CSS + qCss }));
-  if (APPROVED) approvedPdfs(ch, dir, { title, questions: items.map(q => ({ id: q.id, source: SOURCE_AR[q.source] || q.source, stem: plain(q.q), options: q.choices.map(c => plain(String(c))),
-    answer: q.answer, keyword: q.keyword, explain: plain(q.explain_en), explain_ar: q.explain_ar })), out: { questions: path.join(dir, `${COURSE}-Ch${pad(ch)}-Questions.pdf`) } });
-  else pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Questions.pdf`), `Haseela · ${COURSE} · Chapter ${ch} · Questions`);
+  const approvedQ = (q, source) => ({ id: q.id, source: source || [q.source, q.also].filter(Boolean).map(x => SOURCE_AR[x] || x).join(' · '), stem: plain(q.q), options: (q.type === 'tf' ? ['True', 'False'] : q.choices).map(c => plain(String(c))),
+    answer: q.type === 'tf' ? (q.answer ? 0 : 1) : q.answer, keyword: q.keyword, explain: plain(q.explain_en), explain_ar: q.explain_ar });
+  if (APPROVED) approvedPdfs(ch, dir, { title, questions: items.map(q => approvedQ(q)), out: { questions: path.join(dir, `${COURSE}-Ch${pad(ch)}-Questions${VARIANT ? '-' + VARIANT.toUpperCase() : ''}.pdf`) } });
+  // Practice questions (origin: practice) also get their own file, downloaded from the "الأسئلة التدريبية" card
+  const practice = items.filter(q => q.origin === 'practice');
+  if (practice.length) approvedPdfs(ch, dir, { title, questions: practice.map(q => approvedQ(q, 'تدريبية')), out: { questions: path.join(dir, `${COURSE}-Ch${pad(ch)}-Practice.pdf`) } });
+  if (!APPROVED) pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Questions${VARIANT ? '-' + VARIANT.toUpperCase() : ''}.pdf`), `Haseela · ${COURSE} · ${chLab(ch)} · Questions`);
   fs.unlinkSync(h);
   return items.length;
 }
@@ -224,29 +234,37 @@ body{font-size:9.6pt;line-height:1.55}
 .tr table{border-collapse:collapse;margin:4px 0;font-size:7.6pt;line-height:1.35;width:100%}
 .tr td,.tr th{border:1px solid var(--line);padding:1px 4px}
 .tr th{background:var(--surface-sunken)}
+.tr code{direction:ltr;unicode-bidi:isolate}.tr td,.tr th{text-align:right}.tr bdi.rng{white-space:nowrap}
 .tr .katex-display{margin:3px 0;direction:ltr}
 .nt{margin-top:4px;padding:3px 7px;border-radius:var(--radius-md);font-size:8.6pt;background:var(--surface-raised);border-right:3px solid var(--brand)}
 .cover{height:170mm;display:flex;flex-direction:column;justify-content:center;gap:4mm;break-after:page}
 .cover p{margin:0;color:var(--ink-muted)}
 `;
+// A display equation wider than the translation column (103mm of the A4 landscape page) is scaled down; otherwise its end is cut off in the PDF.
+const FIT_MATH = `<script>document.fonts.ready.then(() => document.querySelectorAll('.tr .katex-display').forEach(e => {
+  const col = e.closest('.tr'); col.style.boxSizing = 'border-box'; col.style.width = '103mm';
+  const r = (e.clientWidth - 2) / e.scrollWidth;
+  if (r < 0.99) e.style.fontSize = Math.floor(r * 97) + '%';
+  col.style.width = col.style.boxSizing = '';
+}));</script>`;
 function buildSlidesPdf(ch, dir, tr) {
-  let body = `<section class="cover">` + band({ course: COURSE, chapter: ch, kind: `Slides with translation (${tr.slide_count})`, kindAr: 'السلايدات مع ترجمتها', titleEn: tr.title_en, titleAr: tr.title_ar }) + `<p dir="rtl">كل سلايد في صفحة: السلايد الأصلي كما هو، وبجانبه ترجمته العربية الكاملة.</p>` + DISCLAIMER + `</section>`;
+  let body = `<section class="cover">` + band({ course: COURSE, chapter: LABEL_EN || ch, kind: `Slides with translation (${tr.slide_count})`, kindAr: 'السلايدات مع ترجمتها', titleEn: tr.title_en, titleAr: tr.title_ar }) + `<p dir="rtl">كل سلايد في صفحة: السلايد الأصلي كما هو، وبجانبه ترجمته العربية الكاملة.</p>` + DISCLAIMER + `</section>`;
   for (const sl of tr.slides) {
-    const notes = sl.notes.filter(n => n.type === 'note').map(n => `<div class="nt">ملاحظة: ${n.html}</div>`).join('');
-    body += `<section class="sp"><div><img src="file://${SRC}/jpg${ch}/s${pad(sl.slide)}.jpg"><div class="cap">Slide ${sl.slide} / ${tr.slide_count} · ${sl.title_en}</div></div><div class="tr ar">${sl.ar_html}${notes}</div></section>`;
+    const notes = sl.notes.filter(n => n.type === 'note').map(n => `<div class="nt">ملاحظة: ${isoBidi(n.html)}</div>`).join('');
+    body += `<section class="sp"><div><img src="file://${SRC}/jpg${ch}/s${pad(sl.slide)}.jpg"><div class="cap">Slide ${sl.slide} / ${tr.slide_count} · ${sl.title_en}</div></div><div class="tr ar">${isoBidi(sl.ar_html)}${notes}</div></section>`;
   }
   const h = path.join(dir, '_slides.html');
-  fs.writeFileSync(h, page({ title: `${COURSE} Ch${ch} Slides`, body, extraCss: TEMPLATE_CSS + slidesCss }));
-  pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Slides-Translation.pdf`), `Haseela · ${COURSE} · Chapter ${ch} · Slides`);
+  fs.writeFileSync(h, page({ title: `${COURSE} Ch${ch} Slides`, body: body + FIT_MATH, extraCss: TEMPLATE_CSS + slidesCss }));
+  pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Slides-Translation${VARIANT ? '-' + VARIANT.toUpperCase() : ''}.pdf`), `Haseela · ${COURSE} · ${chLab(ch)} · Slides`);
   if (!process.env.KEEP) fs.unlinkSync(h);
 }
 
 // ---------- summary ----------
 function buildSummary(ch, dir, tr) {
   const h = path.join(dir, '_summary.html');
-  const s = summary.render(`${WORK}/ch${ch}_summary.md`, h, { course: COURSE, chapter: ch });
-  if (APPROVED) approvedPdfs(ch, dir, { title: tr.title_en, summary: approvedSummary(s), out: { summary: path.join(dir, `${COURSE}-Ch${pad(ch)}-Summary.pdf`) } });
-  else pdf(h, path.join(dir, `${COURSE}-Ch${pad(ch)}-Summary.pdf`), `Haseela · ${COURSE} · Chapter ${ch} · Summary`);
+  const s = summary.render(`${WORK}/ch${ch}_summary.md`, h, { course: COURSE, chapter: LABEL_EN || ch });
+  // The PDF comes from tools/tidy_summary.js (tables, equations and problems each in their own place).
+  execFileSync('node', [path.join(__dirname, 'tidy_summary.js'), String(ch)], { stdio: 'inherit', env: { ...process.env, TIDY_OUT: path.join(dir, `${COURSE}-Ch${pad(ch)}-Summary.pdf`) } });
   fs.unlinkSync(h);
   const json = { course: COURSE, chapter: ch, title_en: s.en, title_ar: s.ar,
     sections: s.sections.map(sec => ({ title: sec.title, title_ar: sec.title_ar, title_html: md(sec.title, { inline: true }), points: sec.blocks.map(b => ({ kind: b.kind, star: !!b.star, en_md: b.en, ar_md: b.ar, en_html: md(b.en), ar_html: md(b.ar) })) })) };
@@ -281,8 +299,27 @@ for (const ch of (process.argv[2] || '1').split(',').map(Number)) {
   const dir = path.join(OUT, `ch${pad(ch)}`);
   fs.mkdirSync(dir, { recursive: true });
   if (ONLY === 'explain') { report.push({ ch, explain_points: buildExplanation(ch, dir) }); continue; }
+  if (ONLY === 'questions') {
+    const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', COURSE, `ch${pad(ch)}`, 'translation.json'), 'utf8'));
+    report.push({ ch, questions: buildQuestions(ch, dir, tr.title_en, tr.title_ar) }); continue;
+  }
+  if (ONLY === 'terms') {
+    const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', COURSE, `ch${pad(ch)}`, 'translation.json'), 'utf8'));
+    report.push({ ch, terms: buildGlossary(ch, dir, tr.title_en, tr.title_ar).terms.length }); continue;
+  }
+  if (ONLY === 'summary') {
+    const tr = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', COURSE, `ch${pad(ch)}`, 'translation.json'), 'utf8'));
+    buildSummary(ch, dir, tr); report.push({ ch, summary: 'rebuilt' }); continue;
+  }
   const tr = buildTranslation(ch, dir);
   buildSlidesPdf(ch, dir, tr);
+  if (VARIANT) {
+    // A variant with its own questions.yaml/glossary.yaml (e.g. VARIANT=brief: the teacher's summary of a chapter) also gets its own terms and questions.
+    const r = { ch, variant: VARIANT, slides: tr.slide_count };
+    if (fs.existsSync(`${WORK}/glossary.yaml`)) r.terms = buildGlossary(ch, dir, tr.title_en, tr.title_ar).terms.length;
+    if (fs.existsSync(`${WORK}/questions.yaml`)) r.questions = buildQuestions(ch, dir, tr.title_en, tr.title_ar);
+    report.push(r); continue;
+  }
   buildExplanation(ch, dir);
   buildSummary(ch, dir, tr);
   const g = buildGlossary(ch, dir, tr.title_en, tr.title_ar);

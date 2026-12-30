@@ -1,0 +1,50 @@
+{
+ "chapters": [
+  {
+   "n": 1,
+   "title_en": "Variables and Data Types",
+   "title_ar": "المتغيرات وأنواع البيانات",
+   "slides": 4,
+   "viz": [],
+   "files": {
+    "summary": "PROG-Ch01-Summary.pdf",
+    "slides": "PROG-Ch01-Slides-Translation.pdf",
+    "definitions": "PROG-Ch01-Definitions.pdf",
+    "questions": "PROG-Ch01-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "tahdeed",
+    "translation"
+   ]
+  },
+  {
+   "n": 2,
+   "title_en": "Conditions and Loops",
+   "title_ar": "الشروط والتكرار",
+   "slides": 4,
+   "viz": [
+    {
+     "file": "viz/loop.html",
+     "title": "تتبّع حلقة for خطوة بخطوة"
+    }
+   ],
+   "files": {
+    "summary": "PROG-Ch02-Summary.pdf",
+    "slides": "PROG-Ch02-Slides-Translation.pdf",
+    "definitions": "PROG-Ch02-Definitions.pdf",
+    "questions": "PROG-Ch02-Questions.pdf"
+   },
+   "has": [
+    "explanation",
+    "glossary",
+    "questions",
+    "summary",
+    "translation"
+   ]
+  }
+ ]
+}

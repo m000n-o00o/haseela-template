@@ -1,0 +1,43 @@
+{
+ "course": "PROG",
+ "course_code": "CS101",
+ "chapter": 2,
+ "title_en": "Conditions and Loops",
+ "title_ar": "الشروط والتكرار",
+ "source_file": "PROG-ch2.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Conditions and Loops",
+   "ar_md": "**الشروط والتكرار**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>الشروط والتكرار</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "if, elif, else",
+   "ar_md": "**الجمل الشرطية**\n\n- تنفذ if الكود إذا كان الشرط صحيحًا فقط.\n- تحدد Python أسطر الكتلة بالمسافة البادئة.",
+   "ar_html": "<p><strong>الجمل الشرطية</strong></p>\n<ul>\n<li>تنفذ if الكود إذا كان الشرط صحيحًا فقط.</li>\n<li>تحدد Python أسطر الكتلة بالمسافة البادئة.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "for Loops",
+   "ar_md": "**حلقة for**\n\n- تكرر for الكود لكل عنصر في السلسلة.\n- تعطي range(3) القيم 0 و1 و2، ولا تشمل 3.",
+   "ar_html": "<p><strong>حلقة for</strong></p>\n<ul>\n<li>تكرر for الكود لكل عنصر في السلسلة.</li>\n<li>تعطي range<span dir=\"ltr\" class=\"num\">(3)</span> القيم 0 و1 و2، ولا تشمل 3.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "while Loops",
+   "ar_md": "**حلقة while**\n\n- تتكرر while ما دام الشرط صحيحًا.\n- إذا لم يصبح الشرط خاطئًا أبدًا كانت الحلقة لا نهائية.",
+   "ar_html": "<p><strong>حلقة while</strong></p>\n<ul>\n<li>تتكرر while ما دام الشرط صحيحًا.</li>\n<li>إذا لم يصبح الشرط خاطئًا أبدًا كانت الحلقة لا نهائية.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

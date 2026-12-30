@@ -1,0 +1,155 @@
+{
+ "course": "SCI",
+ "sets": [
+  {
+   "v": "v1",
+   "pdf": true,
+   "questions": [
+    {
+     "id": "sci-sim-01",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      3
+     ],
+     "q": "Ice turns into water. What is this change of state?",
+     "q_html": "Ice turns into water. What is this <span class=\"hs-key\">change of state</span>?",
+     "q_plain_html": "Ice turns into water. What is this change of state?",
+     "choices": [
+      "Freezing",
+      "Condensation",
+      "Evaporation",
+      "Melting"
+     ],
+     "choices_html": [
+      "Freezing",
+      "Condensation",
+      "Evaporation",
+      "Melting"
+     ],
+     "answer": 3,
+     "explain_en": "Solid to liquid is melting.",
+     "explain_en_html": "Solid to liquid is <span class=\"hs-key\">melting</span>.",
+     "explain_ar": "التحول من صلب إلى سائل هو الانصهار.",
+     "explain_ar_html": "التحول من صلب إلى سائل هو الانصهار."
+    },
+    {
+     "id": "sci-sim-02",
+     "type": "mcq",
+     "chapter": 1,
+     "slides": [
+      2
+     ],
+     "q": "Which state fills its whole container?",
+     "q_html": "Which state <span class=\"hs-key\">fills its whole container</span>?",
+     "q_plain_html": "Which state fills its whole container?",
+     "choices": [
+      "Gas",
+      "Solid",
+      "Liquid",
+      "None of them"
+     ],
+     "choices_html": [
+      "Gas",
+      "Solid",
+      "Liquid",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain_en": "A gas has no fixed volume.",
+     "explain_en_html": "A <span class=\"hs-key\">gas</span> has no fixed volume.",
+     "explain_ar": "الغاز ليس له حجم ثابت.",
+     "explain_ar_html": "الغاز ليس له حجم ثابت."
+    },
+    {
+     "id": "sci-sim-03",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      3
+     ],
+     "q": "Which part controls what enters and leaves the cell?",
+     "q_html": "Which part <span class=\"hs-key\">controls what enters and leaves</span> the cell?",
+     "q_plain_html": "Which part controls what enters and leaves the cell?",
+     "choices": [
+      "Nucleus",
+      "Cell membrane",
+      "Mitochondria",
+      "Chloroplast"
+     ],
+     "choices_html": [
+      "Nucleus",
+      "Cell membrane",
+      "Mitochondria",
+      "Chloroplast"
+     ],
+     "answer": 1,
+     "explain_en": "The cell membrane controls movement in and out.",
+     "explain_en_html": "The <span class=\"hs-key\">cell membrane</span> controls movement in and out.",
+     "explain_ar": "غشاء الخلية ينظم الدخول والخروج.",
+     "explain_ar_html": "غشاء الخلية ينظم الدخول والخروج."
+    },
+    {
+     "id": "sci-sim-04",
+     "type": "mcq",
+     "chapter": 2,
+     "slides": [
+      4
+     ],
+     "q": "A cell has a cell wall and chloroplasts. What is it?",
+     "q_html": "A cell has a cell wall and chloroplasts. What is it?",
+     "q_plain_html": "A cell has a cell wall and chloroplasts. What is it?",
+     "choices": [
+      "An animal cell",
+      "A red blood cell",
+      "A plant cell",
+      "A nerve cell"
+     ],
+     "choices_html": [
+      "An animal cell",
+      "A red blood cell",
+      "A plant cell",
+      "A nerve cell"
+     ],
+     "answer": 2,
+     "explain_en": "Both parts together point to a plant cell.",
+     "explain_en_html": "Both parts together point to a <span class=\"hs-key\">plant cell</span>.",
+     "explain_ar": "اجتماع الجزأين يدل على خلية نباتية.",
+     "explain_ar_html": "اجتماع الجزأين يدل على خلية نباتية."
+    },
+    {
+     "id": "sci-sim-05",
+     "type": "tf",
+     "chapter": 1,
+     "slides": [
+      4
+     ],
+     "q": "Cooling a gas can turn it into a liquid.",
+     "q_html": "Cooling a gas can turn it into a <span class=\"hs-key\">liquid</span>.",
+     "q_plain_html": "Cooling a gas can turn it into a liquid.",
+     "answer": true,
+     "explain_en": "This is condensation.",
+     "explain_en_html": "This is <span class=\"hs-key\">condensation</span>.",
+     "explain_ar": "وهذا هو التكثف.",
+     "explain_ar_html": "وهذا هو التكثف."
+    },
+    {
+     "id": "sci-sim-06",
+     "type": "tf",
+     "chapter": 2,
+     "slides": [
+      2
+     ],
+     "q": "Every living thing has many cells.",
+     "q_html": "Every living thing has <span class=\"hs-key\">many cells</span>.",
+     "q_plain_html": "Every living thing has many cells.",
+     "answer": false,
+     "explain_en": "Some organisms, such as bacteria, have one cell.",
+     "explain_en_html": "Some organisms, such as bacteria, have <span class=\"hs-key\">one</span> cell.",
+     "explain_ar": "بعض الكائنات، مثل البكتيريا، من خلية واحدة.",
+     "explain_ar_html": "بعض الكائنات، مثل البكتيريا، من خلية واحدة."
+    }
+   ]
+  }
+ ]
+}

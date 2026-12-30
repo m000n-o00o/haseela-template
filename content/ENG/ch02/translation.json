@@ -1,0 +1,43 @@
+{
+ "course": "ENG",
+ "course_code": "ENG101",
+ "chapter": 2,
+ "title_en": "Conditionals",
+ "title_ar": "الجمل الشرطية",
+ "source_file": "ENG-ch2.pdf",
+ "slide_count": 4,
+ "slides": [
+  {
+   "slide": 1,
+   "title_en": "Conditionals",
+   "ar_md": "**الجمل الشرطية**\n\nشابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.",
+   "ar_html": "<p><strong>الجمل الشرطية</strong></p>\n<p>شابتر تجريبي كُتب للقالب، وغير مأخوذ من أي مقرر.</p>\n",
+   "notes": [],
+   "image": "slides/s01.webp"
+  },
+  {
+   "slide": 2,
+   "title_en": "Zero Conditional",
+   "ar_md": "**الشرط الصفري**\n\n- للحقائق الثابتة، مثل: إذا سخّنت الثلج ينصهر.\n- الصيغة: if ثم مضارع، ثم مضارع.",
+   "ar_html": "<p><strong>الشرط الصفري</strong></p>\n<ul>\n<li>للحقائق الثابتة، مثل: إذا سخّنت الثلج ينصهر.</li>\n<li>الصيغة: if ثم مضارع، ثم مضارع.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s02.webp"
+  },
+  {
+   "slide": 3,
+   "title_en": "First Conditional",
+   "ar_md": "**الشرط الأول**\n\n- لاحتمال حقيقي في المستقبل، مثل: إذا أمطرت فسنبقى في البيت.\n- الصيغة: if ثم مضارع، ثم will والفعل.",
+   "ar_html": "<p><strong>الشرط الأول</strong></p>\n<ul>\n<li>لاحتمال حقيقي في المستقبل، مثل: إذا أمطرت فسنبقى في البيت.</li>\n<li>الصيغة: if ثم مضارع، ثم will والفعل.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s03.webp"
+  },
+  {
+   "slide": 4,
+   "title_en": "Second Conditional",
+   "ar_md": "**الشرط الثاني**\n\n- لموقف خيالي أو مستبعد، مثل: لو كان لي جناحان لطرت.\n- الصيغة: if ثم ماضٍ، ثم would والفعل.",
+   "ar_html": "<p><strong>الشرط الثاني</strong></p>\n<ul>\n<li>لموقف خيالي أو مستبعد، مثل: لو كان لي جناحان لطرت.</li>\n<li>الصيغة: if ثم ماضٍ، ثم would والفعل.</li>\n</ul>\n",
+   "notes": [],
+   "image": "slides/s04.webp"
+  }
+ ]
+}

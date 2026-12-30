@@ -1,0 +1,77 @@
+{
+ "course": "ENG",
+ "chapter": 2,
+ "title_en": "Chapter 2 — Conditionals",
+ "title_ar": "الجمل الشرطية",
+ "sections": [
+  {
+   "title": "Zero Conditional",
+   "title_ar": "الشرط الصفري",
+   "title_html": "Zero Conditional",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "For facts that are ==always true==: If you heat ice, it melts.",
+     "ar_md": "للحقائق الثابتة، مثل: إذا سخّنت الثلج ينصهر.",
+     "en_html": "<p>For facts that are <span class=\"hs-key\">always true</span>: If you heat ice, it melts.</p>\n",
+     "ar_html": "<p>للحقائق الثابتة، مثل: إذا سخّنت الثلج ينصهر.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Form: ==if + present, present==.",
+     "ar_md": "الصيغة: if ثم مضارع، ثم مضارع. يمكن وضع when مكان if دون أن يتغير المعنى تقريبًا.",
+     "en_html": "<p>Form: <span class=\"hs-key\">if + present, present</span>.</p>\n",
+     "ar_html": "<p>الصيغة: if ثم مضارع، ثم مضارع. يمكن وضع when مكان if دون أن يتغير المعنى تقريبًا.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "First Conditional",
+   "title_ar": "الشرط الأول",
+   "title_html": "First Conditional",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "For a ==real possibility== in the future: If it rains, we will stay home.",
+     "ar_md": "لاحتمال حقيقي في المستقبل، مثل: إذا أمطرت فسنبقى في البيت.",
+     "en_html": "<p>For a <span class=\"hs-key\">real possibility</span> in the future: If it rains, we will stay home.</p>\n",
+     "ar_html": "<p>لاحتمال حقيقي في المستقبل، مثل: إذا أمطرت فسنبقى في البيت.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Form: ==if + present, will + verb==.",
+     "ar_md": "الصيغة: if ثم مضارع، ثم will والفعل. الخطأ الشائع هو وضع will بعد if مباشرة.",
+     "en_html": "<p>Form: <span class=\"hs-key\">if + present, will + verb</span>.</p>\n",
+     "ar_html": "<p>الصيغة: if ثم مضارع، ثم will والفعل. الخطأ الشائع هو وضع will بعد if مباشرة.</p>\n"
+    }
+   ]
+  },
+  {
+   "title": "Second Conditional",
+   "title_ar": "الشرط الثاني",
+   "title_html": "Second Conditional",
+   "points": [
+    {
+     "kind": "def",
+     "star": false,
+     "en_md": "For an ==unreal or unlikely== situation: If I had wings, I would fly.",
+     "ar_md": "لموقف خيالي أو مستبعد، مثل: لو كان لي جناحان لطرت.",
+     "en_html": "<p>For an <span class=\"hs-key\">unreal or unlikely</span> situation: If I had wings, I would fly.</p>\n",
+     "ar_html": "<p>لموقف خيالي أو مستبعد، مثل: لو كان لي جناحان لطرت.</p>\n"
+    },
+    {
+     "kind": "must",
+     "star": false,
+     "en_md": "Form: ==if + past, would + verb==.",
+     "ar_md": "الصيغة: if ثم ماضٍ، ثم would والفعل. الماضي هنا لا يدل على زمن مضى، بل على أن الموقف غير حقيقي.",
+     "en_html": "<p>Form: <span class=\"hs-key\">if + past, would + verb</span>.</p>\n",
+     "ar_html": "<p>الصيغة: if ثم ماضٍ، ثم would والفعل. الماضي هنا لا يدل على زمن مضى، بل على أن الموقف غير حقيقي.</p>\n"
+    }
+   ]
+  }
+ ]
+}

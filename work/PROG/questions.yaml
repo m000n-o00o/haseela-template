@@ -1,0 +1,112 @@
+1:
+- id: prog-1-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 4
+  q: What does ==input()== return in Python?
+  choices:
+  - int
+  - str
+  - bool
+  - float
+  answer: 1
+  keyword: input()
+  explain_en: input() always returns text.
+  explain_ar: الدالة input() تعيد نصًا دائمًا.
+- id: prog-1-02
+  type: mcq
+  source: midterm
+  slides:
+  - 4
+  q: What is the result of =="5" + "2"==?
+  choices:
+  - '7'
+  - '10'
+  - An error
+  - '"52"'
+  answer: 3
+  keyword: '"5" + "2"'
+  explain_en: Adding two strings joins them.
+  explain_ar: جمع نصين يعني وصلهما.
+- id: prog-1-03
+  type: mcq
+  source: extra
+  slides:
+  - 3
+  q: Which type stores ==True or False==?
+  choices:
+  - bool
+  - str
+  - int
+  - float
+  answer: 0
+  keyword: True or False
+  explain_en: bool has only two values.
+  explain_ar: النوع bool له قيمتان فقط.
+- id: prog-1-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: In Python, ==5 and "5"== are the same type.
+  answer: false
+  keyword: 5 and "5"
+  explain_en: 5 is an int and "5" is a str.
+  explain_ar: الأول عدد صحيح، والثاني نص.
+2:
+- id: prog-2-01
+  type: mcq
+  source: quiz1
+  slides:
+  - 3
+  q: Which values does ==range(3)== give?
+  choices:
+  - 1, 2, 3
+  - 0, 1, 2, 3
+  - 0, 1, 2
+  - 3 only
+  answer: 2
+  keyword: range(3)
+  explain_en: range starts at 0 and stops before 3.
+  explain_ar: تبدأ range من الصفر وتتوقف قبل 3.
+- id: prog-2-02
+  type: mcq
+  source: midterm
+  slides:
+  - 2
+  q: How does Python mark the ==block== of an if statement?
+  choices:
+  - With braces
+  - With indentation
+  - With semicolons
+  - With brackets
+  answer: 1
+  keyword: block
+  explain_en: Lines in the same block share the same indentation.
+  explain_ar: أسطر الكتلة الواحدة لها المسافة البادئة نفسها.
+- id: prog-2-03
+  type: mcq
+  source: extra
+  slides:
+  - 4
+  q: When does a ==while== loop stop?
+  choices:
+  - After ten times
+  - When its condition is False
+  - When its condition is True
+  - It never stops
+  answer: 1
+  keyword: while
+  explain_en: It repeats only while the condition is True.
+  explain_ar: تتوقف عندما يصبح الشرط خاطئًا.
+- id: prog-2-04
+  type: tf
+  source: extra
+  slides:
+  - 3
+  q: A ==for== loop can go over the items of a list.
+  answer: true
+  keyword: for
+  explain_en: A list is a sequence of items.
+  explain_ar: القائمة سلسلة من العناصر.
