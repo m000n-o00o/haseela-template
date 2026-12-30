@@ -12,7 +12,8 @@
   // Arabic course names ("name_ar"), colours and drawings come from data/courses.json (filled in by courses() below).
   var CNAME = {};
   function cname(code) { return CNAME[code] || code; }
-  var STORE_KEY = 'haseela.v1';
+  // Progress and plan are kept per site folder: every site of one GitHub account shares the same browser storage (name.github.io).
+  var OLD_KEY = 'haseela.v1', STORE_KEY = OLD_KEY + ':' + new URL('.', document.baseURI).pathname;
   var SOURCES = { quiz: 'الكويزات', midterm: 'ميد', extra: 'أسئلة إضافية' };
   function srcKey(s) { return /^quiz/.test(s || '') ? 'quiz' : (s || 'extra'); }
   // Every question carries the name of the exam it came in (ميد / كويز 1...), and those come first in every list: midterm, then quizzes, then the rest.
@@ -183,7 +184,23 @@
       paintCovers(d.courses);
       return Promise.all(d.courses.map(function (c) {
         return getJSON('content/' + c.code + '/chapters.json').then(function (x) { c.chapters = x.chapters || []; c.chapters.forEach(function (ch) { if (ch.review) REVIEW[c.code + '/' + ch.n] = ch.label_ar || 'مراجعة شاملة'; }); }).catch(function () { c.chapters = c.chapters || []; });
-      })).then(function () { COURSES = d.courses; return COURSES; });
+      })).then(function () {
+        COURSES = d.courses;
+        var mine = {}; COURSES.forEach(function (c) { mine[c.code] = 1; });
+        // Up to 2.1.0 the storage was shared. Take the old progress over once, but only when all of it is about this site's courses.
+        try {
+          var old = !localStorage.getItem(STORE_KEY) && JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+          if (old) {
+            var codes = Object.keys(old.status || {}).map(function (k) { return k.split('/')[0]; });
+            ((old.planner || {}).plan || []).forEach(function (x) { x.tasks.forEach(function (t) { codes.push(t.c); }); });
+            if (codes.length && codes.every(function (k) { return mine[k]; })) { store.replace(old); applyTheme(); }
+          }
+        } catch (e) {}
+        // A saved plan with a course that is no longer on the site is dropped, so it can be made again.
+        var P = store.data.planner;
+        if ((P.plan || []).some(function (x) { return x.tasks.some(function (t) { return !mine[t.c]; }); })) { delete P.plan; delete P.meta; store.save(); }
+        return COURSES;
+      });
     });
   }
   function chapterPath(code, n) { return 'content/' + code + '/ch' + pad(n) + '/'; }

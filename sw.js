@@ -3,10 +3,11 @@
 // the cached copy is used only when there is no connection.
 // Images, fonts, PDFs and other static files are cache-first.
 // This file also replaces the service worker of the earlier site version: a new VERSION deletes old caches.
-const VERSION = 'haseela-v201';
+// The site's folder is part of the name, so two sites of one GitHub account never delete each other's cache.
+const SITE = '@' + new URL(self.registration.scope).pathname, VERSION = 'haseela-v202' + SITE;
 const CORE = [
   './', 'index.html', 'course.html', 'chapter.html', 'bank.html', 'planner.html', 'glossary.html', 'reels.html', '404.html',
-  'assets/tokens.css?v=201', 'assets/components.css?v=201', 'assets/site.css?v=201', 'assets/covers.css?v=201', 'assets/app.js?v=201', 'assets/katex/katex.min.css',
+  'assets/tokens.css?v=202', 'assets/components.css?v=202', 'assets/site.css?v=202', 'assets/covers.css?v=202', 'assets/app.js?v=202', 'assets/katex/katex.min.css',
   'assets/img/favicon.svg', 'data/courses.json', 'data/team.json', 'data/videos.json', 'data/reels.json', 'data/study/index.json', 'manifest.webmanifest'
 ];
 
@@ -16,7 +17,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => (k !== VERSION && k.endsWith(SITE)) || /^haseela-v20[01]$/.test(k)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

@@ -4,6 +4,12 @@ All notable changes to the Haseela template. Versions follow [Semantic Versionin
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-12-30
+
+- Fixed: two Haseela sites under the same GitHub account (`name.github.io`) shared one saved progress and study plan in the browser, so one site's plan showed up in the other. Each site now keeps its own.
+- The offline cache is also separate for each site.
+- To update: replace `assets/`, `reels/player.js`, `sw.js` and all root `*.html` files. Saved progress carries over by itself.
+
 ## [2.1.0] - 2026-12-30
 
 - The site now follows the whole semester, not only finals. Each course has `exams` in `data/courses.json`: quizzes, midterm and final, each with its date and the chapters it covers. All dates are optional.

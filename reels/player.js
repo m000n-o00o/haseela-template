@@ -203,7 +203,8 @@
   }
 
   // Save for later: kept on this device with the rest of the student's progress (no account)
-  var STORE_KEY = 'haseela.v1', saveBtn = $('[data-act="save"]');
+  var STORE_KEY = 'haseela.v1:' + new URL('..', location.href).pathname, // the same key as assets/app.js
+      saveBtn = $('[data-act="save"]');
   function showSaved(on) { saveBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); saveBtn.setAttribute('aria-label', on ? 'إلغاء الحفظ' : 'حفظ المقطع'); }
   function readSaved() { try { return (JSON.parse(localStorage.getItem(STORE_KEY) || '{}').reelSaved || []); } catch (e) { return []; } }
   function toggleSave() {
